@@ -1274,3 +1274,22 @@ Treats each normalized flavor operator $\rho_f = H_f / \operatorname{Tr}(H_f)$ a
 - *Note:* Opposite sign on lepton `det(-i[ρ_e, ρ_ν])` reflects SM benchmark `δ_CP = 252°` vs. `v3.2`'s `sin δ_CP = +0.953` — magnitudes match to **`6.6%`**.
 
 ---
+## Step 57 — No-Hierarchy Ablation Check (`step57_no_hierarchy_check.py`)
+
+Strips out the prebaked `14C` hierarchy weights to separate **exactly** what comes from `14C`, what comes from `Z_12`, and what comes from pure randomness (all basis-independent invariants; max entropy `6.3399 bits`):
+
+| Regime | `S_tot` (bits) | Bures `Q / L` | Comm `Q / L` | `\|det\| Q` | `\|det\| L` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **1. Real SM (2-loop)** | **`0.2263`** | **`2.92° / 48.79°`** | **`0.0673 / 0.6603`** | **`3.6e-13`** | **`5.6e-06`** |
+| **2. `v3.2` FULL** | **`0.2262`** | **`2.33° / 45.97°`** | **`0.0475 / 0.6687`** | **`4.2e-13`** | **`5.2e-06`** |
+| **3. `14C` ONLY (rand `Z_12`)** | **`0.2152`** | **`2.15° / 46.29°`** | **`0.0447 / 0.5375`** | **`3.2e-13`** | `1.7e-06` |
+| 4. `Z_12` ONLY (no `14C`) | `4.0717` | `56.80° / 20.47°` | **`0.0000`** `/ 0.1486` | **`5.0e-52`** | `9.5e-06` |
+| 5. PURE ANARCHY | `3.9099` | `38.15° / 36.19°` | `0.2088 / 0.1912` | `1.5e-04` | `1.1e-04` |
+
+### Key New Insight
+- **Without `14C` weights, Circulant `Z_12` quarks EXACTLY commute (`‖[ρ_u, ρ_d]‖_F = 0.0000`, `|det| = 5.0e-52`)!** Every 3×3 circulant matrix shares the exact same Discrete Fourier Transform (DFT) eigenbasis — so pure `Z_12` alone has **zero quark mixing, zero CP violation, and `18×` too much entropy (`4.07 bits`)**.
+- **`14C` leg weights do 95% of the heavy lifting:** even with completely **random** `Z_12` phases (`Row 3`), `14C` breaks the DFT symmetry, collapses entropy `18×` (`4.07 → 0.215 bits`), collapses the quark Bures angle (`56.8° → 2.15°`), and **switches on quark CP violation right onto `3.2e-13` (vs SM `3.6e-13`!)**.
+- The **specific `v3.2` `Z_12` phases** then perform the final precision polish (`S_tot: 0.2152 → 0.2262`, `Comm L: 0.538 → 0.669`, `|det| L: 1.7e-6 → 5.2e-6`).
+- Pure anarchy misses quark `|det(-i[ρ_u, ρ_d])|` by **400 million×** (`1.5e-4` vs `3.6e-13`).
+
+---
