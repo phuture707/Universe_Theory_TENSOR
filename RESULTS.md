@@ -869,6 +869,26 @@ Full end-to-end verification of our **v1.0 Crown Champion** — **Exact Green–
 
 ---
 
+## Step 35 (**v2.0 Kickoff**) — Global Pareto Complexity Frontier (`pareto_complexity_frontier.py`)
+
+Scans **ALL `2,756` exact `A3 = A2 = A1` models** in **`17.6 ms`** with **ZERO fitted continuous parameters** ($\lambda = \lambda_{\text{DSW}} = \sqrt{\operatorname{Tr}(q)/(192\pi^2)}$) and maps the **exact Pareto frontier** of complexity $\operatorname{Tr}(q)$ vs. error `RMS_DSW`:
+
+### Global #1 and #2 Zero-Continuous-Parameter Models (Out of ALL `2,756`!)
+
+| Rank | $\operatorname{Tr}(q)$ | `A` | $\lambda_{\text{DSW}}$ | $Q_L$ | $u_R$ | $d_R$ | **$L_L$** | $e_R$ | **`RMS_DSW`** | `RMS_opt` |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **#1** | **`51`** | **`15`** | **`0.1641`** | **`(3,2,0)`** | **`(3,1,0)`** | **`(1,0,0)`** | **`(0,0,0)`** | **`(4,2,0)`** | **`0.2089`** | **`0.2000`** |
+| **#2** | **`55`** | **`16`** | **`0.1704`** | `(3,2,0)` | `(4,1,0)` | `(1,0,0)` | `(1,0,0)` | `(3,2,0)` | **`0.2246`** | **`0.2248`** |
+| #3 | `63` | `18` | `0.1823` | `(3,2,0)` | `(5,2,0)` | `(1,0,0)` | `(2,1,0)` | `(2,1,0)` | `0.2579` | `0.2497` |
+
+### The Jaw-Dropping Cliff at `Tr(q) = 51` (Global Pareto Knee!)
+- `Tr(q) = 49` (`A = 13`): `RMS_DSW = 0.4742`
+- `Tr(q) = 50` (`A = 15`): `RMS_DSW = 0.4355`
+- **`Tr(q) = 51` (`A = 15`): `RMS_DSW = 0.2089`** ← **Cuts the error in HALF in a single +1 step of `Tr(q)`—and NO model with `Tr(q) > 51` anywhere in all 2,756 exact solutions ever beats it!**
+- And look at **`L_L` in the global #1 winner (`Tr(q) = 51`):** **`L_L = (0, 0, 0)`** — literally **zero cost / completely flat** on the left-handed neutrino/lepton doublet!
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
