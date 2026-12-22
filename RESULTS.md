@@ -982,6 +982,22 @@ Directly tests adding the $\mu\leftrightarrow\tau$ swap ($P_{23}$) and a single 
 
 ---
 
+## Step 43 (**v3.0**) — Overdetermined Lock Test: **`χ² = 0.0165`** With 2 Real Params (`v3_overdetermined_lock_test.py`)
+
+Locks the three near-exact numbers seen in Step 42 Variant B — $\operatorname{Re}\tau = -1/2$ (exact $SL(2,\mathbb{Z})$ boundary), $\phi = 5\pi/4 = 225^\circ$, and $\theta_{23}^e = -2\lambda_{\text{DSW}} = -0.34073\text{ rad}$ (from `14C`'s $\operatorname{Tr}(q) = 55$) — leaving **only 2 real free parameters ($\operatorname{Im}\tau, r$)** to fit **4 ultra-precise December 2026 observables** (**ZERO random noise, `m_1 ≡ 0`, `Σ m_ν ≡ 58.70 meV`, `100.0%` DESI `< 64 meV`**):
+
+| Variant | Free Params | `χ²` (↓) | `s2_12` (`0.3036`) | `s2_23` (`0.572`) | `s2_13` (`0.0220`) | `r_nu` (`0.02943`) | `m_ββ` | `sin(δ_CP)` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **L1** ($\operatorname{Re}\tau=-1/2,\; \theta_{23}^e=-2\lambda_{\text{DSW}}$) | `3` | **`0.0154`** | `0.30386` (`+0.04σ`) | `0.57493` (`+0.12σ`) | `0.02200` (`-0.01σ`) | `0.02943` (`-0.00σ`) | `2.23 meV` | `+0.4159` |
+| **L2** ($+\;\phi = 225^\circ = 5\pi/4$) | **`2`** | **`0.0165`** | **`0.30369` (`+0.01σ`)** | **`0.57518` (`+0.13σ`)** | **`0.02200` (`+0.01σ`)** | **`0.02943` (`-0.00σ`)** | **`2.22 meV`** | **`+0.4162`** |
+| **L3** ($\operatorname{Re}\tau=-1/2,\; \phi = 225^\circ$) | `3` | **`0.0001`** | `0.30365` (`+0.01σ`) | `0.57200` (`-0.00σ`) | `0.02200` (`-0.00σ`) | `0.02943` (`+0.00σ`) | `2.22 meV` | `+0.4239` |
+
+- **L2 best-fit:** $\operatorname{Im}\tau = 1.11571$, $r = 5.5307$.
+- **Exact falsifiable prediction (zero cloud!):** `m_1 = 0.00 meV`, `Σ m_ν = 58.70 meV`, `m_ββ = 2.22 meV`, **`sin(δ_CP) = +0.4162` (`δ_CP ≈ 24.6°` or `155.4°`)**!
+- **Iron-clad honesty caveat:** The three locked values ($\operatorname{Re}\tau=-1/2$, $\phi=225^\circ$, $\theta_{23}^e=-2\lambda_{\text{DSW}}$) were identified *after* inspecting Step 42 Variant B, so this is a **post-hoc candidate ansatz**, not a blind derivation. Its true test is its **sharp, zero-cloud CP prediction (`sin δ_CP = +0.416`, `δ_CP ≈ 25°/155°`)** and **`m_ββ = 2.22 meV`**, which **DUNE, Hyper-K, and LEGEND-1000** can directly falsify!
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).

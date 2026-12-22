@@ -51,7 +51,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`ENTANGLEMENT_AND_SYNTHESIS.md`](./ENTANGLEMENT_AND_SYNTHESIS.md) — **Full 40-step synthesis (`v2.0`)**: entanglement as Schmidt rank > 1, non-commutativity, journey recap & open frontier.
 - [`NONCOMMUTATIVITY.md`](./NONCOMMUTATIVITY.md) — How non-commuting matrices connect Heisenberg uncertainty, neutrino oscillations (**`11.16×`** larger commutator than quarks), and CP violation.
 - [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) — Concise preprint-style synthesis of the study.
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–42 (**`v3.0`**).
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–43 (**`v3.0`**).
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
@@ -96,6 +96,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`commutator_jarlskog.py`](./commutator_jarlskog.py) — Step 39: Verifies lepton vs. quark non-commutativity (**`11.16×`**) and exact Jarlskog identity (`4.11e-10` relative error).
 - [`v3_exact_rank2_a4_modular.py`](./v3_exact_rank2_a4_modular.py) — Step 41 (**`v3.0` Kickoff**): Zero-noise exact $A_4$ modular **Minimal Rank-2** seesaw (`m_1 ≡ 0`, **`Σ m_ν ≡ 58.70 meV`, `100%` DESI `<64 meV`**) — `('1p','1pp')` hits **`χ² = 143.5`**, **`r_nu = +0.04σ`**, **`s2_13 = -0.88σ`** right on $\operatorname{Re}\tau = -1/2$!
 - [`v3_rank2_14c_bridge.py`](./v3_rank2_14c_bridge.py) — Step 42 (**`v3.0` Milestone**): Bridges exact $A_4$ Rank-2 (`1p, 1pp`) with $\mu\leftrightarrow\tau$ swap & $\theta_{23}^e$ — **Variant C (3 params, 4 obs): `χ² = 21.21`**; **Variant B (5 params): `χ² = 0.0000`** (`m_1 ≡ 0`, **`m_ββ = 2.24–3.21 meV`**, **`100%` DESI `<64 meV`**!).
+- [`v3_overdetermined_lock_test.py`](./v3_overdetermined_lock_test.py) — Step 43: **2 free real params → 4 ultra-precise obs: `χ² = 0.0165`** (`+0.01σ, +0.13σ, +0.01σ, -0.00σ`, `m_1 ≡ 0`, `m_ββ = 2.22 meV`, **`sin δ_CP = +0.4162`**!).
 
 ---
 
