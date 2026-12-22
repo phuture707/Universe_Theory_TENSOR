@@ -27,22 +27,23 @@ Think of the model as **one base skeleton (`14C`)** that we upgraded twice to re
 
 ---
 
-## `v3.2-final` at a Glance
+## `v3.3` at a Glance (Unbroken `SU(6)`-Descended `14C`)
 
 | Property | Value |
 | :--- | :--- |
-| **Leg Charges (`f₁, f₂, f₃`)** | $Q_L = (3,2,0)$ · $u_R = (4,1,0)$ · $d_R = (1,0,0)$ · $L_L = (1,0,0)$ · $e_R = (3,2,0)$ |
-| **Exact Charge-Sum Symmetry** | $s_{Q_L} = s_{u_R} = s_{e_R} = 5$ · $s_{d_R} = s_{L_L} = 1$ (**`5 : 1`** ratio) |
+| **GUT Parent (`SU(6) ⊃ SU(5) × U(1)_X`)** | $\mathbf{15} \oplus \mathbf{\bar{6}} \oplus \mathbf{\bar{6}}'$ (`SU(6)³ = 0`, `Tr(U(1)_X) = 0`, `U(1)_X³ = 0`) |
+| **Leg Charges (ONLY 2 tuples!)** | $\mathbf{10} = Q_L = u_R = e_R = (3,2,0)$ · $\mathbf{\bar{5}} = d_R = L_L = (1,0,0)$ |
+| **Exact Charge-Sum Symmetry** | $s_{\mathbf{10}} = 5$ · $s_{\mathbf{\bar{5}}} = 1$ (**`5 : 1`** ratio) |
 | **Exact Green–Schwarz Anomalies** | $A_3 = A_2 = A_1 = 16$ (exact **`1.00 : 1.00 : 1.00`**) |
 | **Gravitational Anomaly Trace** | $\mathrm{Tr}(q) = 55$ |
 | **String-Scale Expansion $\lambda_{\mathrm{DSW}}$** | $\lambda_{\mathrm{DSW}} = \sqrt{\mathrm{Tr}(q)/(192\pi^2)} = 0.1704$ *(zero fitted continuous params; $g_s$ cancels at cutoff $M_s = g_s M_P$)* |
-| **Charged-Lepton Clebsch Factor** | Zero-parameter Georgi–Jarlskog `GJ = 3` on $(Y_e)_{22}$ |
-| **Discrete Phase Group (`v3.2-final`)** | Single cyclic group **$Z_{12}$** (every $30^\circ$) across `C_u`, `C_d`, and `C_e` — zero random numbers! |
-| **Neutrino Sector** | Minimal **Rank-2 $A_4$ Modular Seesaw** ($m_1 \equiv 0$, $\sum m_\nu \equiv 58.70\text{ meV}$, `100%` DESI `< 64 meV`) |
+| **Discrete Phase Group** | Single cyclic group **$Z_{12}$** (every $30^\circ$) across `C_u`, `C_d`, and `C_e` — zero random numbers! |
+| **Quark Sector (`Step 63` Record)** | Symmetric `Y_u = Y_u^T` (`10·10·5_H`) + `GJ = 3` → **`RMS = 0.0409` (`1.10×` avg factor!)**, **`|J_CKM| = 3.90e-5` (`3.5%`)** |
+| **Neutrino Sector** | **Two natural singlets ($\mathbf{1}, \mathbf{1}'$)** from $\mathbf{\bar{6}} \oplus \mathbf{\bar{6}}'$ → Minimal **Rank-2 $A_4$ Modular Seesaw** ($m_1 \equiv 0$, $\sum m_\nu \equiv 58.70\text{ meV}$, `100%` DESI `< 64 meV`) |
 
 ---
 
-## Scorecard Across All 58 Steps
+## Scorecard Across All 63 Steps
 
 ### 1. Statistical `14C` Ensemble (`50,000` Universes, PDG 2026 + NuFIT 6.0 + JUNO 207-Day + DESI DR2)
 - **Pure Rank-2 (no TBM):** `NLL_15 = -14.43` · **`12 / 15` IQR** · **`15 / 15` 90% CI** · **`100.0%` DESI `< 64 meV`**
@@ -59,10 +60,10 @@ Think of the model as **one base skeleton (`14C`)** that we upgraded twice to re
   - `m_μ/m_τ = 0.05661` (`0.05882`) · **`m_e/m_μ = 0.00467`** (`0.00474`, `1.5%`!) · **`Q_Koide = 0.67188`** (`0.66793`, `0.6%`!)
   - **`χ²_nu = 6.866`** (`s2_12 = 0.3114`, `s2_23 = 0.5185`, `s2_13 = 0.0215`, **`r_nu = 0.02943`**, **`m_ββ = 3.04 meV`**, **`sin δ_CP = +0.9527`**)
 
-### 3. Neutrino Sector Benchmark (`v3.2-final` vs. `v3.1` — 2 Free Real Params: `Im τ, r`)
+### 3. Neutrino Sector Benchmark (`v3.3` / `v3.2-final` vs. `v3.1` — 2 Free Real Params: `Im τ, r`)
 | Model | Charged-Lepton Input | JUNO 207d `χ²` | `s2_12` (`0.3036`) | `s2_23` (`0.572`) | `s2_13` (`0.0220`) | `r_nu` (`0.02943`) | `m_ββ` | **`sin(δ_CP)`** |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`v3.2-final`** *(unified `Z_12`)* | Full 3×3 `Z_12` `C_e` | **`6.866`** | `0.31139` | **`0.51845`** | `0.02146` | **`0.02943`** | **`3.04 meV`** | **`+0.9527`** |
+| **`v3.3` / `v3.2-final`** *(unified `Z_12`)* | Full 3×3 `Z_12` `C_e` | **`6.770`** | `0.31123` | **`0.51850`** | `0.02147` | **`0.02943`** | **`3.03 meV`** | **`+0.9536`** |
 | **`v3.1 #1`** *(`α = 210°`)* | `U_e^(23)(π/4, 210°)` | **`2.312`** *(2.634 59d)* | **`0.30360`** | **`0.53400`** | **`0.02199`** | **`0.02946`** | **`2.22 meV`** | **`+0.9896`** |
 | **`v3.1 #2`** *(`α ≡ φ = 225°`)* | `U_e^(23)(π/4, 225°)` | `8.473` *(8.890 59d)* | **`0.30359`** | `0.64476` | **`0.02199`** | **`0.02939`** | **`2.22 meV`** | **`+1.0000`** |
 | **`v3.1 #3`** *(`α = 30°`, LO)* | `U_e^(23)(π/4, 30°)` | `17.962` *(18.376 59d)* | **`0.30379`** | `0.46607` | **`0.02202`** | **`0.02937`** | **`2.22 meV`** | **`-0.9896`** |

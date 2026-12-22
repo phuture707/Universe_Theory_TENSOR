@@ -10,6 +10,8 @@
 
 ## Current Best Algorithm (`v3.3` — `SU(6)`-Descended `14C`, Steps 1–63)
 
+> **Quick links:** [`14C_SUMMARY.md`](./14C_SUMMARY.md) (**full `v3.3` summary & scorecard**) · [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) (**falsifiable predictions**) · [`RESULTS.md`](./RESULTS.md) (**Steps 1–63 log**)
+
 Run [`verify_all.py`](./verify_all.py) (zero local imports, **`7/7 PASS` in ~0.42 s**) to reproduce the core `14C`/`v3.0`/`v3.1` checks, and [`step63_su6_reconcile_ur.py`](./step63_su6_reconcile_ur.py) for the **`v3.3` `SU(6)` upgrade**:
 
 1. **Unbroken `SU(6)`-descended leg weights (only 2 tuples instead of 5!):** $\mathbf{10} = Q_L = u_R = e_R = (3,2,0)$ and $\mathbf{\bar{5}} = d_R = L_L = (1,0,0)$ → exact `SU(6)³ = 0`, `Tr(U(1)_X) = 0`, `U(1)_X³ = 0`, exact $A_3=A_2=A_1=16$ (`1:1:1`), $\mathrm{Tr}(q)=55$.
