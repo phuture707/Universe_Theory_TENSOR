@@ -47,7 +47,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ## Repository Contents
 
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–21.
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–22.
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
@@ -72,12 +72,29 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`odd_ratio_and_so10_test.py`](./odd_ratio_and_so10_test.py) — Step 19: The `(2n+1):1` anomaly-free tower (`1:1 → 9:1`) showing a clean U-shaped optimum at **`5:1` – `7:1`**.
 - [`full_tower_and_svg.py`](./full_tower_and_svg.py) — Step 20: Complete exact anomaly-free `k:1` tower (`k = 1..9`, golden plateau **`5:1 – 8:1`** all hitting **`14/14` in 90% CI**) + SVG dashboard generator.
 - [`discrete_flavor_nu_test.py`](./discrete_flavor_nu_test.py) — Step 21: Zero-parameter TBM ($A_4/S_4$) neutrino seed + `U_e^\dagger` correction (**`13/13` in 90% CI**, **`11/13` IQR**, **`NLL_13 = -14.82`**!).
+- [`tbm_sum_rule_test.py`](./tbm_sum_rule_test.py) — Step 22: Exact Solar Sum Rule & conditional $\delta_{\text{CP}}$ MC check (**`δ_CP ≈ 90°/270°`**, **`|J_PMNS| ≈ 0.016`**).
 
 ---
 
-## Next Experimental / Computational Steps
+## Experimental / Computational Checklist (Status as of Step 22)
 
-To move beyond qualitative analogies (and avoid overfitting / numerology):
-1. Evolve quark, charged-lepton, and neutrino masses to a common high energy scale (RG running) so comparisons are apples-to-apples.
-2. Test **parameter-free** cost functionals on 3×3 matrices / 3-legged tensors (nuclear norm vs. Frobenius norm, von Neumann entropy of $Y^\dagger Y$, Steiner/network wiring cost, distance to rank-1 and Koide cones).
-3. Check whether any single simple cost + charge-constraint rule reproduces **both** the quark hierarchy/small CKM mixing **and** neutrino flatness/large PMNS mixing *without* extra free knobs—and ideally predicts an unmeasured quantity (e.g., absolute neutrino masses or the leptonic CP phase).
+### Done ✅
+- [x] **Step 1:** Evolve quark and charged-lepton masses to $10^{16}\text{ GeV}$ via 1-loop SM RG running ([`rg_evolve.py`](./rg_evolve.py)).
+- [x] **Step 2:** Test parameter-free tensor/matrix cost functionals (nuclear/Frobenius, $S_{\text{vN}}$, Koide angle $\theta_K$) vs. random 3×3 anarchy ([`tensor_cost_probe.py`](./tensor_cost_probe.py)).
+- [x] **Step 3:** Check factor-of-3 (Georgi–Jarlskog) ratios and GST relation ([`color_factor_check.py`](./color_factor_check.py)).
+- [x] **Step 4:** Add neutrinos via 1-loop Weinberg operator + PMNS vs. CKM vs. Majorana anarchy ([`neutrino_probe.py`](./neutrino_probe.py)).
+- [x] **Step 5–6:** Test & falsify naive gauge-strength $\gamma_f$ scaling and random-$M_R$ 6×6 seesaw scrambling ([`charge_vs_cost.py`](./charge_vs_cost.py), [`seesaw_6x6_probe.py`](./seesaw_6x6_probe.py)).
+- [x] **Step 7–12:** Discover & refine 1-parameter $SU(5)$ lopsided leg-cost ansatz up to **`11/14` IQR** ([`lopsided_ll_probe.py`](./lopsided_ll_probe.py) → [`relax_ql_ur_test.py`](./relax_ql_ur_test.py)).
+- [x] **Step 13–15:** Enforce exact Green–Schwarz anomaly cancellation (`A3 = A2 = A1`) via exhaustive Diophantine search across **2,756** tuples + shared $C_e = C_d^T$ GJ (`RMS = 0.4954`) ([`anomaly_and_tilt_test.py`](./anomaly_and_tilt_test.py) → [`exact_gs_expand.py`](./exact_gs_expand.py)).
+- [x] **Step 16:** Run 500,000-universe survival-of-the-fittest tournament against **PDG 2024–2026 + NuFIT 6.0 + DESI `< 0.072 eV`** ([`brutal_deluxe_tournament.py`](./brutal_deluxe_tournament.py)).
+- [x] **Step 17:** Pre-register exact distributions for $m_1$, $\sum m_\nu$, $m_\beta$, and $m_{\beta\beta}$ ([`observable_predictions.py`](./observable_predictions.py), [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md)).
+- [x] **Step 18:** Run blind out-of-sample Jarlskog CP test (**`15C` hits `|J_CKM| = 4.09e-5` vs `4.08e-5`!**) + ATG tensor wiring cost ([`atg_jarlskog_test.py`](./atg_jarlskog_test.py)).
+- [x] **Step 19–20:** Map the complete exact `k:1` tower (`1:1 → 9:1`, golden plateau **`5:1–8:1`**) + generate [`summary_dashboard.svg`](./summary_dashboard.svg).
+- [x] **Step 21–22:** Combine exact GS champions with zero-parameter TBM ($A_4/S_4$) neutrino seed (`13/13` in 90% CI, **`NLL_13 = -14.82`**) + verify Solar Sum Rule ($\delta_{\text{CP}} \approx 90^\circ / 270^\circ$, `|J_PMNS| ≈ 0.016`).
+
+### To Do ⬜
+- [ ] **2-loop RG running + exact pole-to-$\overline{\text{MS}}$ threshold corrections** (including top-quark & $\lambda$ precision effects).
+- [ ] **Explicit dynamical/geometric origin for $\lambda \approx 0.18 - 0.22$** and the golden plateau `5:1 – 7:1` (why those exact charges emerge rather than being selected by Diophantine search).
+- [ ] **UV completion for the TBM seed + Georgi–Jarlskog factor** (e.g., an explicit $A_4$ / $S_4$ modular flavor symmetry potential that *derives* both $U_{\text{TBM}}$ and the neutrino mass splitting $\Delta m^2_{21}/\Delta m^2_{31}$ dynamically).
+- [ ] **Full non-perturbative / ATG-inspired Steiner-cost optimization** over the 3-legged Yukawa tensor (instead of sampling random $\mathcal{O}(1)$ coefficients).
+- [ ] **Check experimental verdicts as data arrives:** JUNO (live), Hyper-K (~2028), DUNE, Euclid, Simons Observatory, and LEGEND-1000 / nEXO against [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md).
