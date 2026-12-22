@@ -1366,3 +1366,22 @@ Before promoting `Z_16` to `v3.3`, we ran an equal-budget **`n = 600,000`** dist
 - **`Z_12` stays champion** because it is **simpler** (`144` vs `256` quark matrices), gives better `m_e/m_μ` (`0.00590` vs `0.00690`) and `Q_Koide` (`0.6698` vs `0.6716`), and contains `A_4`'s exact `Z_6` phases (`0°, 60°, 120°`), which `Z_16` lacks.
 
 ---
+## Step 62 — `SU(6) ⊃ SU(5) × U(1)_X` Embedding Check (`step62_su6_embedding_check.py`)
+
+Checks whether `14C` embeds cleanly into `SU(6)` (one anomaly-free generation: $\mathbf{15} \oplus \mathbf{\bar{6}} \oplus \mathbf{\bar{6}}'$):
+- Exact anomaly cancellation: `SU(6)³ = +2 - 1 - 1 = 0`, `Tr(U(1)_X) = 0`, `U(1)_X³ = 0`.
+- **Natural Rank-2 bonus:** $\mathbf{\bar{6}} \oplus \mathbf{\bar{6}}'$ automatically contains **two** SM-singlet right-handed neutrinos ($\mathbf{1}, \mathbf{1}'$).
+
+### Head-to-Head: `14C` vs. Unbroken `SU(5)/SU(6)` Sibling (`n = 50,000`, Rank-2 + TBM)
+| Model | `A = (A3, A2, A1)` | `Tr(q)` / `λ` | `IQR` | `90% CI` | `RMS` | `m_c/m_t` (`0.00317`) | `m_u/m_c` (`0.00205`) | `\|J_CKM\|` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`14C` (`u_R=410`)** | `(16, 16, 16)` | `55` / `0.1704` | **`12/15`** | **`15/15`** | **`0.245`** | `0.00703` | **`0.00098`** | `2.57e-5` |
+| `SU(5)/SU(6)` (`u_R=320`) | `(16, 16, 16)` | `55` / `0.1704` | `11/15` | `14/15` | `0.385` | `0.00128` | **`0.03146`** *(15× high!)* | `2.65e-5` |
+| `SU(5)/SU(6)` + `Tr+6` | `(16, 16, 16)` | `61` / `0.1794` | `12/15` | `14/15` | `0.391` | `0.00158` | `0.03463` | `3.52e-5` |
+| `14C` + `Tr+6` | `(16, 16, 16)` | `61` / `0.1794` | `12/15` | **`15/15`** | **`0.249`** | `0.00819` | `0.00121` | `3.40e-5` |
+
+### Verdict
+- **`SU(6)` can host the exact skeleton (`A = 16:16:16`, `Tr(q) = 55`, two singlets $\mathbf{1}, \mathbf{1}'$)**, **but** unbroken `SU(6)` (`u_R = 320`) pushes `m_u/m_c` **`15×` too high** (`0.0315` vs `0.00205`), and `SU(6)`'s own `U(1)_X` (`2:1`, generation-blind) cannot replace `14C`'s `U(1)_FN` (`5:1`).
+- So `14C` still prefers **split/orbifold `SU(5)`** (where `u_R` shifts from `(3,2,0) → (4,1,0)`), with `SU(6)` acting only as an optional higher UV parent that gives two right-handed singlets naturally.
+
+---
