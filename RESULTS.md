@@ -905,6 +905,31 @@ Why the 9-observable quark-only Pareto scan picked `P51`—and why the **neutrin
 
 ---
 
+## Step 37 — Kill-Shot Tests on `14C`: Rare Decays, FCNCs, $\mu\to e\gamma$, and Proton Decay (`kill_shot_rare_decays_test.py`)
+
+Directly tests **common vs. ultra-rare transition probabilities** (`|V_ij|²`, spanning **70,000×**!) and tries to kill **`14C`** ($\lambda_{\text{DSW}} = 0.1704$, `A=16:16:16`, `Tr(q)=55`) with three real-world experimental bounds:
+
+### 1. Transition Probabilities `|V_ij|²` (`PDG 2026` vs. `14C`, `n = 50,000`)
+
+| Transition | PDG 2026 | `14C` Median | IQR | Ratio |
+| :--- | :---: | :---: | :---: | :---: |
+| **`t → b` `|V_tb|²`** | `0.9982` | **`0.9986`** | `0.9968–0.9995` | **`1.00×`** |
+| **`c → s` `|V_cs|²`** | `0.9488` | **`0.9314`** | `0.8385–0.9723` | **`0.98×`** |
+| **`u → d` `|V_ud|²`** | `0.9482` | **`0.9346`** | `0.8411–0.9756` | **`0.99×`** |
+| `s → u` `|V_us|²` | `0.0503` | `0.0653` | `0.0243–0.1586` | `1.30×` |
+| `c → d` `|V_cd|²` | `0.0502` | `0.0652` | `0.0243–0.1586` | `1.30×` |
+| `b → c` `|V_cb|²` | `1.68e-3` | `1.22e-3` | `4.4e-4–3.0e-3` | `0.72×` |
+| `t → s` `|V_ts|²` | `1.63e-3` | `1.22e-3` | `4.5e-4–2.9e-3` | `0.75×` |
+| **`t → d` `|V_td|²`** | `7.34e-5` | **`7.55e-5`** | `2.6e-5–2.0e-4` | **`1.03×`** |
+| `b → u` `|V_ub|²` | `1.46e-5` | `5.24e-5` | `1.8e-5–1.4e-4` | `3.59×` |
+
+### 2. Three Kill-Shot Tests
+1. **`K⁰–K̄⁰` Mixing (`ε_K` FCNC bound):** Mass-basis $Z'$ coupling $|c_{sd}| = 0.152$ requires $M_{Z'} > 255\text{ TeV}$. `14C`'s natural scale is $\lambda M_{\text{Pl}} \approx 4.09\times 10^{17}\text{ GeV}$ (**`>10¹²×` above the bound — SURVIVES!**) *(Honest drawback: no collider can ever see this $Z'$ directly!)*
+2. **`μ → e γ` (MEG II `< 1.5e-13`):** Dipole suppression $\lambda^3 = 4.94\times 10^{-3}$ plus $(v/M_{\text{FN}})^4 \sim 10^{-61}$ (**SURVIVES trivially!**)
+3. **Dimension-5 Proton Decay (`p → K⁺ ν̄`, Super-K `> 5.9×10³³ yr`):** Total charge of $Q_1 Q_1 Q_2 L_1$ is `3+3+2+1 = 9`, suppressing the **decay rate by $\lambda^{18} = 1.46\times 10^{-14}$** (**SURVIVES — explains proton longevity!**)
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
