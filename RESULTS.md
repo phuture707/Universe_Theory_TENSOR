@@ -1425,3 +1425,21 @@ Runs **every** previous kill-shot, invariant, and threshold stress test on **`v3
 - **Ways to still break `v3.3`:** Inverted Ordering (JUNO/DUNE/HK), `m_1 > 0` or `Σ m_ν` significantly above `~60 meV` (DESI/Euclid/Simons Obs.), `m_ββ ≳ 15 meV` (LEGEND-1000/nEXO), CP conservation in leptons (`sin δ_CP ≈ 0`, DUNE/HK), or a direct discovery of `K⁰–K̄⁰`/proton decay violating the high-scale suppression.
 
 ---
+## Step 65 — Perturbative Sweep of Heavy Seesaw & `SU(6)` Scales (`step65_heavy_scale_sweep.py`)
+
+Sweeps the Dirac neutrino coupling `y_D` across the entire perturbative range `[0.001, √(4π) = 3.54]` for `v3.3` (`m_3 = 50.10 meV`, `r = 5.5280`):
+
+| Coupling `y_D` | `M_R1` (`GeV`) | `M_R2` (`GeV`) | Status (`≥ 10⁹` lepto & `≤ 10¹⁶` sub-GUT) |
+| :--- | :---: | :---: | :--- |
+| `0.001` – `0.003` (`m_e`-scale) | `6.1e8` – `5.5e9` | `1.1e8` – `9.9e8` | BELOW leptogenesis bound |
+| **`0.01`** | `6.05e10` | `1.09e10` | **PASS** |
+| **`λ_DSW` (`0.1704`)** | **`1.76e13`** | **`3.18e12`** | **PASS** |
+| **`y_t @1e16` (`0.4367`)** | **`1.15e14`** | **`2.09e13`** | **PASS** |
+| **`g_GUT SM` (`0.5285`)** | **`1.69e14`** | **`3.06e13`** | **PASS** |
+| **`1.00` (Order-1)** | **`6.05e14`** | **`1.09e14`** | **PASS** |
+| **`√(4π)` (`3.5449`, ceiling)** | `7.60e15` | `1.38e15` | **PASS** |
+
+- **100% of natural couplings (`y_D ∈ [0.01, √(4π)]`)** clear **both** the Davidson–Ibarra thermal leptogenesis floor (`≥ 10⁹ GeV`) **and** stay below `M_GUT` (`≤ 10¹⁶ GeV`) — zero tuning required!
+- Heavy `SU(6)` vector-like pair / flavon scales: `λ_DSW^q · M_Pl` = **`4.15×10¹⁷ GeV`** (`q=1`), **`7.07×10¹⁶`** (`q=2`), **`1.20×10¹⁶`** (`q=3`), **`2.05×10¹⁵`** (`q=4`).
+
+---
