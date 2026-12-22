@@ -48,6 +48,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 ## Repository Contents
 
 - [`14C_SUMMARY.md`](./14C_SUMMARY.md) — **Stand-alone summary of our most promising candidate (`14C`)**, scorecard, pre-registered predictions & honest limitations.
+- [`NONCOMMUTATIVITY.md`](./NONCOMMUTATIVITY.md) — How non-commuting matrices connect Heisenberg uncertainty, neutrino oscillations (**`11.16×`** larger commutator than quarks), and CP violation.
 - [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) — Concise preprint-style synthesis of the study.
 - [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–38.
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
@@ -91,6 +92,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`pareto51_showdown.py`](./pareto51_showdown.py) — Step 36: Full 15-observable showdown — **`14C` (`L_L=(1,0,0)`) crushes `P51` (`L_L=(0,0,0)`)** on `sin²θ13` (`0.017` vs `0.251`), **`NLL_15 = -15.17`**, **`13/15` IQR**, **`15/15` 90% CI**!
 - [`kill_shot_rare_decays_test.py`](./kill_shot_rare_decays_test.py) — Step 37: Rare decays (`|V_ij|²` across **70,000×**), `K⁰–K̄⁰` FCNCs, `μ→eγ`, and **dim-5 proton decay** (`λ¹⁸ = 1.5e-14` suppression!).
 - [`test_14c_inverted_backup.py`](./test_14c_inverted_backup.py) — Step 38: Proves `14C` has **no sign-flip or `L_L`-reversal escape hatch** for Inverted Ordering (`sin²θ13 = 0.868`, `r_nu = 0.984` — **33×–39× wrong!**).
+- [`commutator_jarlskog.py`](./commutator_jarlskog.py) — Step 39: Verifies lepton vs. quark non-commutativity (**`11.16×`**) and exact Jarlskog identity (`4.11e-10` relative error).
 
 ---
 
