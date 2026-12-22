@@ -8,16 +8,14 @@
 
 ---
 
-## Current Best Algorithm (`v3.1`, Steps 1–49)
+## Current Best Algorithm (`v3.3` — `SU(6)`-Descended `14C`, Steps 1–63)
 
-Run [`verify_all.py`](./verify_all.py) (zero local imports, **`7/7 PASS` in ~0.45 s**) to reproduce every flagship result:
+Run [`verify_all.py`](./verify_all.py) (zero local imports, **`7/7 PASS` in ~0.42 s**) to reproduce the core `14C`/`v3.0`/`v3.1` checks, and [`step63_su6_reconcile_ur.py`](./step63_su6_reconcile_ur.py) for the **`v3.3` `SU(6)` upgrade**:
 
-1. **Exact anomaly-free leg weights (`14C`):** $Q_L=(3,2,0),\; u_R=(4,1,0),\; d_R=L_L=(1,0,0),\; e_R=(3,2,0)$ → exact $A_3=A_2=A_1=16$ (`1:1:1`), $\mathrm{Tr}(q)=55$.
-2. **String-scale DSW step (zero continuous tuning):** $\lambda_{\text{DSW}} = \sqrt{55/(192\pi^2)} = \mathbf{0.1704}$ ($g_s$ cancels at cutoff $M_s = g_s M_P$), plus `GJ = 3` on $(Y_e)_{22}$.
-3. **Zero-noise discrete `Z_6` quark sector (`C_u, C_d`):** **Circulant `Z_6` (only 36 mats!)** hits all 8 quark observables at **`1.32×` avg factor** (`|J_CKM| = 3.19e-5`); **Symmetric `Z_6` (`7,776` mats)** hits **`1.26×`** ([`v3_z6_symmetry_search.py`](./v3_z6_symmetry_search.py)).
-4. **Zero-noise `v3.1` $A_4$ Modular Rank-2 neutrino sector:** $M_\nu = v_{1'}v_{1'}^T + r e^{i\phi} v_{1''}v_{1''}^T$ rotated by `14C`'s exact complex `45°` `U_e^(23)(π/4, α)` (**NO `P_23` swap, NO `-2λ_DSW`!**):
-   - Fixed: $\mathrm{Re}\tau = -1/2$ ($SL(2,\mathbb{Z})$ CP line), $\phi = 5\pi/4$, $\alpha = 7\pi/6 = 210^\circ$, $m_1 \equiv 0$, $\sum m_\nu \equiv \mathbf{58.70\text{ meV}}$ (`100%` DESI `< 64 meV`).
-   - **2 free params** ($\mathrm{Im}\tau = 1.11581, r = 5.5283$) → **4 Dec 2026 obs at `χ² = 2.312`** (`s2_12 = 0.30360`, `s2_23 = 0.53400`, `s2_13 = 0.02199`, `r_nu = 0.02946`), **`m_ββ = 2.22 meV`**, **`sin δ_CP = +0.9896`** (`2D look-elsewhere: 0.8%`).
+1. **Unbroken `SU(6)`-descended leg weights (only 2 tuples instead of 5!):** $\mathbf{10} = Q_L = u_R = e_R = (3,2,0)$ and $\mathbf{\bar{5}} = d_R = L_L = (1,0,0)$ → exact `SU(6)³ = 0`, `Tr(U(1)_X) = 0`, `U(1)_X³ = 0`, exact $A_3=A_2=A_1=16$ (`1:1:1`), $\mathrm{Tr}(q)=55$.
+2. **String-scale DSW step & two natural singlets:** $\lambda_{\text{DSW}} = \sqrt{55/(192\pi^2)} = \mathbf{0.1704}$ ($g_s$ cancels at $M_s = g_s M_P$), while $\mathbf{\bar{6}} \oplus \mathbf{\bar{6}}'$ automatically supplies **two** SM-singlet right-handed neutrinos ($\mathbf{1}, \mathbf{1}'$) for Minimal Rank-2 seesaw ($m_1 \equiv 0$, $\sum m_\nu \equiv 58.70\text{ meV}$).
+3. **Zero-noise `Z_12` quark sector (NEW all-time record!):** Symmetric `Y_u = Y_u^T` (forced by `10·10·5_H`) + `GJ = 3` hits **`RMS = 0.0409` (`1.10×` avg factor!)**, `m_c/m_t = 0.00328` (`3.5%`), `m_u/m_c = 0.00220` (`7.3%`), **`|J_CKM| = 3.90e-5` (`3.5%`)** *(and `1.28×` even without `GJ_u = 3`!)*.
+4. **Zero-noise `Z_12` `C_e` + $A_4$ Modular Rank-2 neutrinos:** Unchanged since `L_L=(1,0,0), e_R=(3,2,0)` — `χ² = 6.770`, **`r_nu = 0.02943`**, **`m_ββ = 3.03 meV`**, **`sin δ_CP = +0.9536`** *(clean `v3.1 #1` benchmark: `χ² = 2.312`, `m_ββ = 2.22 meV`, `sin δ_CP = +0.9896`)*.
 
 ---
 
@@ -83,7 +81,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`ENTANGLEMENT_AND_SYNTHESIS.md`](./ENTANGLEMENT_AND_SYNTHESIS.md) — **Full 40-step synthesis (`v2.0`)**: entanglement as Schmidt rank > 1, non-commutativity, journey recap & open frontier.
 - [`NONCOMMUTATIVITY.md`](./NONCOMMUTATIVITY.md) — How non-commuting matrices connect Heisenberg uncertainty, neutrino oscillations (**`11.16×`** larger commutator than quarks), and CP violation.
 - [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) — Concise preprint-style synthesis of the study.
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–63 (**`v3.2-final`**).
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–63 (**`v3.3`**).
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
@@ -132,7 +130,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ---
 
-## Experimental / Computational Checklist (Status as of Step 58 — `v3.2-final`)
+## Experimental / Computational Checklist (Status as of Step 63 — `v3.3`)
 
 ### Done ✅
 - [x] **Step 1:** Evolve quark and charged-lepton masses to $10^{16}\text{ GeV}$ via 1-loop SM RG running ([`rg_evolve.py`](./rg_evolve.py)).
@@ -161,6 +159,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [x] **Step 51:** **Full 2-loop SM RGEs** (incl. Higgs quartic `λ_H = -0.0457` metastable vacuum; ratios shift `< 0.6%`, Circulant `Z_12` holds at `1.25×`) + exhaustive `Z_12` `C_e` scans (Skew-Circulant `144` mats → `χ²_nu = 16.95`, Hermitian `6,912` → `18.73`) ([`step51_ce_symmetry_and_full2loop.py`](./step51_ce_symmetry_and_full2loop.py)).
 - [x] **Steps 52–54:** **All computational open items closed** — pole-to-$\overline{\text{MS}}$ threshold matching (`m_t(M_Z) ≈ 171.71 GeV`, `1.255×`), ATG Steiner/tensor wiring cost (`Y_u` `nuc/Frob = 1.0026`, cheaper than `86.3%` of random `Z_12`), and mod-12 algebraic structure + global `v3.2` refit (**`χ² = 6.866`, `r_nu = 0.02943`**, **`m_ββ = 3.04 meV`**, **`sin δ_CP = +0.9527`**) ([`step52_54_close_open_items.py`](./step52_54_close_open_items.py)).
 - [x] **Steps 55–58:** **Significance, invariants, ablation & likelihood** — exact `n=2,500` 2D `p_nu = 0.0052` (`3.09σ–3.35σ` raw / `2.29σ–2.59σ` strict Bonferroni Fisher), total flavor entropy **`0.2263` vs. `0.2262 bits`**, no-hierarchy proof that `Z_12` circulants exact-commute without `14C`, and **`14C` ranked `#1 / 5,659` (`0.02%`)** with `θ_13` suppression ([`step55_exact_pvalue_fisher.py`](./step55_exact_pvalue_fisher.py), [`step56_geometric_invariants.py`](./step56_geometric_invariants.py), [`step57_no_hierarchy_check.py`](./step57_no_hierarchy_check.py), [`step58_14c_likelihood.py`](./step58_14c_likelihood.py)).
+- [x] **Steps 59–63 (`v3.3` Milestone):** Ruled out `Z_9` (`40°`) & fairly tied `Z_16` (`22.5°`) to keep `Z_12`; then embedded `14C` into **unbroken `SU(6)`** (`10 = (3,2,0), 5̄ = (1,0,0)` — **only 2 tuples**, exact `SU(6)³=U(1)_X³=0`, two natural singlets `1, 1'`) with **symmetric `Y_u = Y_u^T` + `GJ = 3`**, setting a **new all-time quark record: `RMS = 0.0409` (`1.10×`), `|J_CKM| = 3.90e-5`** ([`step62_su6_embedding_check.py`](./step62_su6_embedding_check.py), [`step63_su6_reconcile_ur.py`](./step63_su6_reconcile_ur.py)).
 
 ### Computational Open Items: **0 Remaining ✅**
 *(Awaiting only future real-world experimental data: DUNE / Hyper-K for ordering & `δ_CP`, DESI / Euclid / Simons Obs. for `Σ m_ν = 58.70 meV`, and LEGEND-1000 / nEXO for `m_ββ = 2.22–3.04 meV`, plus deeper theoretical UV derivation of why nature chooses these specific integers.)*

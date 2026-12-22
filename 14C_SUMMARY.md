@@ -1,8 +1,16 @@
-# `14C` → `v3.2-final` — Summary of Our Leading Candidate (Steps 1–58)
+# `14C` → `v3.3` (`SU(6)`-Descended) — Summary of Our Leading Candidate (Steps 1–63)
 
-- **Timestamp:** `2026-12-22T11:29:28Z`
-- **Repository:** `phuture707/Universe_Theory_TENSOR` (**58 steps complete, `v3.2-final` tagged**)
+- **Timestamp:** `2026-12-22T14:02:17Z`
+- **Repository:** `phuture707/Universe_Theory_TENSOR` (**63 steps complete, `v3.3` tagged**)
 - **Status:** Promising *effective* flavor-texture framework — **not** a proven Theory of Everything, and **not** a peer-reviewed claim.
+
+---
+
+## What Changed in `v3.3` (Unbroken `SU(6)`!)
+- **Collapses `5` charge tuples down to ONLY `2`:** $\mathbf{10} = Q_L = u_R = e_R = (3, 2, 0)$ and $\mathbf{\bar{5}} = d_R = L_L = (1, 0, 0)$ — **no `u_R` orbifold split needed!**
+- **Two right-handed neutrinos for free:** Each anomaly-free `SU(6)` generation ($\mathbf{15} \oplus \mathbf{\bar{6}} \oplus \mathbf{\bar{6}}'$, `SU(6)³ = Tr(U(1)_X) = U(1)_X³ = 0`) automatically contains **two** SM-singlet neutrinos ($\mathbf{1}, \mathbf{1}'$), motivating Minimal Rank-2 seesaw ($m_1 \equiv 0$, $\sum m_\nu \equiv 58.70\text{ meV}$).
+- **New all-time quark record (`Step 63`):** Enforcing `SU(6)`'s symmetric **`Y_u = Y_u^T`** (`10·10·5_H`) with `Z_12` phases + `GJ = 3` hits **`RMS = 0.0409` (`1.10×` avg factor!)**, `m_c/m_t = 0.00328` (`3.5%`), `m_u/m_c = 0.00220` (`7.3%`), **`|J_CKM| = 3.90e-5` (`3.5%`)** — and **`1.28×`** even without `GJ_u = 3`.
+- **Leptons & neutrinos unchanged:** `L_L=(1,0,0)` and `e_R=(3,2,0)` are identical, so `v3.2-final`'s `Z_12` `C_e` + $A_4$ Rank-2 (`χ² = 6.770`, `m_ββ = 3.03 meV`, `sin δ_CP = +0.9536`) and `v3.1 #1` (`χ² = 2.312`, `m_ββ = 2.22 meV`, `sin δ_CP = +0.9896`) carry straight over!
 
 ---
 
@@ -95,6 +103,7 @@ Think of the model as **one base skeleton (`14C`)** that we upgraded twice to re
 
 ```bash
 python verify_all.py                 # 7/7 PASS in 0.42 s (zero local imports!)
+python step63_su6_reconcile_ur.py   # v3.3 unbroken SU(6) new quark record (1.10x, |J|=3.90e-5)
 python step55_exact_pvalue_fisher.py # Exact n=2,500 p-value & Fisher test
 python step58_14c_likelihood.py      # 14C rank across 23,476 exact GS solutions
 ```

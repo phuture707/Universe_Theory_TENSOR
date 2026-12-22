@@ -1,7 +1,7 @@
 # Pre-Registered Predictions (December 2026)
 
-- **Last updated:** `2026-12-22T11:23:07Z` (**`v3.2-final`, Steps 1–58**)
-- **Active source scripts:** [`verify_all.py`](./verify_all.py), [`v31_stress_test.py`](./v31_stress_test.py), [`step52_54_close_open_items.py`](./step52_54_close_open_items.py)
+- **Last updated:** `2026-12-22T14:02:17Z` (**`v3.3`, Steps 1–63 — unbroken `SU(6)`-descended `14C`**)
+- **Active source scripts:** [`verify_all.py`](./verify_all.py), [`step63_su6_reconcile_ur.py`](./step63_su6_reconcile_ur.py), [`v31_stress_test.py`](./v31_stress_test.py), [`step52_54_close_open_items.py`](./step52_54_close_open_items.py)
 - **Status:** Speculative research log / falsifiable benchmark card (not a peer-reviewed claim).
 
 ---
