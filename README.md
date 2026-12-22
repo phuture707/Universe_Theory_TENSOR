@@ -45,7 +45,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ## Repository Contents
 
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–12.
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–13.
 - [`rg_evolve.py`](./rg_evolve.py) — Step 1: 1-loop SM RG evolution of $g_1, g_2, g_3, Y_u, Y_d, Y_e$ ($M_Z \to 10^{16}\text{ GeV}$).
 - [`tensor_cost_probe.py`](./tensor_cost_probe.py) — Step 2: Parameter-free rank/entropy/Koide/anarchy comparison.
 - [`color_factor_check.py`](./color_factor_check.py) — Step 3: Factor-of-3 (Georgi–Jarlskog) and GST mass-mixing checks.
@@ -58,6 +58,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`wolfenstein_dynkin_test.py`](./wolfenstein_dynkin_test.py) — Step 10: 1-parameter Wolfenstein $(3,2,0)$ + Dynkin $r=3.0$ + GJ=3 test (**9 / 14** observables inside IQR!).
 - [`hybrid_su5_test.py`](./hybrid_su5_test.py) — Step 11: Hybrid models D, E, F (**Model F hits lowest RMS yet: `0.522`** at $\lambda = 0.240$).
 - [`relax_ql_ur_test.py`](./relax_ql_ur_test.py) — Step 12: Relaxing $Q_L=u_R$ (**Model G hits 11 / 14 observables inside IQR**, including **6 / 6 charged-fermion mass ratios**, at $\lambda = 0.210$).
+- [`anomaly_and_tilt_test.py`](./anomaly_and_tilt_test.py) — Step 13: Green–Schwarz anomaly cancellation ($A_3=A_2=A_1$) filter + $L_L$ tilt & $(1,3)$ texture-zero tests.
 
 ---
 

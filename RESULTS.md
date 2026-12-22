@@ -391,6 +391,34 @@ Follows Step 11's diagnosis directly by breaking strict $Q_L = u_R = e_R$ equali
 
 ---
 
+## Step 13 — Green–Schwarz Anomaly Cancellation & $L_L$ Tilt Check (`anomaly_and_tilt_test.py`)
+
+Applies a **real-physics consistency filter** to our models: computing the exact 1-loop mixed gauge anomaly coefficients $(A_3, A_2, A_1)$ for $SU(3)_c^2 U(1)$, $SU(2)_L^2 U(1)$, and $U(1)_Y^2 U(1)$ (GUT-normalized). Exact Green–Schwarz anomaly cancellation compatible with gauge coupling unification requires **$A_3 = A_2 = A_1$** (`1.00 : 1.00 : 1.00`).
+
+### 13A. Anomaly Cancellation Check
+
+| Model | $A_3$ | $A_2$ | $A_1$ | $A_3/A_2$ | $A_1/A_2$ | Passes exact `1:1:1`? |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Model A** (`SU(5)` `10=(3,2,0), 5b=(1,2/3,0)`) | `16.67` | `16.67` | `16.67` | **`1.00`** | **`1.00`** | **YES** |
+| **Model C** (`SU(5)` `10=(3,2,0), 5b=(1,0,0)`) | `16.00` | `16.00` | `16.00` | **`1.00`** | **`1.00`** | **YES** |
+| **Model G** (broken $Q_L \neq u_R$) | `18.00` | `16.00` | `20.40` | `1.12` | `1.27` | **NO** |
+| **Model J** (`G + L_L=(1,1/2,0)`) | `18.00` | `16.50` | `20.70` | `1.09` | `1.25` | **NO** |
+| **Model K** (`G + L_L=(1,1/2,0), eR=(4,1.5,0)`) | `18.00` | `16.50` | `20.10` | `1.09` | `1.22` | **NO** |
+
+### 13B. Compression vs. Pure Anarchy & Fixing the Last 3 Misses
+- **Pure Anarchy** (all charges = 0): `RMS = 1.4969`
+- **Model G** (Step 12 baseline): **`RMS = 0.5243`** (~**2.9× lower error** than pure anarchy, `11 / 14` in IQR)
+- **Model J** (`G + L_L=(1,1/2,0)`): `RMS = 0.6920` (`10 / 14` in IQR) — **fixes BOTH `PMNS sin²θ12` (`0.167`) and `dm²_21/dm²_31` (`0.051`)**, while pulling `sin²θ23` down (`0.242`).
+- **Model J0** (`J + (1,3) texture zero in Y_u, Y_d`): `RMS = 0.6886` (`10 / 14` in IQR) — drops `|V_ub|` from `0.0134 → 0.0087` and snaps `|V_us|` straight from `0.306 → 0.207` (SM **`0.225`**).
+- **NO neutrino prediction (Model J / J0):** $m_1 = \mathbf{0.0043\text{ eV}}$, $\sum m_\nu = \mathbf{0.0643\text{ eV}}$.
+
+### Key Takeaway
+Step 13 gives us a **razor-sharp mathematical filter** for the next step:
+- **Model G** (`11/14`, `RMS = 0.524`) is *phenomenologically* strong, **but fails exact `A3 = A2 = A1` Green–Schwarz anomaly cancellation** because we broke $Q_L = u_R = e_R$ without enforcing the anomaly equations!
+- Next (**Step 14**): we can **exhaustively search ONLY the small-integer charge tuples that *strictly* satisfy $A_3 = A_2 = A_1$** (pure Diophantine arithmetic constraint!) and see which exact anomaly-free model scores highest across all 14 Standard Model observables!
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
