@@ -297,6 +297,42 @@ Tightens the evaluation from coarse windows to a **strictly symmetric median RMS
 
 ---
 
+## Step 10 — 1-Parameter Wolfenstein $(3,2,0)$ + $SU(5)$ Dynkin & Georgi–Jarlskog (`wolfenstein_dynkin_test.py`)
+
+Follows Step 9's diagnosis directly by replacing equal steps $(2,1,0)$ on $\mathbf{10}$ with the Wolfenstein assignment $(3,2,0)$, keeping **only 1 continuous free parameter ($\lambda$)**:
+
+- **Model A (pure Dynkin $r = 3.0$):** $\mathbf{10} = (3, 2, 0)$, $\mathbf{\bar{5}} = (1, 2/3, 0)$ → best $\lambda^* = \mathbf{0.230}$ (`RMS = 0.933`)
+- **Model B (integer FN charges):** $\mathbf{10} = (3, 2, 0)$, $\mathbf{\bar{5}} = (1, 0, 0)$ → best $\lambda^* = \mathbf{0.180}$ (`RMS = 0.701`)
+- **Model C (Model B + zero-param GJ=3 on $(Y_e)_{22}$):** → best $\lambda^* = \mathbf{0.170}$ (`RMS = 0.666`)
+
+### Full 14-Observable Comparison (`n = 25,000` random $\mathcal{O}(1)$ Universes each)
+
+| Observable | SM `@1e16` | Model A (Dynkin, $\lambda=0.23$) | Model B (Int FN, $\lambda=0.18$) | Model C (Int FN + GJ=3, $\lambda=0.17$) |
+| :--- | :---: | :---: | :---: | :---: |
+| `m_c / m_t` | `0.00317` | **`0.00440`** (YES) | **`0.00162`** (YES) | `0.00126` (no) |
+| `m_u / m_c` | `0.00205` | `0.05379` (no) | `0.03501` (no) | `0.03091` (no) |
+| `m_s / m_b` | `0.02123` | **`0.03012`** (YES) | **`0.02190`** (YES) | **`0.01967`** (YES) |
+| `m_d / m_s` | `0.05024` | `0.11446` (no) | **`0.05381`** (YES) | **`0.04754`** (YES) |
+| `m_mu / m_tau` | `0.05882` | `0.02993` (no) | `0.02206` (no) | **`0.03941`** (YES) |
+| `m_e / m_mu` | `0.00474` | `0.11468` (no) | `0.05324` (no) | `0.02083` (no) |
+| `|V_us|` | `0.22543` | **`0.29389`** (YES) | **`0.25989`** (YES) | **`0.24615`** (YES) |
+| `|V_cb|` | `0.04770` | **`0.07049`** (YES) | **`0.04162`** (YES) | **`0.03678`** (YES) |
+| `|V_ub|` | `0.00419` | `0.01789` (no) | `0.00813` (no) | **`0.00694`** (YES) |
+| `PMNS sin²θ12` | `0.30300` | **`0.36036`** (YES) | `0.07125` (no) | `0.05416` (no) |
+| `PMNS sin²θ23` | `0.57200` | `0.19046` (no) | **`0.47576`** (YES) | **`0.47927`** (YES) |
+| `PMNS sin²θ13` | `0.02200` | `0.06255` (no) | **`0.03487`** (YES) | **`0.02250`** (YES) |
+| `dm²_21 / dm²_31` | `0.02960` | **`0.02889`** (YES) | `0.18620` (no) | `0.18271` (no) |
+| `Koide Q_e` | `0.66793` | **`0.67952`** (YES) | `0.73036` (no) | **`0.68980`** (YES) |
+| **Score (In IQR)** | — | **7 / 14** | **7 / 14** | **9 / 14** |
+| **NO $m_1$ ($\sum m_\nu$)** | — | **`0.00296 eV` (`0.0622 eV`)** | `0.00824 eV` (`0.0709 eV`) | **`0.00804 eV` (`0.0706 eV`)** |
+
+### Key Takeaways
+1. **Huge jump in accuracy with 1 continuous parameter:** **Model C** places **9 out of 14** Standard Model observables inside the central 50% (IQR)—including **all three CKM angles** (`0.246, 0.037, 0.0069`), `m_s/m_b`, `m_d/m_s`, `m_mu/m_tau`, `PMNS sin²θ23`, **`PMNS sin²θ13 = 0.0225` (vs `0.0220`!)**, and `Koide Q_e`.
+2. **Remarkably robust neutrino prediction across models (Steps 9 & 10):** Every variant predicts **Normal Ordering** with a **tiny lightest mass $m_1 \approx 0.003 - 0.008\text{ eV}$** and **$\sum m_\nu \approx 0.062 - 0.071\text{ eV}$** (right near the Normal Ordering floor of `0.059 eV`).
+3. **Clear remaining clue:** Both Models B & C still overshoot `m_u / m_c` (`0.031` vs `0.0021` — ~15× too big) because the 1st-gen $\mathbf{10}$ leg only drops by 1 unit of $\lambda$ between generation 2 and 1. Meanwhile Model A (with non-integer `2/3` from Dynkin $r=3.0$) nails `dm²_21/dm²_31 = 0.0289` and `PMNS sin²θ12 = 0.360` that Models B & C miss.
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
