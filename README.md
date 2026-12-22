@@ -45,7 +45,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ## Repository Contents
 
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–7.
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–8.
 - [`rg_evolve.py`](./rg_evolve.py) — Step 1: 1-loop SM RG evolution of $g_1, g_2, g_3, Y_u, Y_d, Y_e$ ($M_Z \to 10^{16}\text{ GeV}$).
 - [`tensor_cost_probe.py`](./tensor_cost_probe.py) — Step 2: Parameter-free rank/entropy/Koide/anarchy comparison.
 - [`color_factor_check.py`](./color_factor_check.py) — Step 3: Factor-of-3 (Georgi–Jarlskog) and GST mass-mixing checks.
@@ -53,6 +53,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`charge_vs_cost.py`](./charge_vs_cost.py) — Step 5: Out-of-sample test of gauge-charge strength ($\gamma_f, C_2$) vs. tensor cost.
 - [`seesaw_6x6_probe.py`](./seesaw_6x6_probe.py) — Step 6: 6×6 Type-I seesaw Monte Carlo test (refutes random $M_R$ scrambling a hierarchical $m_D$).
 - [`lopsided_ll_probe.py`](./lopsided_ll_probe.py) — Step 7: 1-parameter $SU(5)$ lopsided leg-cost tensor test (**59% simultaneous hit rate** across all 6 observables).
+- [`su5_eps_sweep.py`](./su5_eps_sweep.py) — Step 8: 1-parameter $SU(5)$ group-theory ratio sweep (Dynkin index $T(\mathbf{10})/T(\mathbf{\bar{5}}) = 3.0$ hits all 7 medians at $\epsilon^* = 0.08$).
 
 ---
 

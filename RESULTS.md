@@ -220,6 +220,36 @@ What remains unexplained (the next deep question):
 
 ---
 
+## Step 8 — $SU(5)$ Group-Theory Leg-Ratio Sweep & Koide Check (`su5_eps_sweep.py`)
+
+**Hypothesis tested:** Instead of setting $w_{\bar{5}} = (1,1,1)$ by hand, derive the asymmetry between the $\mathbf{10}$ leg $(Q_L, u_R, e_R)$ and the $\mathbf{\bar{5}}$ leg $(d_R, L_L)$ directly from **$SU(5)$ group theory** using **only 1 free parameter ($\epsilon$)**:
+$$w_{10} = (\epsilon^2,\, \epsilon,\, 1), \qquad w_{\bar{5}} = (\epsilon^{2/r},\, \epsilon^{1/r},\, 1)$$
+where $r = \kappa_{10} / \kappa_{\bar{5}}$ is one of three fixed representation ratios:
+- Quadratic Casimir ratio: $C_2(\mathbf{10}) / C_2(\mathbf{\bar{5}}) = 3.6 / 2.4 = \mathbf{1.5}$
+- Tensor-index ratio: $\mathbf{10}$ (rank-2 antisymmetric) vs. $\mathbf{\bar{5}}$ (rank-1 vector) = $\mathbf{2.0}$
+- Dynkin index ratio: $T(\mathbf{10}) / T(\mathbf{\bar{5}}) = (3/2)/(1/2) = \mathbf{3.0}$
+
+### Best-Fit $\epsilon^*$ per $SU(5)$ Rule (`n = 8,000` random $\mathcal{O}(1)$ Universes per grid point)
+
+*Targets at $10^{16}\text{ GeV}$: Up = `1.003`, Down = `1.022`, Lepton = `1.057`, Neutrino = `1.16–1.45`, CKM = `0.328`, PMNS = `1.357`, Koide $Q_e = 0.6679$.*
+
+| $SU(5)$ Rule ($r$) | $\epsilon^*$ | `Hit6%` | Up | Down | Lep | $\nu$ | CKM | PMNS | $Q_e$ median |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Casimir** ($r = 1.5$) | `0.12` | `1.6%` | `1.021` | `1.042` | `1.041` | `1.075` | `0.423` | `0.756` | `0.6786` |
+| **Tensor rank** ($r = 2.0$) | `0.10` | `7.7%` | `1.015` | `1.045` | `1.044` | `1.126` | `0.346` | `0.942` | `0.6713` |
+| **Dynkin** ($r = 3.0$) | **`0.08`** | **`30.5%`** | **`1.009`** | **`1.046`** | **`1.045`** | **`1.226`** | **`0.267`** | **`1.187`** | **`0.6673`** |
+| **Pure flat $\bar{5}$** ($r = \infty$) | `0.02` | `81.0%`\* | `1.001` | `1.016` | `1.016` | `1.543` | `0.062`\* | `1.690` | `0.7821` |
+
+*\*Note on honesty:* `Pure flat 5bar` at `eps = 0.02` scores `81.0%` only because the `Hit6` window used `CKM <= 0.60`, which passes `CKM = 0.062` even though it is **5× too small** compared to the observed `0.328` (and its Koide median `0.7821` misses `0.6679` completely — only `0.36%` of samples land within `|Q_e - 2/3| < 0.005`).
+
+### Standout Observation
+With **$r = T(\mathbf{10})/T(\mathbf{\bar{5}}) = 3.0$** and **one single parameter $\epsilon^* = 0.08$** (which sits right next to $\frac{1}{2}\sqrt{\alpha_{\text{GUT}}} \approx 0.075$):
+- **All 7 medians land close to the real Standard Model at once:**
+  Up `1.009` (`1.003`), Down `1.046` (`1.022`), Lep `1.045` (`1.057`), $\nu$ `1.226` (`1.16–1.45`), CKM `0.267` (`0.328`), PMNS `1.187` (`1.357`), and **Koide $Q_e = 0.6673$** (`0.6679`).
+- **Crucial caveat on Koide $Q_e$:** Because $Q_e$ decreases smoothly as $\epsilon$ rises (from `0.7821` at `eps=0.02` down toward `0.67` around `eps=0.08–0.12`), the fact that the *median* crosses `2/3` near `eps=0.08` could be partly a smooth-crossover effect rather than a sharp dynamical attractor—we should check the **width** of the $Q_e$ distribution before claiming anything about Koide!
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
