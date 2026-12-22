@@ -48,6 +48,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 ## Repository Contents
 
 - [`verify_all.py`](./verify_all.py) — **Self-contained master verification suite** (zero local imports, runs in ~0.44 s): double-checks all 6 flagship results (`16:16:16` anomalies/DSW, 2-loop SM RGEs, `14C` Rank-2 + TBM `13/15` IQR / `15/15` 90% CI, Jarlskog commutator identity `3.87e-12`, FCNC/proton decay, and `v3.0 L2` zero-noise exact $A_4$ Rank-2 `χ² = 0.0165`).
+- [`investigate_caveats_and_coeffs.py`](./investigate_caveats_and_coeffs.py) — Step 44: Audits all 3 caveats (`M_s` vs. `M_P` DSW scale, unbiased `v3.0 L2` phase/angle scans + 2D look-elsewhere, and discrete `Z_4/Z_6/Z_8` roots-of-unity coefficients + $A_4$ forms at $\tau^*$).
 - [`14C_SUMMARY.md`](./14C_SUMMARY.md) — **Stand-alone summary of our most promising candidate (`14C`)**, scorecard, pre-registered predictions & honest limitations.
 - [`ENTANGLEMENT_AND_SYNTHESIS.md`](./ENTANGLEMENT_AND_SYNTHESIS.md) — **Full 40-step synthesis (`v2.0`)**: entanglement as Schmidt rank > 1, non-commutativity, journey recap & open frontier.
 - [`NONCOMMUTATIVITY.md`](./NONCOMMUTATIVITY.md) — How non-commuting matrices connect Heisenberg uncertainty, neutrino oscillations (**`11.16×`** larger commutator than quarks), and CP violation.

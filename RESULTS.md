@@ -1002,3 +1002,43 @@ Locks the three near-exact numbers seen in Step 42 Variant B — $\operatorname{
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
 - Low-rank proximity, anarchy, and factor-of-3 / GST relations are known empirical clues in flavor physics; they do **not** yet constitute a derived first-principles theory.
+
+## Step 44 — First-Principles Caveat Audit & Discrete Coefficients (`investigate_caveats_and_coeffs.py`)
+
+Honestly audits the three main caveats flagged after `verify_all.py`:
+
+### A. DSW Scale $\lambda_{\text{DSW}}$: String Cutoff $M_s$ vs. Planck Cutoff $M_P$
+In heterotic Green–Schwarz anomaly cancellation, $\xi_{\text{FI}}/M_P^2 = g_s^2 \operatorname{Tr}(q)/(192\pi^2)$. If the Froggatt–Nielsen cutoff is $M_P$, then $\lambda$ depends on $g_s$; if the cutoff is the **string scale $M_s = g_s M_P$**, $g_s$ **cancels out exactly** leaving $\lambda_s = \sqrt{55/(192\pi^2)} = \mathbf{0.1704}$:
+
+| Scale | $\lambda$ | `IQR` | `90% CI` | `RMS` | `14C` `|θ_23^e|` med (IQR) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| SM $M_P$ (`g=0.53`) | `0.0903` | `4/13` | `7/13` | `0.759` | `0.782 rad` (`0.52–1.04`) |
+| MSSM $M_P$ (`g=0.70`) | `0.1193` | `6/13` | `12/13` | `0.479` | `0.782 rad` (`0.52–1.04`) |
+| **`M_s` / `g=1.0` (DSW)** | **`0.1704`** | **`11/13`** | **`13/13`** | **`0.253`** | `0.774 rad` (`0.52–1.02`) |
+| `0.200` | `0.2000` | `10/13` | `12/13` | `0.303` | `0.774 rad` (`0.53–1.03`) |
+| Cabibbo | `0.2243` | `9/13` | `11/13` | `0.388` | `0.772 rad` (`0.51–1.02`) |
+
+### B. Unbiased Audit of `v3.0 L2` Post-Hoc Locks
+- **$\operatorname{Re}\tau = -1/2$:** Genuine first-principles **CP-invariant boundary** of $SL(2,\mathbb{Z})$ ($\tau \to -\tau^*$).
+- **24 rational phases $\phi = k\pi/n$ ($n\le 8$):** **`5π/4` (`225°`) is #1 at `χ² = 0.016`** — **140× lower** than #2 (`4π/3`, `χ² = 2.290`).
+- **9 simple formulas for $\theta_{23}^e$:** **`-2λ_DSW` (`-0.3407 rad`) is #1 at `χ² = 0.016`** — **80× lower** than #2 (`-π/8`, `χ² = 1.283`). *Honest catch:* bare `14C` (`L_L=(1,0,0)`) predicts a larger median $|\theta_{23}^e| = 0.774\text{ rad}$ (`IQR 0.52–1.02`), so `-2λ_DSW` remains an extra ansatz.
+- **2D Look-Elsewhere (`120` random $(\phi, \theta_{23}^e)$ pairs):** **`0.0%`** hit `χ² < 0.05`, **`0.0%`** hit `χ² < 1.0`, **`2.5%`** hit `χ² < 5.0` (median **`χ² = 74.29`**).
+
+### C. Discrete Roots-of-Unity Coefficients & Modular Forms at $\tau^*$
+Replacing continuous Gaussian random $\mathcal{O}(1)$ entries with **unit-magnitude discrete roots of unity** (`|C_ij| = 1`):
+
+| Coefficient Set (`lam = 0.1704`) | `IQR` | `90% CI` | `RMS` |
+| :--- | :---: | :---: | :---: |
+| `gaussian` (baseline) | `11/13` | `13/13` | `0.253` |
+| `ones` (all `1`) | `0/13` | `0/13` | `12.123` |
+| `signs` (`±1`, real only) | `7/13` | `11/13` | `7.237` |
+| **`Z_4` (`±1, ±i`)** | `7/13` | `11/13` | **`0.286`** |
+| `Z_3` (`1, ω, ω²`) | `6/13` | `12/13` | `0.539` |
+| **`Z_6` (`±1, ±ω, ±ω²`)** | `7/13` | `12/13` | **`0.268`** |
+| **`Z_8` (`e^{ikπ/4}`)** | `7/13` | `12/13` | **`0.264`** |
+
+And evaluating the exact $A_4$ weight-2 modular forms at `L2`'s $\tau^* = -0.5 + 1.11571i$:
+- $Y_1 = 0.9892$ (`arg = 0.0°`), $Y_2 = -0.2881 + 0.4990i$ (`|Y_2| = 0.5762`, **`arg = +120.0°`**), $Y_3 = 0.0839 + 0.1453i$ (`|Y_3| = 0.1678`, **`arg = +60.0°`**) — **exact `Z_6` Eisenstein phases** forced by the CP-invariant boundary $\operatorname{Re}\tau = -1/2$!
+- Notable ratio: `|Y_3 / Y_1| = 0.1696` vs. $\lambda_{\text{DSW}} = 0.1704$ (`0.4%` difference — logged as an intriguing numerical coincidence, not yet derived).
+
+---
