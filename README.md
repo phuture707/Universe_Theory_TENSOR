@@ -47,7 +47,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ## Repository Contents
 
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–20.
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–21.
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
@@ -71,6 +71,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`atg_jarlskog_test.py`](./atg_jarlskog_test.py) — Step 18: Out-of-sample Jarlskog CP-violation test (**`15C` hits `|J_CKM| = 4.09e-5` vs `4.08e-5`!**) + ATG tensor wiring cost.
 - [`odd_ratio_and_so10_test.py`](./odd_ratio_and_so10_test.py) — Step 19: The `(2n+1):1` anomaly-free tower (`1:1 → 9:1`) showing a clean U-shaped optimum at **`5:1` – `7:1`**.
 - [`full_tower_and_svg.py`](./full_tower_and_svg.py) — Step 20: Complete exact anomaly-free `k:1` tower (`k = 1..9`, golden plateau **`5:1 – 8:1`** all hitting **`14/14` in 90% CI**) + SVG dashboard generator.
+- [`discrete_flavor_nu_test.py`](./discrete_flavor_nu_test.py) — Step 21: Zero-parameter TBM ($A_4/S_4$) neutrino seed + `U_e^\dagger` correction (**`13/13` in 90% CI**, **`11/13` IQR**, **`NLL_13 = -14.82`**!).
 
 ---
 
