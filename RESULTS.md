@@ -1443,3 +1443,23 @@ Sweeps the Dirac neutrino coupling `y_D` across the entire perturbative range `[
 - Heavy `SU(6)` vector-like pair / flavon scales: `λ_DSW^q · M_Pl` = **`4.15×10¹⁷ GeV`** (`q=1`), **`7.07×10¹⁶`** (`q=2`), **`1.20×10¹⁶`** (`q=3`), **`2.05×10¹⁵`** (`q=4`).
 
 ---
+## Step 66 — Flavor ↔ Curvature & Gravity Bridge (`step66_flavor_gravity_bridge.py`)
+
+Honest 3-part test of every real mathematical place where `v3.3` touches curvature / gravity:
+
+### 1. Heterotic Green–Schwarz `R∧R ↔ F∧F` Gravitational Anomaly
+- Visible `Tr(q) = 55` gives `55 / 24 = 2.29` (vs `A = 16`). Exact `R∧R` matching requires `Tr_ALL(q) = 24 × 16 = 384` (leaving `329` in hidden/singlet sectors).
+- *Honest catch:* plugging `384` directly into $\lambda_{\mathrm{DSW}}$ gives **`0.450`** (`√(2/π²)`, **`2.6×` too big** for `v3.3` unless the flavon carries a larger charge or hidden singlets enter separately).
+
+### 2. Curved Modular Geometry at `v3.3`'s $\tau^* = -0.5 + 1.11895i$ (`eps = 1e-2`)
+- **Hyperbolic Poincaré metric (`K = -1`):** `g_xx = g_yy = 0.7987`.
+- **Bures quantum flavor metric of $\rho_\nu(\tau)$:** **`g_xx = 1.2168` (`1.52×`)**, **`g_yy = 1.0719` (`1.34×`)**, **`g_yy / g_xx = 0.881`** (nearly isotropic / conformally aligned with `K = -1` hyperbolic space!).
+- **Frobenius metric:** `g_xx = 2.3394`, `g_yy = 2.0516` (`ratio = 0.877`).
+- *Honest boundary:* This is curvature of the **2D internal modular space** $\mathbb{H}$, **not** 4D Einstein spacetime curvature $g_{\mu\nu}$.
+
+### 3. Neutrino Mass Scale vs. Dark-Energy Curvature ($\rho_\Lambda^{1/4} \approx 2.25\text{ meV}$)
+- **`v3.1 #1` `m_ββ` = `2.223 meV`** (`0.988×` — **`1.2%`!**) · **`v3.3` `m_ββ` = `3.030 meV`** (`1.347×`)
+- `m_2 = 8.595 meV` (`3.82×`) · `m_3 = 50.100 meV` (`22.27×`) · `Σ m_ν = 58.695 meV`
+- *Honest note:* Famous empirical "meV coincidence," not yet a derivation of $\Lambda$.
+
+---
