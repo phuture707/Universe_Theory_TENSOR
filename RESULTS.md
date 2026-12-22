@@ -819,6 +819,22 @@ This is why **combining JUNO + NuFIT + DESI DR2 + $0\nu\beta\beta$** is lethal: 
 
 ---
 
+## Step 32 — Zero-Noise $A_4$ Modular Seesaw Under Hard DESI DR2 Leashes (`modular_a4_desi_leash.py`)
+
+Tests whether the zero-noise minimal weight-2 $A_4$ Type-I seesaw (`M_triplet + g1*S1 + g2*S2`) can stay accurate when **forbidden from cheating** in the heavy quasi-degenerate corner:
+
+| DESI DR2 Leash | `χ²` (↓) | `s2_12` (`0.3036`) | `s2_23` (`0.572`) | `s2_13` (`0.0220`) | `r_nu` (`0.0294`) | `sum(m_ν)` | `m_ββ` | `sin(δ_CP)` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| *Unleashed (Step 31)* | `13.69` | `0.3036` (`-0.0σ`) | `0.480` (`-3.7σ`) | `0.0220` (`+0.0σ`) | `0.0294` (`-0.0σ`) | `365.2 meV` | `118.5 meV` | `+1.000` |
+| **A. $w_0w_a$CDM `< 163 meV`** | **`25.86`** | `0.3035` (`-0.0σ`) | `0.445` (`-5.1σ`) | `0.0220` (`+0.0σ`) | `0.0294` (`-0.0σ`) | `163.0 meV` | `47.4 meV` | **`-0.981`** |
+| **B. Tight NO `< 80 meV`** | **`59.63`** | `0.3039` (`+0.0σ`) | `0.379` (`-7.7σ`) | `0.0222` (`+0.4σ`) | `0.0293` (`-0.1σ`) | `80.0 meV` | `14.2 meV` | **`+0.990`** |
+| **C. Strict $\Lambda$CDM `< 64 meV`** | **`430.68`** | `0.2302` (`-11.5σ`) | `0.978` (`+16.2σ`) | `0.0220` (`-0.0σ`) | `0.0247` (`-6.0σ`) | `64.0 meV` | `0.48 meV` | `+0.745` |
+
+### Plain-English Verdict
+As you tighten the galaxy-survey weight limit from **365 → 163 → 80 → 64 meV**, the zero-noise $A_4$ seesaw **suffocates in real time** (`χ² = 13.7 → 25.9 → 59.6 → 430.7`). If **Euclid + DESI + Simons Observatory** confirm strict $\Lambda$CDM ($\sum m_\nu < 64\text{ meV}$), this entire minimal weight-2 $A_4$ seesaw is **killed**—giving us a razor-sharp experimental guillotine between it and our lighter **`8. Dynkin (2,1,0)` / `5:1 14C`** models!
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
