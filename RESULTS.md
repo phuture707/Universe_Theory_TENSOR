@@ -1,0 +1,88 @@
+# Numerical Results Log (No Neutrinos Yet)
+
+- **Timestamp:** `2026-12-22T00:30:19Z`
+- **Model:** 1-loop Standard Model Renormalization Group Equations (GUT-normalized $g_1 = \sqrt{5/3}\,g'$)
+- **Inputs:** Standard $\overline{\text{MS}}$ masses and gauge couplings at $M_Z = 91.1876\text{ GeV}$ ($v = 246.22\text{ GeV}$)
+- **Excluded (for now):** Neutrinos (Weinberg operator / seesaw block)
+- **Scripts:** [`rg_evolve.py`](./rg_evolve.py) · [`tensor_cost_probe.py`](./tensor_cost_probe.py) · [`color_factor_check.py`](./color_factor_check.py)
+
+---
+
+## Step 1 — 1-Loop SM RG Evolution (`rg_evolve.py`)
+
+Runs in **9.8 ms** on Python (`numpy` + `scipy`). Evolves $g_1, g_2, g_3$ and the full 3×3 complex Yukawa matrices $Y_u, Y_d, Y_e$ from $M_Z$ to $10^{16}\text{ GeV}$ using the left-multiplication matrix form so CKM running is preserved.
+
+| Scale (GeV) | $g_1$ | $g_2$ | $g_3$ | $y_t$ | $y_b$ | $y_\tau$ | $m_b / m_\tau$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `9.12e+01` ($M_Z$) | 0.461 | 0.652 | 1.214 | 0.986 | 0.0164 | 0.0100 | 1.632 |
+| `1.00e+03` | 0.468 | 0.639 | 1.060 | 0.880 | 0.0141 | 0.0102 | 1.379 |
+| `1.00e+06` | 0.487 | 0.606 | 0.816 | 0.703 | 0.0104 | 0.0104 | **1.002** |
+| `1.00e+10` | 0.517 | 0.568 | 0.657 | 0.576 | 0.0080 | 0.0103 | 0.777 |
+| `1.00e+14` | 0.554 | 0.537 | 0.565 | 0.495 | 0.0066 | 0.0101 | 0.660 |
+| `1.00e+16` (GUT) | 0.576 | 0.523 | 0.531 | 0.463 | 0.0061 | 0.0099 | 0.621 |
+
+CKM mixing evolution:
+- $M_Z$: $|V_{us}| = 0.22539$, $|V_{cb}| = 0.04189$, $|V_{ub}| = 0.00368$, $\||V|-I\|_F = 0.32627$
+- $10^{16}\text{ GeV}$: $|V_{us}| = 0.22543$, $|V_{cb}| = 0.04770$, $|V_{ub}| = 0.00419$, $\||V|-I\|_F = 0.32792$
+
+---
+
+## Step 2 — Parameter-Free Tensor / Matrix Cost Probe (`tensor_cost_probe.py`)
+
+All shape metrics are computed on **normalized singular values** $\hat{\sigma} = \sigma / \|\sigma\|_2$ so overall scale cancels out. Random baseline: **50,000** complex 3×3 Gaussian (Ginibre) matrices.
+
+| State / Sector | $\|Y\|_*/\|Y\|_F$ | $S_{\text{vN}}$ | Effective Rank | Koide $Q$ | Koide Angle $\theta_K$ | Distance to Rank-1 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Pure Rank-1** $(0,0,1)$ | `1.00000` | `0.00000` | `1.0000` | `1.00000` | `54.736°` | `0.00000` |
+| **Up quarks** `@M_Z` | `1.00361` | `0.00014` | `1.0002` | `0.88857` | `52.231°` | `0.00361` |
+| **Up quarks** `@1e16` | **`1.00317`** | **`0.00011`** | **`1.0001`** | `0.89482` | `52.386°` | **`0.00317`** |
+| **Down quarks** `@M_Z` | `1.01941` | `0.00285` | `1.0031` | `0.74842` | `48.136°` | `0.01867` |
+| **Down quarks** `@1e16` | **`1.02207`** | **`0.00359`** | **`1.0039`** | `0.73623` | `47.711°` | **`0.02126`** |
+| **Charged leptons** `@M_Z` | `1.05728` | `0.02093` | `1.0233` | `0.66792` | `45.054°` | `0.05875` |
+| **Charged leptons** `@1e16` | **`1.05727`** | **`0.02093`** | **`1.0233`** | **`0.66793`** | **`45.054°`** | **`0.05875`** |
+| **Random 3×3** *(anarchy)* | `1.50211` | `0.60253` | `1.9582` | `0.37221` | `18.010°` | `0.53858` |
+| **Flat** $(1,1,1)$ | `1.73205` | `1.00000` | `3.0000` | `0.33333` | `0.000°` | `0.91940` |
+
+### Key Takeaways from Step 2
+1. **Huge separation from random 3×3 anarchy** ($\|Y\|_*/\|Y\|_F = 1.5021 \pm 0.0824$ at $10^{16}\text{ GeV}$):
+   - Up quarks: **`-6.06 σ`** (99.9990% rank-1 dominance)
+   - Down quarks: **`-5.83 σ`** (99.9548% rank-1 dominance)
+   - Charged leptons: **`-5.40 σ`** (99.6552% rank-1 dominance)
+2. **Monotonic ordering in $\theta_K$ (and rank-1 proximity):**
+   Pure rank-1 (`54.7°`) → Up (`52.4°`) → Down (`47.7°`) → Charged leptons (`45.1°`, virtually on the exact `45.000°` Koide cone) → Random (`18.0°`) → Flat (`0.0°`).
+3. **Geometric ladder test $(1, \epsilon, \epsilon^2)$ at $10^{16}\text{ GeV}$:**
+   - Up quarks: $m_2/m_3 = 0.00317$, $m_1/m_2 = 0.00205$, $\epsilon \approx 0.00255$, $|\ln(r_{12}/r_{23})| = 0.434$ (fairly geometric)
+   - Down quarks: $m_2/m_3 = 0.02123$, $m_1/m_2 = 0.05024$, $\epsilon \approx 0.03266$, $|\ln(r_{12}/r_{23})| = 0.861$ (moderate)
+   - Charged leptons: $m_2/m_3 = 0.05882$, $m_1/m_2 = 0.00474$, $\epsilon \approx 0.01669$, $|\ln(r_{12}/r_{23})| = 2.519$ (strongly non-geometric — twisted by ~12×)
+
+---
+
+## Step 3 — Color Factor-of-3 (Georgi–Jarlskog) & GST Check (`color_factor_check.py`)
+
+Testing whether the twist between down quarks and charged leptons matches the classic $N_c = 3$ arithmetic factors $(m_b/m_\tau, m_s/m_\mu, m_d/m_e) \approx (1, 1/3, 3)$:
+
+| Scale (GeV) | $m_b/m_\tau$ | $m_s/m_\mu$ | $m_d/m_e$ | $\det(Y_d/Y_e)$ | $(m_d/m_s)/(m_e/m_\mu)$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **GJ target** | `1.000` | `0.333` | `3.000` | `1.000` | `9.000` |
+| `9.12e+01` ($M_Z$) | 1.632 | 0.518 | 5.487 | 4.635 | 10.603 |
+| `1.00e+03` | 1.379 | 0.446 | 4.727 | 2.906 | 10.604 |
+| **`1.00e+06`** | **`1.002`** | **`0.337`** | **`3.576`** | **`1.208`** | **`10.604`** |
+| `1.00e+10` | 0.777 | 0.271 | 2.874 | 0.605 | 10.605 |
+| `1.00e+14` | 0.660 | 0.236 | 2.501 | 0.389 | 10.606 |
+| `1.00e+16` | 0.621 | 0.224 | 2.376 | 0.330 | 10.606 |
+
+Rescaled by $m_\tau / m_b$ at $10^{16}\text{ GeV}$ (removing overall $Y_d/Y_e$ normalization):
+- 3rd gen: **`1.0000`** (target `1.000`)
+- 2nd gen: **`0.3609`** (target `0.333 = 1/3`)
+- 1st gen: **`3.8281`** (target `3.000 = 3`)
+
+### Gatto–Sartori–Tonin (GST) Texture-Zero Relation
+- $M_Z$: $|V_{us}| = 0.22539$ vs. $\sqrt{m_d/m_s} = 0.22411$ (~0.57% agreement)
+- $10^{16}\text{ GeV}$: $|V_{us}| = 0.22543$ vs. $\sqrt{m_d/m_s} = 0.22414$ (~0.57% agreement)
+
+---
+
+## Caveats
+- 1-loop SM running only (2-loop RGEs, Higgs quartic coupling $\lambda$, and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
+- Neutrinos are intentionally excluded at this stage.
+- Low-rank proximity and factor-of-3 / GST relations are known empirical clues in flavor physics; they do **not** yet constitute a derived first-principles theory.
