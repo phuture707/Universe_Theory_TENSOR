@@ -1,14 +1,32 @@
 # Pre-Registered Predictions (December 2026)
 
-- **Timestamp:** `2026-12-22T01:04:14Z`
-- **Source script:** [`observable_predictions.py`](./observable_predictions.py) (`n = 50,000` random $\mathcal{O}(1)$ universes per finalist)
+- **Last updated:** `2026-12-22T11:23:07Z` (**`v3.2-final`, Steps 1–58**)
+- **Active source scripts:** [`verify_all.py`](./verify_all.py), [`v31_stress_test.py`](./v31_stress_test.py), [`step52_54_close_open_items.py`](./step52_54_close_open_items.py)
 - **Status:** Speculative research log / falsifiable benchmark card (not a peer-reviewed claim).
 
 ---
 
-## Summary Table (All values in `meV`; divide by `1000` for `eV`)
+## Current Active Predictions (`v3.1` & `v3.2-final`, `Z_12` + `A_4` Rank-2)
 
-*Format: **median** `(5% – 95% interval)`, anchored to NuFIT 6.0 Normal Ordering ($\Delta m^2_{21} = 7.43\times 10^{-5}\text{ eV}^2$, $\Delta m^2_{31} = 2.51\times 10^{-3}\text{ eV}^2$).*
+*Anchored to **JUNO 207-day** ($\Delta m^2_{21} = 7.388\times 10^{-5}\text{ eV}^2$, $\sin^2\theta_{12} = 0.3036 \pm 0.0064$) + **NuFIT 6.0 NO** ($\Delta m^2_{31} = 2.51\times 10^{-3}\text{ eV}^2$). Minimal Rank-2 enforces $m_1 \equiv 0.000\text{ meV}$ and $\sum m_\nu \equiv 58.70\text{ meV}$ **exactly** (zero random cloud!).*
+
+| Active Model | Ordering | $m_1$ (`meV`) | $\sum m_\nu$ (`meV`) | $m_\beta$ (`meV`) | $m_{\beta\beta}$ (`meV`, Majorana) | `sin²θ_12` | `sin²θ_23` | `sin²θ_13` | **`sin(δ_CP)`** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`v3.2-final` (`Z_12` full `C_e`)** | **NO** | **`0.000`** | **`58.70`** | `8.78` | **`3.04`** | `0.3114` | `0.5185` | `0.0215` | **`+0.9527`** |
+| **`v3.1 #1` (`α=210°, φ=225°`)** | **NO** | **`0.000`** | **`58.70`** | **`8.78`** | **`2.22`** | **`0.3036`** | **`0.5340`** | **`0.0220`** | **`+0.9896`** |
+| **`v3.1 #2` (`α≡φ≡225°`)** | **NO** | **`0.000`** | **`58.70`** | `8.78` | **`2.22`** | **`0.3036`** | `0.6448` | **`0.0220`** | **`+1.0000`** |
+| **`v3.1 #3` (`α=30°`, LO)** | **NO** | **`0.000`** | **`58.70`** | `8.78` | **`2.22`** | `0.3038` | `0.4661` | **`0.0220`** | **`-0.9896`** |
+| **`14C` Rank-2 + TBM (50k MC)** | **NO** | **`0.000`** | **`58.70`** | `8.24` | `1.81` | `0.339` | `0.481` | `0.0171` | `|J|≈0.016` |
+
+- **DESI DR2 $\Lambda$CDM (`< 64 meV` 95% CL):** **`100.0%` PASS** (`58.70 meV`).
+- **Inverted Ordering escape hatch (`Step 38`):** **NONE** (`14C-IO` fails `θ_13` & `r_nu` by `33×–39×`).
+- **Exact quark CP (`v3.2` Circulant `Z_12`):** `|J_CKM| = 4.81e-5` (2-loop SM: `4.04e-5`).
+
+---
+
+## Historical Baseline — Step 17 (`2026-12-22T01:04:14Z`, Pre-Rank-2 / Pre-`Z_12`)
+
+*Preserved untouched for transparent timestamping (`observable_predictions.py`, `n = 50,000` random $\mathcal{O}(1)$ universes; NuFIT 6.0 $\Delta m^2_{21} = 7.43\times 10^{-5}\text{ eV}^2$, $\Delta m^2_{31} = 2.51\times 10^{-3}\text{ eV}^2$).*
 
 | Finalist | Exact `A3=A2=A1`? | Ordering | $m_1$ (`meV`) | $\sum m_\nu$ (`meV`) | $m_\beta$ (`meV`) | $m_{\beta\beta}$ (`meV`, Majorana) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
