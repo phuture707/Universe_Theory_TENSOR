@@ -797,6 +797,28 @@ Quantum uncertainty (Heisenberg) does **not** make Lagrangian coupling constants
 
 ---
 
+## Step 31 — Full Zero-Noise $A_4$ Modular Type-I Seesaw (`modular_a4_full_seesaw.py`)
+
+Extends Step 30 (`χ² = 691`) with the exact $A_4$ $\mathbf{1}'$ singlet contraction $S_2$:
+$$M_R(\tau, g_1, g_2) = M_{\text{triplet}}(\tau) + g_1 S_1 + g_2 S_2$$
+
+### 1. Full Zero-Noise $A_4$ Seesaw (NO) — **`χ²` drops `34,947×` (`478,364 → 13.69`!)**
+- $\tau^* = +0.11808 + 1.69433\,i$, $g_1^* = 6.0000\,e^{+90.0^\circ i}$, $g_2^* = 0.1829\,e^{+231.6^\circ i}$
+- `sin²θ12`: **`0.30360`** vs `0.3036 ± 0.0064` (**`-0.00σ`**)
+- `sin²θ13`: **`0.02200`** vs `0.0220 ± 0.0006` (**`+0.00σ`**)
+- `dm²_21 / dm²_31`: **`0.02943`** vs `0.02943 ± 0.00080` (**`-0.00σ`**)
+- `sin²θ23`: `0.47951` vs `0.5720 ± 0.0250` (`-3.70σ`, still inside NuFIT `3σ` `[0.41–0.62]`)
+- `sin(δ_CP)`: **`+1.0000`** (exact maximal CP violation!)
+- **Brutal DESI DR2 / $0\nu\beta\beta$ Kill-Shot:** Because the optimizer pushed $g_1 \to 6.0$ (boundary), this solution is **quasi-degenerate**: `m1, m2, m3 = 118.2, 118.6, 128.4 meV`, **`sum(m_ν) = 365.2 meV`** and **`m_ββ = 118.5 meV`** — **flatly ruled out by DESI DR2 (`< 64 meV` $\Lambda$CDM, `< 163 meV` $w_0w_a$CDM) and severely pressured by KamLAND-Zen!**
+
+### 2. Minimal Seesaw (`g2 = 0`) + 1 Charged-Lepton `2–3` Angle
+- `χ² = 418.44` (`sin²θ23 = 0.5717`, `-0.01σ`; `sin²θ13 = 0.0339`, `+19.9σ`; `sum = 81.2 meV`, `sin(δ_CP) = -0.9763`).
+
+### Key Takeaway
+This is why **combining JUNO + NuFIT + DESI DR2 + $0\nu\beta\beta$** is lethal: even when an exact zero-noise $A_4$ seesaw nails `θ12`, `θ13`, and `r_nu` to **`0.00σ`**, cosmology catches it cheating in the quasi-degenerate corner (`365 meV`). **Constrained search (`sum(m_ν) < 163 meV`)** is now the exact right discriminator!
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
