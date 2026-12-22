@@ -51,7 +51,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`ENTANGLEMENT_AND_SYNTHESIS.md`](./ENTANGLEMENT_AND_SYNTHESIS.md) — **Full 40-step synthesis (`v2.0`)**: entanglement as Schmidt rank > 1, non-commutativity, journey recap & open frontier.
 - [`NONCOMMUTATIVITY.md`](./NONCOMMUTATIVITY.md) — How non-commuting matrices connect Heisenberg uncertainty, neutrino oscillations (**`11.16×`** larger commutator than quarks), and CP violation.
 - [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) — Concise preprint-style synthesis of the study.
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–38.
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–41 (**`v3.0` kickoff**).
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
@@ -94,6 +94,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`kill_shot_rare_decays_test.py`](./kill_shot_rare_decays_test.py) — Step 37: Rare decays (`|V_ij|²` across **70,000×**), `K⁰–K̄⁰` FCNCs, `μ→eγ`, and **dim-5 proton decay** (`λ¹⁸ = 1.5e-14` suppression!).
 - [`test_14c_inverted_backup.py`](./test_14c_inverted_backup.py) — Step 38: Proves `14C` has **no sign-flip or `L_L`-reversal escape hatch** for Inverted Ordering (`sin²θ13 = 0.868`, `r_nu = 0.984` — **33×–39× wrong!**).
 - [`commutator_jarlskog.py`](./commutator_jarlskog.py) — Step 39: Verifies lepton vs. quark non-commutativity (**`11.16×`**) and exact Jarlskog identity (`4.11e-10` relative error).
+- [`v3_exact_rank2_a4_modular.py`](./v3_exact_rank2_a4_modular.py) — Step 41 (**`v3.0` Kickoff**): Zero-noise exact $A_4$ modular **Minimal Rank-2** seesaw (`m_1 ≡ 0`, **`Σ m_ν ≡ 58.70 meV`, `100%` DESI `<64 meV`**) — `('1p','1pp')` hits **`χ² = 143.5`**, **`r_nu = +0.04σ`**, **`s2_13 = -0.88σ`** right on $\operatorname{Re}\tau = -1/2$!
 
 ---
 
