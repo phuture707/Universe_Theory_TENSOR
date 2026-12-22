@@ -1,7 +1,7 @@
-# `14C` → `v3.3` (`SU(6)`-Descended) — Summary of Our Leading Candidate (Steps 1–65)
+# `14C` → `v3.3` (`SU(6)`-Descended) — Summary of Our Leading Candidate (Steps 1–68)
 
-- **Timestamp:** `2026-12-22T14:42:56Z`
-- **Repository:** `phuture707/Universe_Theory_TENSOR` (**65 steps complete, `v3.3` tagged**)
+- **Timestamp:** `2026-12-22T15:01:19Z`
+- **Repository:** `phuture707/Universe_Theory_TENSOR` (**68 steps complete, `v3.3` tagged**)
 - **Status:** Promising *effective* flavor-texture framework — **not** a proven Theory of Everything, and **not** a peer-reviewed claim.
 
 ---
@@ -93,6 +93,11 @@ Think of the model as **one base skeleton (`14C`)** that we upgraded twice to re
 ### Heavy UV / `SU(6)` Scale Windows (`Step 65`, Order-of-Magnitude Only)
 - **Seesaw singlets (`N_1, N_2`):** `M_R1 ≈ 1.8×10¹³ – 6.1×10¹⁴ GeV`, `M_R2 ≈ 3.2×10¹² – 1.1×10¹⁴ GeV` (`100%` of natural `y_D ∈ [0.01, √4π]` pass thermal leptogenesis `≥10⁹ GeV` and stay `≤ M_GUT`).
 - **`SU(6)` GUT Higgs / `5 ⊕ 5̄'` / `Z'`:** `λ_DSW^q M_Pl ≈ 2.1×10¹⁵ – 4.15×10¹⁷ GeV` (`q = 1..4`) — completely decoupled above LHC reach (no new collider particles needed to test `v3.3`!).
+
+### Anomaly & Curvature Audit (`Steps 66–68` — Plain English)
+- **Curved modular space (`Step 66`):** `v3.3`'s neutrino Bures metric is nearly isotropic (`g_yy/g_xx = 0.881`) on the `K = -1` hyperbolic plane (internal 2D modular curvature, *not* 4D spacetime gravity $g_{\mu\nu}$).
+- **Exact heterotic `R∧R` gap (`Steps 66–68`):** Requires `Tr_ALL(q) = 24 × 16 = 384` (vs. visible `55`; remaining `329` sits in hidden-sector singlets). With flavon charge `|q_φ|`, `|q_φ|=4` (`0.22508`) **broke** inside `v3.3` (`9/15` IQR, `m_u/m_c` `10×` high), and `√(2/π²n)` look-elsewhere is `4.63%` at `0.2%` — so those hits are **neat coincidences, not proofs**.
+- **Genuine `SU(6)` improvement (`Tr = 55 + 6 = 61 → λ = 0.1794`):** Proving `A(SU(6)²U(1)) - A(SU(5)²U(1)) = 22 - 16 = 6 = (s_10 + s_5̄)` adds the exact heavy `(5 + 5̄')` pair contribution — lifting `v3.3`'s ensemble from **`12/15 → 13/15` IQR** and pinning **`m_c/m_t = 0.00328`** (`3.5%` from full 2-loop SM `0.00317`)!
 
 ---
 

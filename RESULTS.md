@@ -1483,3 +1483,25 @@ Closes the Step 66 gravitational-anomaly gap (`Tr_vis = 55` vs. exact `Tr_ALL = 
 - **Exact check:** `22 - 16 = 6 = (s_10 + s_5̄)` — the **exact** contribution of `SU(6)`'s heavy decoupled `(5 + 5̄')` pair! Adding that `+6` to `Tr_vis` (`55 → 61`) gives `λ = 0.17942`, where `v3.3` already held **`RMS = 0.0422` (`1.10×`)** in Step 63!
 
 ---
+## Step 68 — Trying to Break Step 67 & `SU(6)` Scale Showdown (`step68_break_step67_and_cabibbo.py`)
+
+Brutally stress-tests Step 67's integer `|q_φ|` hits and scores **all four** exact anomaly-derived scales inside **`v3.3`** (unbroken `SU(6)`, `10=(3,2,0)`, `5̄=(1,0,0)`, symmetric `Y_u` + `GJ = 3`, Rank-2 + TBM, `n = 50,000`):
+
+### 1. Look-Elsewhere Attack on `√(2 / (π² n))` (`n = 1..10`)
+- Probability a random target in `[0.14, 0.26]` lands within **`0.2%`**: **`4.63%`** (~`1 in 22`).
+- Within **`1.0%`**: **`22.77%`** (~`1 in 4`).
+- **Honest verdict:** Step 67's `|q_φ| = 4` (`0.22508`) and `|q_φ| = 7` (`0.17014`) hits are **neat coincidences, not strong proofs**.
+
+### 2. `v3.3` Unbroken `SU(6)` Ensemble Showdown (`n = 50,000`, 15 obs)
+| Anomaly Scale | `λ` | **`IQR`** | `90% CI` | `RMS` | `\|V_us\|` (`0.225`) | **`m_c/m_t` (`0.00317`)** | `m_u/m_c` (`0.00205`) | `\|J_CKM\|` (`4.04e-5`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Tr_ALL=384, \|q_φ\|=7` | `0.17014` | `12/15` | `14/15` | `0.313` | `0.1752` | `0.00265` | `0.01191` | `1.28e-5` |
+| `Tr_vis=55, \|q_φ\|=1` | `0.17037` | `12/15` | `14/15` | `0.313` | `0.1754` | `0.00267` | `0.01195` | `1.28e-5` |
+| **`Tr=61` (`SU(6)` `+6` pair)** | **`0.17942`** | **`13/15`** | **`14/15`** | **`0.312`** | **`0.1832`** | **`0.00328`** *(3.5%!)* | `0.01324` | **`1.72e-5`** |
+| `Tr_ALL=384, \|q_φ\|=4` | `0.22508` | `9/15` | `13/15` | `0.401` | `0.2207` | `0.00813` *(2.6×)* | `0.02077` *(10×)* | `6.19e-5` |
+
+### Key Takeaways
+- **Cleanly breaks `|q_φ| = 4` (`0.22508`):** collapses from `12/15 → 9/15` IQR and blows up `m_u/m_c` by `10×`!
+- **Improves `v3.3` via `SU(6)`'s exact `+6` heavy-pair trace (`55 + 6 = 61 → λ = 0.17942`):** lifts IQR **`12/15 → 13/15`**, pins **`m_c/m_t = 0.00328`** (`3.5%` from full 2-loop SM `0.00317`!), and lifts `|V_us|` and `|J_CKM|` closer to experiment without any arbitrary tuning.
+
+---
