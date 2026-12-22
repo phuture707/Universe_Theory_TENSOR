@@ -1,9 +1,9 @@
 # Anomaly-Balanced `SU(6)`-Descended Yukawa Textures, `Z₁₂` Discrete Phases, and a Minimal `5 × 5` Rank-2 `A₄` Modular Seesaw: A 71-Step Exploratory Computational Study
 
-**Authors:** `phuture@btopenworld.com` · `Gemini Helium` *(AI Research Assistant)*  
+**Author:** `phuture@btopenworld.com`  
 **Date:** December 22, 2026 (`v3.3-complete`, Steps 1–71)  
 **Repository:** `https://github.com/phuture707/Universe_Theory_TENSOR`  
-**Status:** Open, timestamped, exploratory computational preprint — **not** peer-reviewed and **not** a proven Theory of Everything.
+**Status:** Open, timestamped, exploratory computational preprint — **not** peer-reviewed and **not** a proven Theory of Everything. *(AI assistance disclosed in Acknowledgments.)*
 
 ---
 
@@ -168,6 +168,12 @@ python step71_atg_blind_tensor_opt.py # Blind ATG optimization (0 prebaked 14C)
 ## 8. Conclusion
 
 Through 71 systematically logged and stress-tested computational steps, an initial conjecture linking particle mass hierarchies to constrained tensor geometry converged onto a compact, zero-random-noise effective flavor model (`v3.3-complete`): **two integer tuples** in unbroken `SU(6)`, a string-scale DSW parameter, `Z_{12}` discrete phases, and a minimal `5 × 5` Rank-2 `A_4` modular seesaw. It passes 2-loop SM running, threshold matching, rare-decay and proton-decay bounds, cosmological mass limits, and thermal leptogenesis — and even its core shape (`Q_L = (3,2,0)`, `d_R = (1,0,0)`, `A_3 ≈ A_2 ≈ A_1`, Cabibbo-scale `λ`) re-emerges blindly from minimal wiring cost with zero prebaking. Rather than claiming a finished Theory of Everything, this paper places a clean, honest, timestamped set of predictions on the public record for upcoming neutrino, cosmology, and `0νββ` experiments to judge.
+
+---
+
+## Acknowledgments & AI Assistance Disclosure
+
+In accordance with arXiv and open-science transparency policies, the author alone assumes full responsibility for this work. An AI research assistant (`Gemini Helium`) was used to help write and run the Python computational scripts, check algebraic derivations, format tables, and draft portions of the manuscript text. All numerical results are reproducible directly from the open scripts in this repository.
 
 ---
 

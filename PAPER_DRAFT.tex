@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\title{Anomaly-Balanced $SU(6)$-Descended Yukawa Textures, $Z_{12}$ Discrete Phases, and a Minimal $5\times 5$ Rank-2 $A_4$ Modular Seesaw:\\[4pt]
+\large A 71-Step Exploratory Computational Study (\texttt{v3.3-complete})}
+\author{\texttt{phuture@btopenworld.com}\\
+\small Repository: \url{https://github.com/phuture707/Universe_Theory_TENSOR}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status:} Open, timestamped, exploratory computational preprint --- \emph{not} peer-reviewed and \emph{not} a proven Theory of Everything. AI research assistance is disclosed in the Acknowledgments.
+
+\begin{abstract}
+We present the result of a 71-step, fully reproducible computational investigation into whether the observed mass hierarchies, mixing matrices, and CP violation of the Standard Model (SM) can be reproduced from minimal discrete arithmetic constraints, inspired by low-rank tensor-cost optimization and Arithmetic Tensor Geometry (ATG). Starting with zero prebaked flavor charges, blind continuous optimization over a 3-legged Yukawa tensor against full 2-loop SM renormalization-group (RG) targets ($M_Z \to 10^{16}\text{ GeV}$) lands within $6\%$ of exact Green--Schwarz gauge-anomaly balance ($A_3 = A_2 = A_1$), while adding continuous $L_1$ wiring cost independently rediscovers $Q_L = (3,2,0)$, $d_R = (1,0,0)$, and a Cabibbo-scale expansion parameter $\lambda = 0.2212$.
+
+Our resulting unified candidate (\texttt{v3.3-complete}) descends from unbroken $SU(6) \supset SU(5) \times U(1)_X$ ($\mathbf{15} \oplus \mathbf{\bar{6}} \oplus \mathbf{\bar{6}}'$ per generation) with \textbf{only two charge tuples}, $\mathbf{10} = (3,2,0)$ and $\mathbf{\bar{5}} = (1,0,0)$. This configuration satisfies exact $SU(6)^3 = \mathrm{Tr}(U(1)_X) = U(1)_X^3 = 0$, exact $A_3 = A_2 = A_1 = 16$, visible gravitational trace $\mathrm{Tr}(q) = 55$ ($61$ including $SU(6)$'s heavy $\mathbf{5} \oplus \mathbf{\bar{5}}'$ pair contribution, $\lambda_{61} = 0.1794$), and automatically provides \textbf{two} SM-singlet right-handed neutrinos per generation. Replacing continuous random $O(1)$ coefficients with pure 12th roots of unity ($Z_{12}$) yields an average quark error factor of $\mathbf{1.10\times}$ ($\log_{10}\text{-RMS} = 0.0409$, $|J_{\mathrm{CKM}}| = 3.90\times 10^{-5}$ vs.\ full 2-loop SM $4.04\times 10^{-5}$). In the neutrino sector, an exact weight-2 $A_4$ modular Minimal Rank-2 $5\times 5$ seesaw ($m_1 \equiv 0$, $\sum m_\nu \equiv 58.70\text{ meV}$, $r = M_1/M_2 = 5.5280$, shared $76.03\text{ GeV}$ Dirac amplitude, non-unitarity leak $2.41\times 10^{-24}$) reproduces December 2026 precision targets (JUNO 207-day + NuFIT~6.0) at $\chi^2 = 6.770$ with full $3\times 3$ $Z_{12}$ $C_e$ (compared with $\chi^2 = 2.312$ for the idealized complex-$45^\circ$ $U_e^{(23)}$ benchmark, denoted \texttt{v3.1 \#1}). The model clears $K^0\text{--}\bar{K}^0$ FCNCs, $\mu \to e\gamma$, dimension-5 proton decay ($\lambda^{18} = 1.46\times 10^{-14}$), DESI DR2 $\Lambda$CDM ($<64\text{ meV}$), and Davidson--Ibarra thermal leptogenesis ($100\times\text{--}10{,}000\times$ above Planck $\eta_B = 6.12\times 10^{-10}$), with \textbf{no} Inverted-Ordering escape hatch. After strict look-elsewhere correction, combined statistical significance sits at $2.29\sigma\text{--}2.59\sigma$ ($3.09\sigma\text{--}3.35\sigma$ raw) --- intriguing and sharply falsifiable, but not yet proof. We pre-register exact predictions for JUNO, DUNE, Hyper-Kamiokande, DESI, Euclid, Simons Observatory, KATRIN/Project~8, and $0\nu\beta\beta$ experiments.
+\end{abstract}
+
+\section{Introduction \& Motivation}
+In the Standard Model, fermion masses and flavor mixing arise from three $3\times 3$ Yukawa coupling matrices ($Y_u, Y_d, Y_e$) plus a neutrino mass operator ($M_\nu$), representing 3-legged tensors linking left-handed fermions, right-handed fermions, and the Higgs doublet. While these parameters are measured to high precision, the SM offers no derivation for why:
+\begin{enumerate}
+  \item Quark and charged-lepton masses span five orders of magnitude while neutrino masses are comparatively flat.
+  \item Quark mixing (CKM) is nearly the identity matrix while lepton mixing (PMNS) is steeply rotated.
+  \item Quark CP violation ($|J_{\mathrm{CKM}}| \approx 4.0\times 10^{-5}$ at $10^{16}\text{ GeV}$) is tiny yet non-zero.
+\end{enumerate}
+Rather than postulating a sprawling new collider-scale sector, this study explores whether simple, low-rank arithmetic and symmetry constraints --- motivated by Froggatt--Nielsen leg charges, Green--Schwarz anomaly cancellation, modular flavor symmetries, and Arithmetic Tensor Geometry (ATG) --- can account for the observed flavor structure using a minimal set of integers and zero continuous random noise.
+
+\section{Theoretical Framework (\texttt{v3.3-complete})}
+
+\subsection{Nomenclature \& Version Key}
+For readers unfamiliar with the repository's internal labels, Table~\ref{tab:nomenclature} summarizes the iterative milestones referenced throughout this paper.
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Label & Steps & Meaning \\
+\midrule
+\texttt{14C} & 14--39 & Base GS candidate ($A_3=A_2=A_1=16$, $\mathrm{Tr}(q)=55$, $\lambda_{\mathrm{DSW}}=0.1704$), 5 split tuples, random $O(1)$. \\
+\texttt{v3.0 (L2)} & 41--43 & First zero-noise $A_4$ Rank-2 neutrino model ($P_{23}$, $\theta_{23}^e=-2\lambda_{\mathrm{DSW}}$, $\chi^2=0.0165$). \\
+\texttt{v3.1 \#1--\#3} & 47--49 & Complex $45^\circ$ $U_e^{(23)}(\pi/4,\alpha)$ benchmarks ($\#1$: $210^\circ$, $\chi^2=2.312$; $\#2$: $225^\circ$, $8.473$; $\#3$: $30^\circ$, $17.962$). \\
+\texttt{v3.2-final} & 50--58 & First unified zero-noise $Z_{12}$ model with full $3\times 3$ $C_e$ ($\chi^2_\nu = 6.770\text{--}6.866$). \\
+\texttt{v3.3-complete} & 63--71 & Unbroken $SU(6)\supset SU(5)\times U(1)_X$, 2 tuples, symmetric $Y_u$ + GJ$=3$ ($1.10\times$), $\mathrm{Tr}=61$. \\
+\bottomrule
+\end{tabular}
+\caption{Iterative version labels referenced throughout the study.}
+\label{tab:nomenclature}
+\end{table}
+
+\subsection{Unbroken $SU(6) \supset SU(5) \times U(1)_X$ Matter Content}
+One anomaly-free generation of $SU(6)$ is $\mathbf{15} \oplus \mathbf{\bar{6}} \oplus \mathbf{\bar{6}}'$, decomposing under $SU(5)\times U(1)_X$ as:
+\begin{equation}
+\mathbf{15} = \mathbf{10}_{(+2)} \oplus \mathbf{5}_{(-4)},\qquad
+\mathbf{\bar{6}} = \mathbf{\bar{5}}_{(-1)} \oplus \mathbf{1}_{(+5)},\qquad
+\mathbf{\bar{6}}' = \mathbf{\bar{5}}'_{(-1)} \oplus \mathbf{1}'_{(+5)}.
+\end{equation}
+This satisfies exact $SU(6)^3 = +2 - 1 - 1 = 0$, $\mathrm{Tr}(U(1)_X) = 0$, and $U(1)_X^3 = 0$. Crucially, $\mathbf{\bar{6}} \oplus \mathbf{\bar{6}}'$ naturally introduces two SM-singlet right-handed neutrinos ($\mathbf{1},\mathbf{1}'$), while $\mathbf{5}\oplus\mathbf{\bar{5}}'$ pairs up at high energy.
+
+\subsection{Two-Tuple Leg Charges \& Exact Anomaly Balance}
+Under the horizontal Froggatt--Nielsen $U(1)_{\mathrm{FN}}$ symmetry, \texttt{v3.3} assigns only two integer tuples:
+\begin{equation}
+\mathbf{10} = Q_L = u_R = e_R = (3,2,0), \qquad \mathbf{\bar{5}} = d_R = L_L = (1,0,0),
+\end{equation}
+with generation sums $s_{\mathbf{10}} = 5$ and $s_{\mathbf{\bar{5}}} = 1$ (exact $5:1$ ratio). The mixed gauge anomalies match identically:
+\begin{equation}
+A_3 = 2s_{Q_L} + s_{u_R} + s_{d_R} = 16,\quad
+A_2 = 3s_{Q_L} + s_{L_L} = 16,\quad
+A_1 = \tfrac{1}{5}(s_{Q_L} + 8s_{u_R} + 2s_{d_R} + 3s_{L_L} + 6s_{e_R}) = 16.
+\end{equation}
+Moreover, $A(SU(5)^2 U(1)_{\mathrm{FN}}) = 16$ and $A(SU(6)^2 U(1)_{\mathrm{FN}}) = 22$, with the exact difference $22 - 16 = 6 = s_{\mathbf{10}} + s_{\mathbf{\bar{5}}}$ capturing the heavy $(\mathbf{5}\oplus\mathbf{\bar{5}}')$ pair.
+
+\subsection{String-Scale Dine--Seiberg--Witten (DSW) Expansion Parameter}
+In heterotic string theory, $\xi_{\mathrm{FI}}/M_P^2 = g_s^2 \mathrm{Tr}(q)/(192\pi^2)$. When the Froggatt--Nielsen cutoff is the string scale $M_s = g_s M_P$, the string coupling $g_s$ cancels identically:
+\begin{equation}
+\lambda_{\mathrm{DSW}} = \sqrt{\frac{\mathrm{Tr}(q)}{192\pi^2}} = \begin{cases}
+0.17037 & (\mathrm{Tr}_{\mathrm{vis}} = 55),\\
+0.17942 & (\mathrm{Tr} = 55 + 6 = 61,\;\text{including heavy }\mathbf{5}\oplus\mathbf{\bar{5}}').
+\end{cases}
+\end{equation}
+
+\subsection{Unified $Z_{12}$ Discrete Phase Group \& Symmetric $Y_u$}
+The Yukawa entries carry exact 12th roots of unity $C_{ij} \in Z_{12} = \{e^{ik\pi/6},\; k=0,\dots,11\}$ --- the minimal cyclic group $\mathrm{lcm}(3,4)=12$ containing both the $Z_3/Z_6$ phases ($0^\circ,60^\circ,120^\circ$) of $A_4$ modular forms on $\mathrm{Re}\,\tau = -1/2$ and the complex quarter-turn $Z_4$ ($i$). Enforcing $SU(5)/SU(6)$'s symmetric up-quark coupling $Y_u = Y_u^T$ ($\mathbf{10}_i\mathbf{10}_j\mathbf{5}_H$) with the Georgi--Jarlskog factor $\mathrm{GJ} = 3$ on $(Y_u)_{22}$ and $(Y_e)_{22}$ eliminates the earlier $u_R = (4,1,0)$ split completely.
+
+\subsection{Explicit $5\times 5$ Minimal Rank-2 $A_4$ Modular Seesaw}
+The neutrino sector is a $5\times 5$ symmetric Majorana matrix ($3$ active + $2$ heavy right-handed neutrinos):
+\begin{equation}
+\mathcal{M}_{5\times 5} = \begin{pmatrix} 0_{3\times 3} & m_D \\ m_D^T & M_R \end{pmatrix},\qquad
+M_R = \mathrm{diag}(M_1,M_2),\quad \frac{M_1}{M_2} = r = 5.5280.
+\end{equation}
+Because $M_1/M_2 = r$, both columns of $m_D$ share the exact same magnitude scale ($\mathrm{amp} = 76.03\text{ GeV}$ at $y_D = y_t$ at $10^{16}\text{ GeV}$):
+\begin{equation}
+m_D = \mathrm{amp}\cdot \big[\, v_{1'}(\tau^*) \;\;|\;\; e^{i5\pi/8} v_{1''}(\tau^*) \,\big],
+\end{equation}
+where $v_{1'}, v_{1''}$ are the weight-2 $A_4$ modular triplets evaluated on the exact $SL(2,\mathbb{Z})$ CP-invariant boundary $\tau^* = -0.5 + 1.11895i$ ($\phi = 5\pi/4 = 225^\circ$). The Schur complement $-m_D M_R^{-1} m_D^T$ reproduces the effective $3\times 3$ matrix to $1.06\times 10^{-16}$ and enforces $m_1 \equiv 0.000\text{ meV}$ and $\sum m_\nu \equiv 58.70\text{ meV}$.
+
+\section{Satisfaction of Key Parameters}
+
+\subsection{Quark Sector (\texttt{v3.3} Unbroken $SU(6)$, Symmetric $Z_{12}$ $Y_u$ + $\mathrm{GJ}=3$)}
+\begin{itemize}
+  \item Overall 8-observable quark error: $\log_{10}\text{-RMS} = 0.0409$ ($1.10\times$ average factor); with $\pm 1.5\%$ GUT/EW threshold jitter: $0.0412 \pm 0.0024$ ($1.100\times$).
+  \item $m_c/m_t = 0.00328$ (2-loop SM: $0.00317$, $3.5\%$), $m_u/m_c = 0.00220$ ($0.00205$, $7.3\%$), $m_s/m_b = 0.02566$ ($0.02113$).
+  \item $|J_{\mathrm{CKM}}| = 3.90\times 10^{-5}$ (2-loop SM: $4.04\times 10^{-5}$, $3.5\%$).
+  \item Exact Jarlskog commutator determinant identity verified to $\mathrm{rel\_err} = 6.65\times 10^{-12}$.
+\end{itemize}
+
+\subsection{Neutrino Sector (2 Free Real Parameters: $\mathrm{Im}\,\tau, r$)}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Model & Charged-Lepton Input & $\chi^2$ & $s_{12}^2$ & $s_{23}^2$ & $s_{13}^2$ & $r_\nu$ & $m_{\beta\beta}$ & $\sin\delta_{\mathrm{CP}}$ \\
+\midrule
+\texttt{v3.3 / v3.2} & Full $3\times 3$ $Z_{12}$ $C_e$ & $6.770$ & $0.31123$ & $0.51850$ & $0.02147$ & $0.02943$ & $3.03\text{ meV}$ & $+0.9536$ \\
+\texttt{v3.1 \#1} & $U_e^{(23)}(\pi/4, 210^\circ)$ & $2.312$ & $0.30360$ & $0.53400$ & $0.02199$ & $0.02946$ & $2.22\text{ meV}$ & $+0.9896$ \\
+\texttt{v3.1 \#2} & $U_e^{(23)}(\pi/4, 225^\circ)$ & $8.473$ & $0.30359$ & $0.64476$ & $0.02199$ & $0.02939$ & $2.22\text{ meV}$ & $+1.0000$ \\
+\texttt{v3.1 \#3} (LO) & $U_e^{(23)}(\pi/4, 30^\circ)$ & $17.962$ & $0.30379$ & $0.46607$ & $0.02202$ & $0.02937$ & $2.22\text{ meV}$ & $-0.9896$ \\
+\bottomrule
+\end{tabular}
+\caption{Neutrino fits against December 2026 precision targets ($s_{12}^2=0.3036$, $s_{23}^2=0.572$, $s_{13}^2=0.0220$, $r_\nu=0.02943$).}
+\label{tab:nu}
+\end{table}
+
+\subsection{Safety, Cosmology, Invariants \& Statistical Weight}
+All five built-in couplings ($\lambda_{\mathrm{DSW}}, \lambda_{61}, y_t, g_{\mathrm{GUT}}, 1.0$) clear Davidson--Ibarra thermal leptogenesis ($\eta_B = 6.0\times 10^{-8}\text{--}1.0\times 10^{-5}$, $100\times\text{--}10{,}000\times$ above Planck $6.12\times 10^{-10}$). $K^0\text{--}\bar{K}^0$ requires $M_{Z'} > 297\text{ TeV}$ (vs.\ natural $\lambda M_{\mathrm{Pl}} \approx 4.1\times 10^{17}\text{ GeV}$); $\mu\to e\gamma$ is suppressed by $(v/M_{\mathrm{FN}})^4 \sim 10^{-61}$; dim-5 proton decay is suppressed by $\lambda^{18} = 1.46\times 10^{-14}$. Exact significance ($n=2{,}500$) is $p_\nu = 0.00520$ ($2.79\sigma$) for \texttt{v3.1} alone, and Fisher-combined $3.09\sigma\text{--}3.35\sigma$ raw / $2.29\sigma\text{--}2.59\sigma$ strict Bonferroni ($\times 16$ penalty).
+
+\section{Pre-Registered Falsifiable Predictions}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Observable & Experiment & \texttt{v3.3-complete} Prediction & Kills Model If\ldots \\
+\midrule
+Mass Ordering & JUNO, Hyper-K, DUNE & Normal Ordering (NO) & IO confirmed \\
+$m_1$ & Cosmology + $0\nu\beta\beta$ & $0.000\text{ meV}$ exact & Firm $m_1 > 0$ \\
+$\sum m_\nu$ & DESI / Euclid / Simons Obs. & $58.70\text{ meV}$ exact & Well above $\sim 60\text{ meV}$ \\
+$m_\beta$ & KATRIN / Project~8 & $8.24\text{--}8.78\text{ meV}$ (null) & Detection $\gtrsim 40\text{ meV}$ \\
+$m_{\beta\beta}$ & KamLAND-Zen / LEGEND-1000 / nEXO & $2.22\text{--}3.03\text{ meV}$ & Detection $\gtrsim 15\text{ meV}$ \\
+$\sin\delta_{\mathrm{CP}}$ & DUNE / Hyper-K & $+0.954$ to $+0.990$ (LO \#3: $-0.990$) & CP conservation confirmed \\
+\bottomrule
+\end{tabular}
+\caption{Falsifiable experimental predictions of \texttt{v3.3-complete}.}
+\label{tab:preds}
+\end{table}
+
+\section{Honest Limitations \& Reproducibility}
+This is an effective flavor framework, not a complete UV derivation. Exact heterotic $R\wedge R$ matching requires $\mathrm{Tr}_{\mathrm{ALL}}(q) = 24\times 16 = 384$ (vs.\ visible $55$), leaving $329$ in hidden-sector singlets. Quantum gravity, dark matter, dark energy, the electroweak hierarchy, the number of generations, and measurement collapse lie outside this study. Strict Bonferroni significance ($2.29\sigma\text{--}2.59\sigma$) is an intriguing hint, not a $5\sigma$ discovery. Full Python verification scripts (71 steps, \texttt{verify\_all.py} passing $7/7$ in $0.44\text{ s}$) are archived at \url{https://github.com/phuture707/Universe_Theory_TENSOR}.
+
+\section*{Acknowledgments \& AI Assistance Disclosure}
+In accordance with arXiv and open-science transparency policies, the author alone assumes full responsibility for this work. An AI research assistant (\texttt{Gemini Helium}) was used to help write and run the Python computational scripts, check algebraic derivations, format tables, and draft portions of the manuscript text. All numerical results are reproducible directly from the open scripts in the repository.
+
+\begin{thebibliography}{99}
+\bibitem{FN} C.~D.~Froggatt and H.~B.~Nielsen, Nucl.\ Phys.\ B \textbf{147}, 277 (1979).
+\bibitem{GS} M.~B.~Green and J.~H.~Schwarz, Phys.\ Lett.\ B \textbf{149}, 117 (1984).
+\bibitem{DSW} M.~Dine, N.~Seiberg, and E.~Witten, Nucl.\ Phys.\ B \textbf{289}, 589 (1987).
+\bibitem{GJ} H.~Georgi and C.~Jarlskog, Phys.\ Lett.\ B \textbf{86}, 297 (1979).
+\bibitem{KM} M.~Kobayashi and T.~Maskawa, Prog.\ Theor.\ Phys.\ \textbf{49}, 652 (1973).
+\bibitem{J} C.~Jarlskog, Phys.\ Rev.\ Lett.\ \textbf{55}, 1039 (1985).
+\bibitem{MV} M.~E.~Machacek and M.~T.~Vaughn, Nucl.\ Phys.\ B \textbf{222}, 83 (1983); \textbf{236}, 221 (1984); \textbf{249}, 70 (1985).
+\bibitem{F} F.~Feruglio, \emph{Are Neutrino Masses Modular Forms?}, arXiv:1706.08749 (2019).
+\bibitem{DI} S.~Davidson and A.~Ibarra, Phys.\ Lett.\ B \textbf{535}, 25 (2002).
+\bibitem{N} E.~Noether, Nachr.\ Ges.\ Wiss.\ G\"ottingen, 235 (1918).
+\bibitem{B} J.~S.~Bell, Physics Physique Fizika \textbf{1}, 195 (1964).
+\bibitem{PDG} Particle Data Group, \emph{Review of Particle Physics} (2024--2026).
+\bibitem{NuFIT} I.~Esteban \emph{et al.}\ (NuFIT~6.0), JHEP (2024).
+\bibitem{JUNO} JUNO Collaboration, 59.1-day \emph{Nature} (2026) and 207-day late-2026 releases.
+\bibitem{DESI} DESI Collaboration, \emph{DESI DR2 Results} (2025--2026).
+\bibitem{repo} \url{https://github.com/phuture707/Universe_Theory_TENSOR} (\texttt{RESULTS.md}, Steps 1--71).
+\end{thebibliography}
+
+\end{document}

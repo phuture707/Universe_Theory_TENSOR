@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or preprint, please cite it using the metadata below."
+title: "Anomaly-Balanced SU(6)-Descended Yukawa Textures, Z12 Discrete Phases, and a Minimal 5x5 Rank-2 A4 Modular Seesaw (v3.3-complete)"
+type: software
+authors:
+  - alias: phuture707
+    email: phuture@btopenworld.com
+version: v3.3-complete
+date-released: 2026-12-22
+url: "https://github.com/phuture707/Universe_Theory_TENSOR"
+repository-code: "https://github.com/phuture707/Universe_Theory_TENSOR"
+keywords:
+  - Standard Model flavor physics
+  - Yukawa textures
+  - SU(6) GUT
+  - Green-Schwarz anomaly cancellation
+  - Froggatt-Nielsen
+  - A4 modular symmetry
+  - seesaw mechanism
+  - leptogenesis
+  - Z12 discrete phases

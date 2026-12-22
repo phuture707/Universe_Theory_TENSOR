@@ -1,0 +1,29 @@
+{
+  "title": "Anomaly-Balanced SU(6)-Descended Yukawa Textures, Z12 Discrete Phases, and a Minimal 5x5 Rank-2 A4 Modular Seesaw: A 71-Step Exploratory Computational Study (v3.3-complete)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Open, timestamped, reproducible 71-step exploratory computational study in Standard Model flavor physics (v3.3-complete). Combines unbroken SU(6) > SU(5) x U(1)_X (two charge tuples), exact Green-Schwarz anomaly balance (A_3=A_2=A_1=16), string-scale DSW parameter (lambda_DSW=0.1704 / lambda_61=0.1794), Z_12 discrete phases, and an explicit 5x5 Rank-2 A_4 modular seesaw (m_1=0, Sum m_nu=58.70 meV). Not peer-reviewed; AI assistance disclosed.",
+  "creators": [
+    {
+      "name": "phuture707 (phuture@btopenworld.com)"
+    }
+  ],
+  "keywords": [
+    "flavor physics",
+    "Yukawa textures",
+    "SU(6)",
+    "Green-Schwarz",
+    "A4 modular symmetry",
+    "Rank-2 seesaw",
+    "neutrino mass",
+    "leptogenesis",
+    "computational physics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/phuture707/Universe_Theory_TENSOR",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
