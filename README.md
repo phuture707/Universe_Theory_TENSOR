@@ -49,7 +49,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 - [`14C_SUMMARY.md`](./14C_SUMMARY.md) — **Stand-alone summary of our most promising candidate (`14C`)**, scorecard, pre-registered predictions & honest limitations.
 - [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) — Concise preprint-style synthesis of the study.
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–37.
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–38.
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
@@ -90,6 +90,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`pareto_complexity_frontier.py`](./pareto_complexity_frontier.py) — Step 35 (**v2.0 Kickoff**): Global Pareto complexity frontier across **all 2,756** exact `A3=A2=A1` models with **zero fitted continuous params** — discovers global **#1 knee at `Tr(q)=51, A=15, L_L=(0,0,0), RMS_DSW=0.2089`** (with `14C` at **#2**!).
 - [`pareto51_showdown.py`](./pareto51_showdown.py) — Step 36: Full 15-observable showdown — **`14C` (`L_L=(1,0,0)`) crushes `P51` (`L_L=(0,0,0)`)** on `sin²θ13` (`0.017` vs `0.251`), **`NLL_15 = -15.17`**, **`13/15` IQR**, **`15/15` 90% CI**!
 - [`kill_shot_rare_decays_test.py`](./kill_shot_rare_decays_test.py) — Step 37: Rare decays (`|V_ij|²` across **70,000×**), `K⁰–K̄⁰` FCNCs, `μ→eγ`, and **dim-5 proton decay** (`λ¹⁸ = 1.5e-14` suppression!).
+- [`test_14c_inverted_backup.py`](./test_14c_inverted_backup.py) — Step 38: Proves `14C` has **no sign-flip or `L_L`-reversal escape hatch** for Inverted Ordering (`sin²θ13 = 0.868`, `r_nu = 0.984` — **33×–39× wrong!**).
 
 ---
 
@@ -115,6 +116,6 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [ ] **Full exact 2-loop RGEs + pole-to-$\overline{\text{MS}}$ threshold matching** (including electroweak/quartic 2-loop terms).
 - [x] **Step 28:** **Zero-continuous-parameter DSW test** — locking $\lambda = \sqrt{\operatorname{Tr}(q)/192\pi^2} = \mathbf{0.1704}$ makes **`5:1 14C` (`16:16:16`)** hit its **exact peak** (`NLL = -13.56`, `10/14` IQR, `14/14` 90% CI), while `6:1` and `7:1` drop off sharply ([`dsw_zero_param_test.py`](./dsw_zero_param_test.py)).
 - [x] **Step 34 (`v1.0` Milestone):** End-to-end verification across **all 15 observables + leptogenesis CP check** — **`NLL_15 = -15.19`, `13/15` IQR, `15/15` 90% CI, `100.0%` DESI DR2 `<64 meV`, `|sin 2φ_12| = 0.709`** ([`v1_final_verification.py`](./v1_final_verification.py)).
-- [x] **Step 37:** Rare-decay & kill-shot tests on **`14C`** — matches **`|V_ij|²` across 70,000×** (`t→d` to **3%**!), survives **`K⁰–K̄⁰` FCNCs** (`>10¹²×`), **`μ→eγ`**, and suppresses **dim-5 proton decay by `λ¹⁸ = 1.5×10⁻¹⁴`** ([`kill_shot_rare_decays_test.py`](./kill_shot_rare_decays_test.py)).
+- [x] **Step 37–38:** Rare-decay & kill-shot tests on **`14C`** (`|V_ij|²` across 70,000×, `K⁰–K̄⁰`, `μ→eγ`, dim-5 proton decay) + **proves no IO escape hatch** (`14C-IO` fails by 33×–39×) ([`test_14c_inverted_backup.py`](./test_14c_inverted_backup.py)).
 - [ ] **Full non-perturbative / ATG-inspired Steiner-cost optimization** over the 3-legged Yukawa tensor (instead of sampling random $\mathcal{O}(1)$ coefficients).
 - [x] **Step 27:** Scored live against **JUNO 207-day** (`sin²θ12 = 0.3036`) and **DESI DR2** (`<64 meV` $\Lambda$CDM, `<163 meV` $w_0w_a$CDM) — **`100.0%` survive $w_0w_a$CDM**; **`8. Dynkin` (`56.6%`)** and **`13J` (`48.3%`)** lead strict $\Lambda$CDM ([`score_against_dec2026.py`](./score_against_dec2026.py)).

@@ -930,6 +930,23 @@ Directly tests **common vs. ultra-rare transition probabilities** (`|V_ij|²`, s
 
 ---
 
+## Step 38 — Inverted-Ordering Stress Test: Does `14C` Have a Sign-Flip Escape Hatch? (`test_14c_inverted_backup.py`)
+
+Tests both ways of trying to rescue `14C` if JUNO/DUNE/Hyper-K discover **Inverted Ordering (IO)**:
+1. **Negating all charges (`q → -q`):** Exact $U(1)$ relabeling symmetry — leaves $|q|$ and $A_3:A_2:A_1 = 1:1:1$ untouched (**still predicts Normal Ordering!**).
+2. **Reversing `L_L` from `(1,0,0) → (0,0,1)` (`14C-IO`):** Keeps exact `A=16:16:16`, `Tr(q)=55`, and $\lambda_{\text{DSW}} = 0.1704$, while suppressing generation 3 instead of generation 1 (`m_3 ≡ 0`, $\sum m_\nu = 99.05\text{ meV}$).
+
+| Observable | `14C-NO` `(1,0,0)` | **`14C-IO` `(0,0,1)`** | Target (JUNO/NuFIT) |
+| :--- | :---: | :---: | :---: |
+| **`sin²θ13`** | **`0.0303`** | **`0.8677`** *(39× too big!)* | **`0.0220`** |
+| **`r_nu`** | **`0.0156`** | **`0.9842`** *(33× too big!)* | **`0.0294 / 0.0297`** |
+| `sum(m_ν)` | **`58.70 meV`** (`100%` DESI) | `99.05 meV` | `< 64 meV` $\Lambda$CDM |
+
+### Verdict: **No Escape Hatch!**
+`14C` is **genuinely falsifiable**: it cannot survive Inverted Ordering via a sign flip *or* by reversing `L_L` (which obliterates both `sin²θ13` and `r_nu` by **33×–39×**!).
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
