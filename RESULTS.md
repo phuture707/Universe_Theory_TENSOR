@@ -491,6 +491,35 @@ Expanded the exact `A3 = A2 = A1` Diophantine search to **`2,756`** tuples ($u_R
 
 ---
 
+## Step 16 — BRUTAL DELUXE Tournament: Survival of the Fittest (`brutal_deluxe_tournament.py`)
+
+Head-to-head shootout of all 10 contenders (**`n = 50,000` random $\mathcal{O}(1)$ Universes each — 500,000 total!**) against **updated PDG 2024–2026 + NuFIT 6.0 + DESI BAO/Planck** benchmarks:
+- **NuFIT 6.0 (NO):** $\sin^2\theta_{12} = 0.308$, $\sin^2\theta_{23} = 0.572$, $\sin^2\theta_{13} = 0.0220$, $\Delta m^2_{21} = 7.43\times 10^{-5}\text{ eV}^2$, $\Delta m^2_{31} = 2.51\times 10^{-3}\text{ eV}^2$
+- **PDG 2024–2026 CKM (at $10^{16}\text{ GeV}$):** $|V_{us}| = 0.22434$, $|V_{cb}| = 0.04670$, $|V_{ub}| = 0.00435$
+- **DESI BAO + Planck ($\Lambda$CDM 95% CL):** $\sum m_\nu < 0.072\text{ eV}$ *(relaxes in $w_0w_a$CDM)*
+
+| Model | Exact `A3=A2=A1`? | NLL (↓) | RMS (↓) | IQR | **90% CI** | Med $\sum m_\nu$ | **DESI `<0.072 eV`** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0. Pure Anarchy` | YES | `+476.12` | `1.5370` | `2/14` | `3/14` | `0.0930 eV` | `4.0%` |
+| **`8. Dynkin (2,1,0)`** | **YES** | `-10.41` | `0.7404` | `6/14` | `13/14` | **`0.0627 eV`** | **`82.0%`** |
+| `10A. Dynkin (3,2,0)` | YES | `-1.65` | `0.8971` | `7/14` | `11/14` | `0.0623 eV` | `81.8%` |
+| `11D. Dynkin (3,2,0)+GJ` | YES | `-4.65` | `0.8786` | `8/14` | `11/14` | `0.0623 eV` | `81.8%` |
+| `10C. SU(5) (3,2,0)+GJ` | YES | `-10.94` | `0.6478` | `9/14` | `13/14` | `0.0706 eV` | `57.5%` |
+| **`11F. SU(5) (4,2,0)+GJ`** | **YES** | `-12.80` | `0.5138` | `8/14` | **`14/14`** | `0.0726 eV` | `46.9%` |
+| `12G. Broken QL!=uR +GJ` | no | `-14.34` | `0.5131` | **`11/14`** | **`14/14`** | `0.0718 eV` | `51.3%` |
+| **`13J. 12G + LL(1,1/2,0)`** | no | **`-14.79`** | `0.6701` | `10/14` | **`14/14`** | **`0.0643 eV`** | **`77.5%`** |
+| **`14C. Exact GS 16:16:16`** | **YES** | **`-13.10`** | `0.5694` | **`9/14`** | `13/14` | **`0.0711 eV`** | **`54.6%`** |
+| **`15C. Exact GS 22:22:22 sh`** | **YES** | `-12.78` | **`0.4994`** | `5/14` | **`14/14`** | `0.0742 eV` | `39.5%` |
+
+### Tournament Crowns
+1. **Best Overall Likelihood (NLL):** **`13J. 12G + LL(1,1/2,0)`** (`NLL = -14.79`, **`14/14` in 90% CI**, **`77.5%` DESI survival**) — *fails exact `A3=A2=A1`*.
+2. **Best EXACT Anomaly-Consistent (NLL):** **`14C. Exact GS 16:16:16`** (`Q_L=(3,2,0), u_R=(4,1,0), d_R=L_L=(1,0,0), e_R=(3,2,0), λ=0.19, GJ=3`) — **`NLL = -13.10`**, `9/14` IQR, `13/14` in 90% CI, **`54.6%` DESI survival**.
+3. **Best EXACT Anomaly-Consistent (Median RMS + `14/14` in 90%):** **`15C. Exact GS 22:22:22` (shared $C_e = C_d^T$)** (`RMS = 0.4994`, **`14/14` in 90% CI**, `39.5%` DESI survival).
+4. **Best DESI Survivor (exact GS, zero GJ needed):** **`8. Dynkin (2,1,0)`** ($\lambda = 0.08$, **`82.0%` DESI survival**, $\sum m_\nu = 0.0627\text{ eV}$, `13/14` in 90% CI).
+5. **Pure Anarchy** is **obliterated** by `Δ(NLL) ≈ 491` (`3/14` in 90% CI, `4.0%` DESI survival).
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
