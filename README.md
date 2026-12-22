@@ -12,12 +12,12 @@
 
 Run [`verify_all.py`](./verify_all.py) (zero local imports, **`7/7 PASS` in ~0.45 s**) to reproduce every flagship result:
 
-1. **Exact anomaly-free leg weights (`14C`):** $Q_L=(3,2,0),\; u_R=(4,1,0),\; d_R=L_L=(1,0,0),\; e_R=(3,2,0)$ → exact $A_3=A_2=A_1=16$ (`1:1:1`), $\operatorname{Tr}(q)=55$.
+1. **Exact anomaly-free leg weights (`14C`):** $Q_L=(3,2,0),\; u_R=(4,1,0),\; d_R=L_L=(1,0,0),\; e_R=(3,2,0)$ → exact $A_3=A_2=A_1=16$ (`1:1:1`), $\mathrm{Tr}(q)=55$.
 2. **String-scale DSW step (zero continuous tuning):** $\lambda_{\text{DSW}} = \sqrt{55/(192\pi^2)} = \mathbf{0.1704}$ ($g_s$ cancels at cutoff $M_s = g_s M_P$), plus `GJ = 3` on $(Y_e)_{22}$.
 3. **Zero-noise discrete `Z_6` quark sector (`C_u, C_d`):** **Circulant `Z_6` (only 36 mats!)** hits all 8 quark observables at **`1.32×` avg factor** (`|J_CKM| = 3.19e-5`); **Symmetric `Z_6` (`7,776` mats)** hits **`1.26×`** ([`v3_z6_symmetry_search.py`](./v3_z6_symmetry_search.py)).
 4. **Zero-noise `v3.1` $A_4$ Modular Rank-2 neutrino sector:** $M_\nu = v_{1'}v_{1'}^T + r e^{i\phi} v_{1''}v_{1''}^T$ rotated by `14C`'s exact complex `45°` `U_e^(23)(π/4, α)` (**NO `P_23` swap, NO `-2λ_DSW`!**):
-   - Fixed: $\operatorname{Re}\tau = -1/2$ ($SL(2,\mathbb{Z})$ CP line), $\phi = 5\pi/4$, $\alpha = 7\pi/6 = 210^\circ$, $m_1 \equiv 0$, $\sum m_\nu \equiv \mathbf{58.70\text{ meV}}$ (`100%` DESI `< 64 meV`).
-   - **2 free params** ($\operatorname{Im}\tau = 1.11581, r = 5.5283$) → **4 Dec 2026 obs at `χ² = 2.312`** (`s2_12 = 0.30360`, `s2_23 = 0.53400`, `s2_13 = 0.02199`, `r_nu = 0.02946`), **`m_ββ = 2.22 meV`**, **`sin δ_CP = +0.9896`** (`2D look-elsewhere: 0.8%`).
+   - Fixed: $\mathrm{Re}\tau = -1/2$ ($SL(2,\mathbb{Z})$ CP line), $\phi = 5\pi/4$, $\alpha = 7\pi/6 = 210^\circ$, $m_1 \equiv 0$, $\sum m_\nu \equiv \mathbf{58.70\text{ meV}}$ (`100%` DESI `< 64 meV`).
+   - **2 free params** ($\mathrm{Im}\tau = 1.11581, r = 5.5283$) → **4 Dec 2026 obs at `χ² = 2.312`** (`s2_12 = 0.30360`, `s2_23 = 0.53400`, `s2_13 = 0.02199`, `r_nu = 0.02946`), **`m_ββ = 2.22 meV`**, **`sin δ_CP = +0.9896`** (`2D look-elsewhere: 0.8%`).
 
 ---
 
@@ -121,7 +121,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`kill_shot_rare_decays_test.py`](./kill_shot_rare_decays_test.py) — Step 37: Rare decays (`|V_ij|²` across **70,000×**), `K⁰–K̄⁰` FCNCs, `μ→eγ`, and **dim-5 proton decay** (`λ¹⁸ = 1.5e-14` suppression!).
 - [`test_14c_inverted_backup.py`](./test_14c_inverted_backup.py) — Step 38: Proves `14C` has **no sign-flip or `L_L`-reversal escape hatch** for Inverted Ordering (`sin²θ13 = 0.868`, `r_nu = 0.984` — **33×–39× wrong!**).
 - [`commutator_jarlskog.py`](./commutator_jarlskog.py) — Step 39: Verifies lepton vs. quark non-commutativity (**`11.16×`**) and exact Jarlskog identity (`4.11e-10` relative error).
-- [`v3_exact_rank2_a4_modular.py`](./v3_exact_rank2_a4_modular.py) — Step 41 (**`v3.0` Kickoff**): Zero-noise exact $A_4$ modular **Minimal Rank-2** seesaw (`m_1 ≡ 0`, **`Σ m_ν ≡ 58.70 meV`, `100%` DESI `<64 meV`**) — `('1p','1pp')` hits **`χ² = 143.5`**, **`r_nu = +0.04σ`**, **`s2_13 = -0.88σ`** right on $\operatorname{Re}\tau = -1/2$!
+- [`v3_exact_rank2_a4_modular.py`](./v3_exact_rank2_a4_modular.py) — Step 41 (**`v3.0` Kickoff**): Zero-noise exact $A_4$ modular **Minimal Rank-2** seesaw (`m_1 ≡ 0`, **`Σ m_ν ≡ 58.70 meV`, `100%` DESI `<64 meV`**) — `('1p','1pp')` hits **`χ² = 143.5`**, **`r_nu = +0.04σ`**, **`s2_13 = -0.88σ`** right on $\mathrm{Re}\tau = -1/2$!
 - [`v3_rank2_14c_bridge.py`](./v3_rank2_14c_bridge.py) — Step 42 (**`v3.0` Milestone**): Bridges exact $A_4$ Rank-2 (`1p, 1pp`) with $\mu\leftrightarrow\tau$ swap & $\theta_{23}^e$ — **Variant C (3 params, 4 obs): `χ² = 21.21`**; **Variant B (5 params): `χ² = 0.0000`** (`m_1 ≡ 0`, **`m_ββ = 2.24–3.21 meV`**, **`100%` DESI `<64 meV`**!).
 - [`v3_overdetermined_lock_test.py`](./v3_overdetermined_lock_test.py) — Step 43: **2 free real params → 4 ultra-precise obs: `χ² = 0.0165`** (`+0.01σ, +0.13σ, +0.01σ, -0.00σ`, `m_1 ≡ 0`, `m_ββ = 2.22 meV`, **`sin δ_CP = +0.4162`**!).
 
@@ -144,7 +144,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [x] **Step 21–25:** Combine exact GS champions with zero-parameter TBM ($A_4/S_4$) neutrino seed (`13/13` in 90% CI, **`NLL_13 = -14.82`**), collapse $\cos\delta_{\text{CP}}$ width **5.6×**, pass scale-robustness (`10^{14}–10^{19}` GeV), **and pass full 41,340-trial look-elsewhere correction (`p = 1.5%–4.5%`)** ([`look_elsewhere_test.py`](./look_elsewhere_test.py)).
 - [x] **Step 26:** Dominant 2-loop QCD + top-Yukawa RG sensitivity check (all ratios shift `< 0.7%`, champion NLLs improve slightly) ([`twoloop_sensitivity.py`](./twoloop_sensitivity.py)) + preprint synthesis ([`PAPER_DRAFT.md`](./PAPER_DRAFT.md)).
 - [x] **Step 27:** Scored live against **JUNO 207-day** (`sin²θ12 = 0.3036`) and **DESI DR2** (`<64 meV` $\Lambda$CDM, `<163 meV` $w_0w_a$CDM) ([`score_against_dec2026.py`](./score_against_dec2026.py)).
-- [x] **Step 28:** **Zero-continuous-parameter DSW test** — locking $\lambda = \sqrt{\operatorname{Tr}(q)/192\pi^2} = \mathbf{0.1704}$ makes **`5:1 14C` (`16:16:16`)** hit its **exact peak** (`NLL = -13.56`, `10/14` IQR, `14/14` 90% CI) ([`dsw_zero_param_test.py`](./dsw_zero_param_test.py)).
+- [x] **Step 28:** **Zero-continuous-parameter DSW test** — locking $\lambda = \sqrt{\mathrm{Tr}(q)/192\pi^2} = \mathbf{0.1704}$ makes **`5:1 14C` (`16:16:16`)** hit its **exact peak** (`NLL = -13.56`, `10/14` IQR, `14/14` 90% CI) ([`dsw_zero_param_test.py`](./dsw_zero_param_test.py)).
 - [x] **Step 29–33:** Falsify naive zero-noise $A_4$ Weinberg/seesaw under DESI DR2 (`<64 meV`), then fix both DESI & `r_nu` via **Minimal Rank-2 Seesaw** ($m_1 \equiv 0$, $\sum m_\nu \equiv 58.70\text{ meV}$, **`100.0%` DESI survival**) ([`fix_desi_minimal_seesaw.py`](./fix_desi_minimal_seesaw.py)).
 - [x] **Step 34–36 (`v1.0` & `v2.0` Milestones):** End-to-end 15-observable + leptogenesis verification (**`NLL_15 = -15.19`, `13/15` IQR, `15/15` 90% CI**), global 2,756-model Pareto frontier, and `14C` vs. `P51` showdown ([`v1_final_verification.py`](./v1_final_verification.py), [`pareto51_showdown.py`](./pareto51_showdown.py)).
 - [x] **Step 37–39:** Rare-decay & kill-shot tests on **`14C`** (`|V_ij|²` across 70,000×, `K⁰–K̄⁰`, `μ→eγ`, dim-5 proton decay), **no-IO-escape-hatch proof**, and Jarlskog commutator identity (`3.87e-12` error) ([`kill_shot_rare_decays_test.py`](./kill_shot_rare_decays_test.py), [`test_14c_inverted_backup.py`](./test_14c_inverted_backup.py), [`commutator_jarlskog.py`](./commutator_jarlskog.py)).

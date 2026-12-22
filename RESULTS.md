@@ -164,7 +164,7 @@ Both land *just below* the minimum possible value allowed for observed light neu
 | **Lepton-like** | `1.057` | **`1.004`** (`1.00–1.01`) | `0.063` | `0.6%` | `0.0%` | **`0.0%`** |
 | **Step 5 ext.** | `1.121` | **`1.015`** (`1.01–1.03`) | `0.206` | `2.9%` | `0.1%` | **`0.0%`** |
 
-### Regime 2: Hierarchical $M_R = U_R^T \operatorname{diag}(d_i^2) U_R$ (random $U_R$)
+### Regime 2: Hierarchical $M_R = U_R^T \mathrm{diag}(d_i^2) U_R$ (random $U_R$)
 
 | $m_D$ shape | $m_D$ $\|Y\|_*/\|Y\|_F$ | $\to$ $m_\nu$ median (IQR) | Mixing median | Hit Shape | Hit Mixing | Hit **BOTH** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -438,7 +438,7 @@ Scanned all **`2,070`** monotone non-increasing small-integer tuples strictly sa
 
 ### Champion Exact Anomaly-Consistent Model (`n = 25,000` random $\mathcal{O}(1)$ Universes)
 - **Charges:** $Q_L = (3,2,0),\; u_R = (4,1,0),\; d_R = (1,0,0),\; L_L = (1,0,0),\; e_R = (3,2,0)$
-- **Exact anomalies:** **$A_3 = 16.00,\; A_2 = 16.00,\; A_1 = 16.00$** (**`1.00 : 1.00 : 1.00` — exact!**), $\operatorname{Tr}(q) = 55.00$
+- **Exact anomalies:** **$A_3 = 16.00,\; A_2 = 16.00,\; A_1 = 16.00$** (**`1.00 : 1.00 : 1.00` — exact!**), $\mathrm{Tr}(q) = 55.00$
 - **Notice the exact symmetry:** `sum(u_R) = sum(Q_L) = sum(e_R) = 5` and `sum(d_R) = sum(L_L) = 1`! Shifting **just 1 unit** from generation 2 to generation 1 on $u_R$ (`(3,2,0) → (4,1,0)`) keeps exact anomaly cancellation while fixing `m_u / m_c`!
 
 | Observable | SM `@1e16` | Champion Median | IQR (25%–75%) | In IQR? |
@@ -522,7 +522,7 @@ Head-to-head shootout of all 10 contenders (**`n = 50,000` random $\mathcal{O}(1
 
 ## Step 18 — Out-of-Sample Jarlskog CP-Violation (`|J_CKM|`) & ATG Tensor Wiring Cost (`atg_jarlskog_test.py`)
 
-A pure **out-of-sample blind test**: none of our models were ever fit to the quark CP-violation invariant $|J_{\text{CKM}}| = |\operatorname{Im}(V_{us}V_{cb}V_{ub}^*V_{cs}^*)|$. We also computed the ATG-style total 4-sector tensor wiring cost (`Tot S = sum S_vN`, `Tot NF = sum (||Y||*/||Y||F - 1)`).
+A pure **out-of-sample blind test**: none of our models were ever fit to the quark CP-violation invariant $|J_{\text{CKM}}| = |\mathrm{Im}(V_{us}V_{cb}V_{ub}^*V_{cs}^*)|$. We also computed the ATG-style total 4-sector tensor wiring cost (`Tot S = sum S_vN`, `Tot NF = sum (||Y||*/||Y||F - 1)`).
 
 *Observed SM `@1e16 GeV`: **`|J_CKM| = 4.08 × 10⁻⁵`** (`3.08 × 10⁻⁵` at $M_Z$); **`Tot S ≈ 0.245`**, **`Tot NF ≈ 0.333`**.*
 
@@ -733,9 +733,9 @@ $$\cos(\delta_{\text{CP}}) = \mathbf{-0.3083} \implies \delta_{\text{CP}} \appro
 ## Step 28 — Zero-Continuous-Parameter Dine–Seiberg–Witten Test (`dsw_zero_param_test.py`)
 
 Locks $\lambda$ directly to the classic **Dine–Seiberg–Witten (1987) heterotic string / gravitational-anomaly scale**—with **ZERO fitted continuous parameters**:
-$$\lambda_{\text{DSW}} = \sqrt{\frac{\operatorname{Tr}(q)}{192\pi^2}}$$
+$$\lambda_{\text{DSW}} = \sqrt{\frac{\mathrm{Tr}(q)}{192\pi^2}}$$
 
-| Model | $\operatorname{Tr}(q)$ | $\lambda_{\text{DSW}}$ | Fitted $\lambda^*$ | `NLL(DSW)` (↓) | `RMS` | `IQR` | `90% CI` | `|J_CKM|` |
+| Model | $\mathrm{Tr}(q)$ | $\lambda_{\text{DSW}}$ | Fitted $\lambda^*$ | `NLL(DSW)` (↓) | `RMS` | `IQR` | `90% CI` | `|J_CKM|` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`5:1 14C` (`16:16:16`)** | **`55`** | **`0.1704`** | `0.18` | **`-13.50`** | **`0.570`** | **`10/14`** | **`14/14`** | **`2.47e-05`** |
 | `6:1 11F` (`19:19:19`) | `65` | `0.1852` | `0.22` | `-11.36` | `0.586` | `9/14` | `13/14` | `1.72e-06` |
@@ -756,13 +756,13 @@ $$\lambda_{\text{DSW}} = \sqrt{\frac{\operatorname{Tr}(q)}{192\pi^2}}$$
 ### Key Takeaway
 **`5:1 14C` (`Q_L=(3,2,0), u_R=(4,1,0), d_R=L_L=(1,0,0), e_R=(3,2,0)`)** stands alone as the **uncontested zero-continuous-parameter champion**:
 - Setting $\lambda$ straight to **`0.1704 = sqrt(55 / 192π²)`** hits the **exact peak** of **both `NLL` (`-13.56`) and `IQR` (`10/14`) and `90% CI` (`14/14`)**, while `6:1` and `7:1` both fall off sharply when their own DSW scales are plugged in!
-- *Note on `0.1704` vs. `0.1850`:* A tiny `+6` contribution to $\operatorname{Tr}(q)$ (e.g., 1 heavy vector-like pair) nudges `0.1704 → 0.1794`; a string coupling $g_s \approx 1.08$ nudges it to `0.1850`, where **`|J_CKM| = 3.90e-5`** matches the 2-loop SM (`4.03e-5`) to **3%**!
+- *Note on `0.1704` vs. `0.1850`:* A tiny `+6` contribution to $\mathrm{Tr}(q)$ (e.g., 1 heavy vector-like pair) nudges `0.1704 → 0.1794`; a string coupling $g_s \approx 1.08$ nudges it to `0.1850`, where **`|J_CKM| = 3.90e-5`** matches the 2-loop SM (`4.03e-5`) to **3%**!
 
 ---
 
 ## Step 29 — Killing the Random $\mathcal{O}(1)$ Crutch: Exact $A_4$ Modular Symmetry (`modular_a4_exact.py`)
 
-**No random coefficients. No probability clouds.** Tests Feruglio's minimal weight-2 $A_4$ Weinberg neutrino mass matrix (only **2 real numbers**: $\tau = \operatorname{Re}\tau + i\operatorname{Im}\tau$ in the fundamental domain of $SL(2,\mathbb{Z})$) directly against **JUNO 207-day + NuFIT 6.0** precision measurements (Normal Ordering).
+**No random coefficients. No probability clouds.** Tests Feruglio's minimal weight-2 $A_4$ Weinberg neutrino mass matrix (only **2 real numbers**: $\tau = \mathrm{Re}\tau + i\mathrm{Im}\tau$ in the fundamental domain of $SL(2,\mathbb{Z})$) directly against **JUNO 207-day + NuFIT 6.0** precision measurements (Normal Ordering).
 
 - **Math sanity check at self-dual point $\tau = i$:** $|Y_2/Y_1| = 0.7321$ (exact $|1-\sqrt{3}| = 0.7321$), $|Y_3/Y_1| = 0.2679$ (exact $|-2+\sqrt{3}| = 0.2679$).
 
@@ -785,7 +785,7 @@ Directly tests **zero-random-noise** extensions of Step 29:
 1. **Minimal weight-2 $A_4$ Weinberg (Inverted Ordering, 2 real params):** `χ²` drops **317×** (`478,364 → 1,508.94`)!
    - $\tau^* = -0.0116 + 0.9946\,i$ (right near the self-dual point $\tau = i$!)
    - `s2_12 = 0.3033` (vs JUNO **`0.3036`**), `r_nu = 0.02959` (vs **`0.02967`**), `s2_23 = 0.3489`, `s2_13 = 0.0447`, `sum = 99.8 meV` (IO is in tension with DESI DR2).
-2. **Minimal weight-2 $A_4$ Type-I Seesaw (Normal Ordering, 4 real params: $\operatorname{Re}\tau, \operatorname{Im}\tau, |g|, \arg g$):** `χ²` drops **693×** (`478,364 → 690.65`)!
+2. **Minimal weight-2 $A_4$ Type-I Seesaw (Normal Ordering, 4 real params: $\mathrm{Re}\tau, \mathrm{Im}\tau, |g|, \arg g$):** `χ²` drops **693×** (`478,364 → 690.65`)!
    - $\tau^* = +0.08597 + 0.86000\,i$, $g^* = 0.3247\,e^{+12.5^\circ i}$
    - `s2_12 = 0.2880` (`-2.4σ`), `s2_23 = 0.2908` (`-11.3σ`), `s2_13 = 0.0360` (`+23.3σ`), `r_nu = 0.02607` (`-4.2σ`)
    - **Exact masses:** `m1, m2, m3 = 14.9, 17.0, 52.3 meV` (`sum = 84.1 meV`, `m_bb = 12.3 meV`)
@@ -838,7 +838,7 @@ As you tighten the galaxy-survey weight limit from **365 → 163 → 80 → 64 m
 ## Step 33 — Fixing the DESI DR2 Tension: Minimal Rank-2 Seesaw (`fix_desi_minimal_seesaw.py`)
 
 Replaces the 3×3 Weinberg block with the **minimal Type-I seesaw** containing only **2 heavy right-handed neutrinos** ($m_D$ is $3\times 2$, $M_R$ is $2\times 2 \implies m_\nu = -m_D M_R^{-1} m_D^T$):
-- Pure linear algebra enforces $\operatorname{rank}(m_\nu) \le 2 \implies \mathbf{m_1 \equiv 0.000\text{ meV}}$ **EXACTLY**.
+- Pure linear algebra enforces $\mathrm{rank}(m_\nu) \le 2 \implies \mathbf{m_1 \equiv 0.000\text{ meV}}$ **EXACTLY**.
 - Pins **$\sum m_\nu \equiv \mathbf{58.70\text{ meV}}$** — **`100.0%` survival** under **both** DESI DR2 $\Lambda$CDM (`< 64 meV`) **and** $w_0w_a$CDM (`< 163 meV`)!
 
 | Model (Rank-2, $m_1 \equiv 0$) | `s2_12` (`0.304`) | `s2_23` (`0.572`) | `s2_13` (`0.0220`) | **`r_nu` (`0.0294`)** | $\sum m_\nu$ (DESI) | `m_β` | `m_ββ` |
@@ -871,11 +871,11 @@ Full end-to-end verification of our **v1.0 Crown Champion** — **Exact Green–
 
 ## Step 35 (**v2.0 Kickoff**) — Global Pareto Complexity Frontier (`pareto_complexity_frontier.py`)
 
-Scans **ALL `2,756` exact `A3 = A2 = A1` models** in **`17.6 ms`** with **ZERO fitted continuous parameters** ($\lambda = \lambda_{\text{DSW}} = \sqrt{\operatorname{Tr}(q)/(192\pi^2)}$) and maps the **exact Pareto frontier** of complexity $\operatorname{Tr}(q)$ vs. error `RMS_DSW`:
+Scans **ALL `2,756` exact `A3 = A2 = A1` models** in **`17.6 ms`** with **ZERO fitted continuous parameters** ($\lambda = \lambda_{\text{DSW}} = \sqrt{\mathrm{Tr}(q)/(192\pi^2)}$) and maps the **exact Pareto frontier** of complexity $\mathrm{Tr}(q)$ vs. error `RMS_DSW`:
 
 ### Global #1 and #2 Zero-Continuous-Parameter Models (Out of ALL `2,756`!)
 
-| Rank | $\operatorname{Tr}(q)$ | `A` | $\lambda_{\text{DSW}}$ | $Q_L$ | $u_R$ | $d_R$ | **$L_L$** | $e_R$ | **`RMS_DSW`** | `RMS_opt` |
+| Rank | $\mathrm{Tr}(q)$ | `A` | $\lambda_{\text{DSW}}$ | $Q_L$ | $u_R$ | $d_R$ | **$L_L$** | $e_R$ | **`RMS_DSW`** | `RMS_opt` |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **#1** | **`51`** | **`15`** | **`0.1641`** | **`(3,2,0)`** | **`(3,1,0)`** | **`(1,0,0)`** | **`(0,0,0)`** | **`(4,2,0)`** | **`0.2089`** | **`0.2000`** |
 | **#2** | **`55`** | **`16`** | **`0.1704`** | `(3,2,0)` | `(4,1,0)` | `(1,0,0)` | `(1,0,0)` | `(3,2,0)` | **`0.2246`** | **`0.2248`** |
@@ -962,7 +962,7 @@ $$M_\nu(\tau, r, \phi) = v_a v_a^T + r e^{i\phi} v_b v_b^T$$
 For **only 4 real numbers and ZERO random noise**, `('1p', '1pp')`:
 - Beats Step 32's strict `<64 meV` $A_4$ seesaw (`χ² = 430.7`) by **`3×`** (**`χ² = 143.5`**) while **automatically** locking $\sum m_\nu \equiv \mathbf{58.70\text{ meV}}$ (`100%` DESI DR2)!
 - Hits **`r_nu = 0.02947` (`+0.04σ`!)** and **`sin²θ13 = 0.02147` (`-0.88σ`!)** and lands **`sin²θ12 = 0.3298`** right near `1/3`!
-- **Sits right on the exact $SL(2,\mathbb{Z})$ symmetry boundary** ($\operatorname{Re}\tau = -1/2$, $\phi \approx \pi$)!
+- **Sits right on the exact $SL(2,\mathbb{Z})$ symmetry boundary** ($\mathrm{Re}\tau = -1/2$, $\phi \approx \pi$)!
 - Predicts exact **`m_1 = 0.000 meV, m_2 = 8.60 meV, m_3 = 50.10 meV`**, **`m_ββ = 3.16 meV`** (right inside our `14C` Rank-2 band!).
 
 ---
@@ -975,26 +975,26 @@ Directly tests adding the $\mu\leftrightarrow\tau$ swap ($P_{23}$) and a single 
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **A. Step 41 + $\mu\leftrightarrow\tau$ swap** | `4` | `47.37` | `0.3298` (`+4.1σ`) | `0.7085` (`+5.5σ`) | **`0.0215` (`-0.9σ`)** | **`0.0295` (`+0.04σ`)** | `3.16 meV` | `-0.171` |
 | **B. Full (`tau, r, phi, th23_e`)** | `5`\* | **`0.0000`** | **`0.3036` (`-0.0σ`)** | **`0.5720` (`-0.0σ`)** | **`0.0220` (`+0.0σ`)** | **`0.0294` (`+0.00σ`)** | **`2.24 meV`** | `+0.412` |
-| **C. Locked $\operatorname{Re}\tau=-1/2, \phi=\pi$** | **`3`** | **`21.21`** | `0.3295` (`+4.0σ`) | **`0.5720` (`+0.0σ`)** | `0.0207` (`-2.2σ`) | **`0.0292` (`-0.3σ`)** | **`3.21 meV`** | `+0.322` |
+| **C. Locked $\mathrm{Re}\tau=-1/2, \phi=\pi$** | **`3`** | **`21.21`** | `0.3295` (`+4.0σ`) | **`0.5720` (`+0.0σ`)** | `0.0207` (`-2.2σ`) | **`0.0292` (`-0.3σ`)** | **`3.21 meV`** | `+0.322` |
 | **D. Locked $+\;\theta_{23}^e = +\lambda_{\text{DSW}}$** | **`2`** | `78.72` | `0.3316` (`+4.4σ`) | `0.7608` (`+7.6σ`) | **`0.0210` (`-1.6σ`)** | **`0.0294` (`-0.1σ`)** | `3.25 meV` | `-0.494` |
 
-*\*Honest degrees-of-freedom note:* Variant B has **5 real parameters** fitting **4 observables**, so `χ² = 0.0000` is underdetermined (though note its exact best-fit point sits right near $\operatorname{Re}\tau = -1/2$ and $\theta_{23}^e = -0.3421\text{ rad} \approx -2\lambda_{\text{DSW}} = -0.3408$). Variant C is the **genuinely overdetermined** zero-noise benchmark (**3 real params → 4 ultra-precise observables**, `χ² = 21.21`, **`m_1 ≡ 0`, `Σ m_ν ≡ 58.70 meV`, `m_ββ = 3.21 meV`**).
+*\*Honest degrees-of-freedom note:* Variant B has **5 real parameters** fitting **4 observables**, so `χ² = 0.0000` is underdetermined (though note its exact best-fit point sits right near $\mathrm{Re}\tau = -1/2$ and $\theta_{23}^e = -0.3421\text{ rad} \approx -2\lambda_{\text{DSW}} = -0.3408$). Variant C is the **genuinely overdetermined** zero-noise benchmark (**3 real params → 4 ultra-precise observables**, `χ² = 21.21`, **`m_1 ≡ 0`, `Σ m_ν ≡ 58.70 meV`, `m_ββ = 3.21 meV`**).
 
 ---
 
 ## Step 43 (**v3.0**) — Overdetermined Lock Test: **`χ² = 0.0165`** With 2 Real Params (`v3_overdetermined_lock_test.py`)
 
-Locks the three near-exact numbers seen in Step 42 Variant B — $\operatorname{Re}\tau = -1/2$ (exact $SL(2,\mathbb{Z})$ boundary), $\phi = 5\pi/4 = 225^\circ$, and $\theta_{23}^e = -2\lambda_{\text{DSW}} = -0.34073\text{ rad}$ (from `14C`'s $\operatorname{Tr}(q) = 55$) — leaving **only 2 real free parameters ($\operatorname{Im}\tau, r$)** to fit **4 ultra-precise December 2026 observables** (**ZERO random noise, `m_1 ≡ 0`, `Σ m_ν ≡ 58.70 meV`, `100.0%` DESI `< 64 meV`**):
+Locks the three near-exact numbers seen in Step 42 Variant B — $\mathrm{Re}\tau = -1/2$ (exact $SL(2,\mathbb{Z})$ boundary), $\phi = 5\pi/4 = 225^\circ$, and $\theta_{23}^e = -2\lambda_{\text{DSW}} = -0.34073\text{ rad}$ (from `14C`'s $\mathrm{Tr}(q) = 55$) — leaving **only 2 real free parameters ($\mathrm{Im}\tau, r$)** to fit **4 ultra-precise December 2026 observables** (**ZERO random noise, `m_1 ≡ 0`, `Σ m_ν ≡ 58.70 meV`, `100.0%` DESI `< 64 meV`**):
 
 | Variant | Free Params | `χ²` (↓) | `s2_12` (`0.3036`) | `s2_23` (`0.572`) | `s2_13` (`0.0220`) | `r_nu` (`0.02943`) | `m_ββ` | `sin(δ_CP)` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **L1** ($\operatorname{Re}\tau=-1/2,\; \theta_{23}^e=-2\lambda_{\text{DSW}}$) | `3` | **`0.0154`** | `0.30386` (`+0.04σ`) | `0.57493` (`+0.12σ`) | `0.02200` (`-0.01σ`) | `0.02943` (`-0.00σ`) | `2.23 meV` | `+0.4159` |
+| **L1** ($\mathrm{Re}\tau=-1/2,\; \theta_{23}^e=-2\lambda_{\text{DSW}}$) | `3` | **`0.0154`** | `0.30386` (`+0.04σ`) | `0.57493` (`+0.12σ`) | `0.02200` (`-0.01σ`) | `0.02943` (`-0.00σ`) | `2.23 meV` | `+0.4159` |
 | **L2** ($+\;\phi = 225^\circ = 5\pi/4$) | **`2`** | **`0.0165`** | **`0.30369` (`+0.01σ`)** | **`0.57518` (`+0.13σ`)** | **`0.02200` (`+0.01σ`)** | **`0.02943` (`-0.00σ`)** | **`2.22 meV`** | **`+0.4162`** |
-| **L3** ($\operatorname{Re}\tau=-1/2,\; \phi = 225^\circ$) | `3` | **`0.0001`** | `0.30365` (`+0.01σ`) | `0.57200` (`-0.00σ`) | `0.02200` (`-0.00σ`) | `0.02943` (`+0.00σ`) | `2.22 meV` | `+0.4239` |
+| **L3** ($\mathrm{Re}\tau=-1/2,\; \phi = 225^\circ$) | `3` | **`0.0001`** | `0.30365` (`+0.01σ`) | `0.57200` (`-0.00σ`) | `0.02200` (`-0.00σ`) | `0.02943` (`+0.00σ`) | `2.22 meV` | `+0.4239` |
 
-- **L2 best-fit:** $\operatorname{Im}\tau = 1.11571$, $r = 5.5307$.
+- **L2 best-fit:** $\mathrm{Im}\tau = 1.11571$, $r = 5.5307$.
 - **Exact falsifiable prediction (zero cloud!):** `m_1 = 0.00 meV`, `Σ m_ν = 58.70 meV`, `m_ββ = 2.22 meV`, **`sin(δ_CP) = +0.4162` (`δ_CP ≈ 24.6°` or `155.4°`)**!
-- **Iron-clad honesty caveat:** The three locked values ($\operatorname{Re}\tau=-1/2$, $\phi=225^\circ$, $\theta_{23}^e=-2\lambda_{\text{DSW}}$) were identified *after* inspecting Step 42 Variant B, so this is a **post-hoc candidate ansatz**, not a blind derivation. Its true test is its **sharp, zero-cloud CP prediction (`sin δ_CP = +0.416`, `δ_CP ≈ 25°/155°`)** and **`m_ββ = 2.22 meV`**, which **DUNE, Hyper-K, and LEGEND-1000** can directly falsify!
+- **Iron-clad honesty caveat:** The three locked values ($\mathrm{Re}\tau=-1/2$, $\phi=225^\circ$, $\theta_{23}^e=-2\lambda_{\text{DSW}}$) were identified *after* inspecting Step 42 Variant B, so this is a **post-hoc candidate ansatz**, not a blind derivation. Its true test is its **sharp, zero-cloud CP prediction (`sin δ_CP = +0.416`, `δ_CP ≈ 25°/155°`)** and **`m_ββ = 2.22 meV`**, which **DUNE, Hyper-K, and LEGEND-1000** can directly falsify!
 
 ---
 
@@ -1008,7 +1008,7 @@ Locks the three near-exact numbers seen in Step 42 Variant B — $\operatorname{
 Honestly audits the three main caveats flagged after `verify_all.py`:
 
 ### A. DSW Scale $\lambda_{\text{DSW}}$: String Cutoff $M_s$ vs. Planck Cutoff $M_P$
-In heterotic Green–Schwarz anomaly cancellation, $\xi_{\text{FI}}/M_P^2 = g_s^2 \operatorname{Tr}(q)/(192\pi^2)$. If the Froggatt–Nielsen cutoff is $M_P$, then $\lambda$ depends on $g_s$; if the cutoff is the **string scale $M_s = g_s M_P$**, $g_s$ **cancels out exactly** leaving $\lambda_s = \sqrt{55/(192\pi^2)} = \mathbf{0.1704}$:
+In heterotic Green–Schwarz anomaly cancellation, $\xi_{\text{FI}}/M_P^2 = g_s^2 \mathrm{Tr}(q)/(192\pi^2)$. If the Froggatt–Nielsen cutoff is $M_P$, then $\lambda$ depends on $g_s$; if the cutoff is the **string scale $M_s = g_s M_P$**, $g_s$ **cancels out exactly** leaving $\lambda_s = \sqrt{55/(192\pi^2)} = \mathbf{0.1704}$:
 
 | Scale | $\lambda$ | `IQR` | `90% CI` | `RMS` | `14C` `|θ_23^e|` med (IQR) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -1019,7 +1019,7 @@ In heterotic Green–Schwarz anomaly cancellation, $\xi_{\text{FI}}/M_P^2 = g_s^
 | Cabibbo | `0.2243` | `9/13` | `11/13` | `0.388` | `0.772 rad` (`0.51–1.02`) |
 
 ### B. Unbiased Audit of `v3.0 L2` Post-Hoc Locks
-- **$\operatorname{Re}\tau = -1/2$:** Genuine first-principles **CP-invariant boundary** of $SL(2,\mathbb{Z})$ ($\tau \to -\tau^*$).
+- **$\mathrm{Re}\tau = -1/2$:** Genuine first-principles **CP-invariant boundary** of $SL(2,\mathbb{Z})$ ($\tau \to -\tau^*$).
 - **24 rational phases $\phi = k\pi/n$ ($n\le 8$):** **`5π/4` (`225°`) is #1 at `χ² = 0.016`** — **140× lower** than #2 (`4π/3`, `χ² = 2.290`).
 - **9 simple formulas for $\theta_{23}^e$:** **`-2λ_DSW` (`-0.3407 rad`) is #1 at `χ² = 0.016`** — **80× lower** than #2 (`-π/8`, `χ² = 1.283`). *Honest catch:* bare `14C` (`L_L=(1,0,0)`) predicts a larger median $|\theta_{23}^e| = 0.774\text{ rad}$ (`IQR 0.52–1.02`), so `-2λ_DSW` remains an extra ansatz.
 - **2D Look-Elsewhere (`120` random $(\phi, \theta_{23}^e)$ pairs):** **`0.0%`** hit `χ² < 0.05`, **`0.0%`** hit `χ² < 1.0`, **`2.5%`** hit `χ² < 5.0` (median **`χ² = 74.29`**).
@@ -1038,7 +1038,7 @@ Replacing continuous Gaussian random $\mathcal{O}(1)$ entries with **unit-magnit
 | **`Z_8` (`e^{ikπ/4}`)** | `7/13` | `12/13` | **`0.264`** |
 
 And evaluating the exact $A_4$ weight-2 modular forms at `L2`'s $\tau^* = -0.5 + 1.11571i$:
-- $Y_1 = 0.9892$ (`arg = 0.0°`), $Y_2 = -0.2881 + 0.4990i$ (`|Y_2| = 0.5762`, **`arg = +120.0°`**), $Y_3 = 0.0839 + 0.1453i$ (`|Y_3| = 0.1678`, **`arg = +60.0°`**) — **exact `Z_6` Eisenstein phases** forced by the CP-invariant boundary $\operatorname{Re}\tau = -1/2$!
+- $Y_1 = 0.9892$ (`arg = 0.0°`), $Y_2 = -0.2881 + 0.4990i$ (`|Y_2| = 0.5762`, **`arg = +120.0°`**), $Y_3 = 0.0839 + 0.1453i$ (`|Y_3| = 0.1678`, **`arg = +60.0°`**) — **exact `Z_6` Eisenstein phases** forced by the CP-invariant boundary $\mathrm{Re}\tau = -1/2$!
 - Notable ratio: `|Y_3 / Y_1| = 0.1696` vs. $\lambda_{\text{DSW}} = 0.1704$ (`0.4%` difference — logged as an intriguing numerical coincidence, not yet derived).
 
 ---
@@ -1089,7 +1089,7 @@ Eliminates random sampling **entirely** by running **100% exhaustive** scans ove
 In Step 46, we realized `14C` ($L_L=(1,0,0), e_R=(3,2,0)$) with $|C_{ij}| = 1$ mathematically locks $|\theta_{23}^e| \equiv 45^\circ$ ($\pi/4$). Testing **`θ_23^e = ±45°`** directly against **ALL 3 exact zero-noise $A_4$ Rank-2 pairs** (`m_1 ≡ 0`, `Σ m_ν ≡ 58.70 meV`, `100%` DESI `< 64 meV`) **immediately eliminates the ad-hoc `μ↔τ` swap matrix `P_23`!**
 
 ### 1. Exact `+45°` (From `14C` `L_L=(1,0,0)` + `Z_6`, **`swap = False` — NO `P_23`!**)
-- **Pair `('1p', '1pp')` on CP-invariant boundary $\operatorname{Re}\tau = -1/2$:**
+- **Pair `('1p', '1pp')` on CP-invariant boundary $\mathrm{Re}\tau = -1/2$:**
   - `χ² = 20.989` (NO `P_23` matrix at all!)
   - $\tau^* = -0.5000 + 1.1177i$, $r^* = 5.528$, $\phi^* = 227.7^\circ \approx 5\pi/4$ (exact same point as `v3.0 L2`!)
   - **`sin²θ12 = 0.3016` (`-0.31σ` vs JUNO 207-day!)**
@@ -1113,12 +1113,12 @@ The exact **`+45°`** rotation forced automatically by `14C` (`L_L=(1,0,0)`) + u
 In `14C` with unit-magnitude complex phases, the `2–3` lepton rotation has amplitude locked at **exact `|sin θ_23^e| = 1/√2` (`45°`)** and a discrete relative phase $\alpha$:
 $$U_e^{(23)}(\pi/4, \alpha) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \tfrac{1}{\sqrt{2}} & \tfrac{e^{i\alpha}}{\sqrt{2}} \\ 0 & -\tfrac{e^{-i\alpha}}{\sqrt{2}} & \tfrac{1}{\sqrt{2}} \end{pmatrix}$$
 Fixed with **ZERO ad-hoc `P_23` swap** and **ZERO ad-hoc `-2λ_DSW` angle**:
-- $\operatorname{Re}\tau = -1/2$ (exact $SL(2,\mathbb{Z})$ CP-invariant boundary)
+- $\mathrm{Re}\tau = -1/2$ (exact $SL(2,\mathbb{Z})$ CP-invariant boundary)
 - $\phi = 5\pi/4 = 225^\circ$ (exact discrete phase)
 - $|\theta_{23}^e| = 45^\circ$ (exact consequence of `14C` $L_L=(1,0,0)$ + $|C_{ij}|=1$)
 - $m_1 \equiv 0$, $\sum m_\nu \equiv 58.70\text{ meV}$ (`100.0%` DESI DR2 `< 64 meV`)
 
-### Top 3 Discrete Phases $\alpha$ (`16` tested in `Z_6 ∪ Z_8 ∪ Z_12`, **2 free real params: $\operatorname{Im}\tau, r$**)
+### Top 3 Discrete Phases $\alpha$ (`16` tested in `Z_6 ∪ Z_8 ∪ Z_12`, **2 free real params: $\mathrm{Im}\tau, r$**)
 
 | Rank | $\alpha$ | `χ²` (↓) | `Im(τ)` | `r` | `s2_12` (`0.3036`) | `s2_23` (`0.572`) | `s2_13` (`0.0220`) | `r_nu` (`0.02943`) | `m_ββ` | **`sin(δ_CP)`** |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -1223,7 +1223,7 @@ Unifies the quark sector, full 3×3 charged-lepton matrix `C_e` (**NO separate `
 
 ### Step 54 — Mod-12 Algebraic Pattern & Global `v3.2` Refit (Full 3×3 `Z_12` `C_e`, 0 Random)
 - Exact mod-12 integers (units of `30° = π/6`): **`C_u = circ(0, 0, -1)`**, **`C_d = circ(0, +1, +7)`**, **`C_e[1,2] = 7` (`210°`)**.
-- Global 2-parameter refit ($\operatorname{Im}\tau = 1.11834, r = 5.5287$): **`χ² = 6.8662`** (down from `7.25`!), `s2_12 = 0.31139`, `s2_23 = 0.51845`, `s2_13 = 0.02146`, **`r_nu = 0.02943` (`0.00σ`)**, `m_1 = 0.00 meV`, `Σ m_ν = 58.70 meV`, **`m_ββ = 3.04 meV`**, **`sin(δ_CP) = +0.9527`**.
+- Global 2-parameter refit ($\mathrm{Im}\tau = 1.11834, r = 5.5287$): **`χ² = 6.8662`** (down from `7.25`!), `s2_12 = 0.31139`, `s2_23 = 0.51845`, `s2_13 = 0.02146`, **`r_nu = 0.02943` (`0.00σ`)**, `m_1 = 0.00 meV`, `Σ m_ν = 58.70 meV`, **`m_ββ = 3.04 meV`**, **`sin(δ_CP) = +0.9527`**.
 
 ---
 ## Step 55 — High-N Exact 2D `p`-Value & Fisher Combined Significance (`step55_exact_pvalue_fisher.py`)
@@ -1246,7 +1246,7 @@ Zero p-hacking check replacing Step 49's small `n = 120` test with **`n = 2,500`
 ---
 ## Step 56 — Basis-Independent Geometric Flavor Invariants (`step56_geometric_invariants.py`)
 
-Treats each normalized flavor operator $\rho_f = H_f / \operatorname{Tr}(H_f)$ as a 3×3 quantum density matrix and compares the **real Standard Model (`full 2-loop @1e16 + Dec 2026 ν`)** directly against **`v3.2` (zero random numbers)** across invariants invisible to individual masses alone:
+Treats each normalized flavor operator $\rho_f = H_f / \mathrm{Tr}(H_f)$ as a 3×3 quantum density matrix and compares the **real Standard Model (`full 2-loop @1e16 + Dec 2026 ν`)** directly against **`v3.2` (zero random numbers)** across invariants invisible to individual masses alone:
 
 ### 1. Single-Sector Purity & Entropy (bits)
 | Sector | SM Purity | `v3.2` Purity | SM `S` (bits) | `v3.2` `S` (bits) |
@@ -1295,7 +1295,7 @@ Strips out the prebaked `14C` hierarchy weights to separate **exactly** what com
 ---
 ## Step 58 — Likelihood & Attractor Basin of `14C` (`step58_14c_likelihood.py`)
 
-Exact integer scan across **ALL `23,476` exact Green–Schwarz anomaly-balanced (`A3 = A2 = A1`) solutions** (non-increasing triples, max charge `≤ 5`, `q_3 = 0`) with **ZERO fitted continuous parameters** ($\lambda = \lambda_{\text{DSW}} = \sqrt{\operatorname{Tr}(q)/(192\pi^2)}$):
+Exact integer scan across **ALL `23,476` exact Green–Schwarz anomaly-balanced (`A3 = A2 = A1`) solutions** (non-increasing triples, max charge `≤ 5`, `q_3 = 0`) with **ZERO fitted continuous parameters** ($\lambda = \lambda_{\text{DSW}} = \sqrt{\mathrm{Tr}(q)/(192\pi^2)}$):
 
 ### 1. Where `14C` Ranks (Zero Free Parameters!)
 - **Among ALL `23,476` exact GS solutions:** **`#2` (`top 0.01%`!)** — only `P51` (`L_L=(0,0,0)`, killed by `sin²θ13 = 0.251`) is ahead of it.

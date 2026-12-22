@@ -33,7 +33,7 @@ Timestamped record of the user prompts and line of reasoning that led to the **5
     - Paired exact GS champions with zero-parameter TBM ($A_4/S_4$) neutrino seed (`13/13` 90% CI, `NLL_13 = -14.82`) and collapsed `cos δ_CP` width **5.6×** by isolating `|U_e[1,2]|` (`pin_delta_cp_test.py`).
     - Passed scale robustness (`10¹⁴–10¹⁹ GeV`, max drift `0.006–0.033`), fake-SM null tests (`0.00%` random-hier), full `41,340`-trial look-elsewhere (`p = 1.5%–4.5%`), and dominant 2-loop SM RG sensitivity (`< 0.7%` ratio shift).
     - Scored live against **JUNO 207-day** (`sin²θ12 = 0.3036`) and **DESI DR2** (`<64 meV` $\Lambda$CDM, `<163 meV` $w_0w_a$CDM) (`score_against_dec2026.py`).
-18. **Zero-continuous-parameter DSW scale (Step 28):** Locking $\lambda = \sqrt{\operatorname{Tr}(q)/(192\pi^2)} = \mathbf{0.1704}$ put **`5:1 14C` (`16:16:16`)** right on its exact peak (`NLL = -13.56`, `10/14` IQR, `14/14` 90% CI; `dsw_zero_param_test.py`).
+18. **Zero-continuous-parameter DSW scale (Step 28):** Locking $\lambda = \sqrt{\mathrm{Tr}(q)/(192\pi^2)} = \mathbf{0.1704}$ put **`5:1 14C` (`16:16:16`)** right on its exact peak (`NLL = -13.56`, `10/14` IQR, `14/14` 90% CI; `dsw_zero_param_test.py`).
 19. **Killing random noise & fixing DESI DR2 (Steps 29–34, `v1.0`):**
     - Questioned *"quantum fuzziness"* and tested exact zero-noise weight-2 $A_4$ modular flavor symmetry: Weinberg NO falsified (`χ² = 478,364`), IO (`1,509`), full 3×3 seesaw hit `χ² = 13.69` but cheated heavy at `Σ m_ν = 365 meV` and suffocated under `<64 meV` (`χ² = 430.7`).
     - Asked how to fix the DESI issue → **Minimal Rank-2 Seesaw** (`3×2` $m_D$, `2×2` $M_R$) enforces **`m_1 ≡ 0`, `Σ m_ν ≡ 58.70 meV` (`100%` DESI `<64 meV`)**, and fixed `r_nu` by `11–12×`.

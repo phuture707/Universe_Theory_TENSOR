@@ -9,7 +9,7 @@
 ## 1. Entanglement = "Cannot Be Factored Into Rank-1"
 
 Take any shared quantum state between two sides (left vs. right, or Particle A vs. Particle B) and write its coefficients as a matrix $M$. Perform a **Singular Value Decomposition (SVD)** — known in quantum information as the **Schmidt decomposition**:
-$$M = U \operatorname{diag}(\sigma_1, \sigma_2, \sigma_3) V^\dagger$$
+$$M = U \mathrm{diag}(\sigma_1, \sigma_2, \sigma_3) V^\dagger$$
 
 - **Rank-1** ($\sigma_1 > 0,\; \sigma_2 = \sigma_3 = 0$): $M_{ij} = a_i b_j$ factors cleanly into `(left) × (right)` $\implies$ **zero entanglement** ($S_{\text{vN}} = 0$).
 - **Rank > 1** (at least two nonzero $\sigma_i$): $M_{ij}$ **cannot** be factored into a single product $\implies$ **entangled** ($S_{\text{vN}} > 0$).
