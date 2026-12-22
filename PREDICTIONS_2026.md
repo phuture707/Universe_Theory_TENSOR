@@ -1,7 +1,7 @@
 # Pre-Registered Predictions (December 2026)
 
-- **Last updated:** `2026-12-22T14:02:17Z` (**`v3.3`, Steps 1–63 — unbroken `SU(6)`-descended `14C`**)
-- **Active source scripts:** [`verify_all.py`](./verify_all.py), [`step63_su6_reconcile_ur.py`](./step63_su6_reconcile_ur.py), [`v31_stress_test.py`](./v31_stress_test.py), [`step52_54_close_open_items.py`](./step52_54_close_open_items.py)
+- **Last updated:** `2026-12-22T15:46:17Z` (**`v3.3-complete`, Steps 1–70 — unbroken `SU(6)`-descended `14C` + `5×5` seesaw**)
+- **Active source scripts:** [`verify_all.py`](./verify_all.py), [`step63_su6_reconcile_ur.py`](./step63_su6_reconcile_ur.py), [`step69_grand_finale.py`](./step69_grand_finale.py), [`step70_explicit_5x5_seesaw.py`](./step70_explicit_5x5_seesaw.py)
 - **Status:** Speculative research log / falsifiable benchmark card (not a peer-reviewed claim).
 
 ---

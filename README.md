@@ -139,7 +139,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ---
 
-## Experimental / Computational Checklist (Status as of Step 69 — `v3.3-complete`)
+## Experimental / Computational Checklist (Status as of Step 70 — `v3.3-complete`)
 
 ### Done ✅
 - [x] **Step 1:** Evolve quark and charged-lepton masses to $10^{16}\text{ GeV}$ via 1-loop SM RG running ([`rg_evolve.py`](./rg_evolve.py)).
@@ -171,6 +171,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [x] **Steps 59–63 (`v3.3` Milestone):** Ruled out `Z_9` (`40°`) & fairly tied `Z_16` (`22.5°`) to keep `Z_12`; then embedded `14C` into **unbroken `SU(6)`** (`10 = (3,2,0), 5̄ = (1,0,0)` — **only 2 tuples**, exact `SU(6)³=U(1)_X³=0`, two natural singlets `1, 1'`) with **symmetric `Y_u = Y_u^T` + `GJ = 3`**, setting a **new all-time quark record: `RMS = 0.0409` (`1.10×`), `|J_CKM| = 3.90e-5`** ([`step62_su6_embedding_check.py`](./step62_su6_embedding_check.py), [`step63_su6_reconcile_ur.py`](./step63_su6_reconcile_ur.py)).
 - [x] **Steps 64–68:** `v3.3` passes **`10/10` stress tests** + new SVG dashboard (`step64`), `100%` of natural `y_D ∈ [0.01, √4π]` pass leptogenesis & sub-GUT (`step65`), `ρ_ν(τ)` Bures metric nearly isotropic (`g_yy/g_xx = 0.881`) on `K=-1` space (`step66`), and `R∧R` closure (`step67–68`) breaks `|q_φ|=4` (`9/15` IQR) while **`SU(6)`'s exact `+6` trace (`Tr=61 → λ=0.1794`) improves `v3.3` to `13/15` IQR & `m_c/m_t = 0.00328`**.
 - [x] **Step 69 (`v3.3-complete` Grand Finale):** **Thermal leptogenesis check** clears Planck `η_B = 6.12e-10` with `100×–10,000×` margin across all 5 built-in couplings + **100k-universe `v3.3` (`Tr=61`) verification: `13/15` IQR, `m_c/m_t = 0.00324` (`2.2%`), `|sin 2φ_12| = 0.704`** ([`step69_grand_finale.py`](./step69_grand_finale.py)).
+- [x] **Step 70:** Explicit **`5 × 5`** `v3.3` seesaw matrix — both `m_D` columns share the exact same `76.03 GeV` amplitude (`r = 5.5280` is literally `M_1 / M_2`), Schur error `1.06e-16`, non-unitarity leak **`2.41e-24`** ([`step70_explicit_5x5_seesaw.py`](./step70_explicit_5x5_seesaw.py)).
 
 ### Computational Open Items: **0 Remaining ✅**
 *(Awaiting only future real-world experimental data: DUNE / Hyper-K for ordering & `δ_CP`, DESI / Euclid / Simons Obs. for `Σ m_ν = 58.70 meV`, and LEGEND-1000 / nEXO for `m_ββ = 2.22–3.04 meV`, plus deeper theoretical UV derivation of why nature chooses these specific integers.)*
