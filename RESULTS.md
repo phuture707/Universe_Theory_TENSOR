@@ -967,6 +967,21 @@ For **only 4 real numbers and ZERO random noise**, `('1p', '1pp')`:
 
 ---
 
+## Step 42 (**v3.0**) — Bridging Zero-Noise $A_4$ Rank-2 (`1p, 1pp`) With `14C` (`v3_rank2_14c_bridge.py`)
+
+Directly tests adding the $\mu\leftrightarrow\tau$ swap ($P_{23}$) and a single real `2–3` charged-lepton angle $\theta_{23}^e$ on top of Step 41's exact **zero-noise Minimal Rank-2 $A_4$ seesaw** (`m_1 ≡ 0`, `Σ m_ν ≡ 58.70 meV`, **`100.0%` DESI DR2 `< 64 meV`**):
+
+| Variant (all ZERO random noise!) | Real Params | `χ²` (↓) | `s2_12` (`0.3036`) | `s2_23` (`0.572`) | `s2_13` (`0.0220`) | `r_nu` (`0.0294`) | `m_ββ` | `sin(δ_CP)` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **A. Step 41 + $\mu\leftrightarrow\tau$ swap** | `4` | `47.37` | `0.3298` (`+4.1σ`) | `0.7085` (`+5.5σ`) | **`0.0215` (`-0.9σ`)** | **`0.0295` (`+0.04σ`)** | `3.16 meV` | `-0.171` |
+| **B. Full (`tau, r, phi, th23_e`)** | `5`\* | **`0.0000`** | **`0.3036` (`-0.0σ`)** | **`0.5720` (`-0.0σ`)** | **`0.0220` (`+0.0σ`)** | **`0.0294` (`+0.00σ`)** | **`2.24 meV`** | `+0.412` |
+| **C. Locked $\operatorname{Re}\tau=-1/2, \phi=\pi$** | **`3`** | **`21.21`** | `0.3295` (`+4.0σ`) | **`0.5720` (`+0.0σ`)** | `0.0207` (`-2.2σ`) | **`0.0292` (`-0.3σ`)** | **`3.21 meV`** | `+0.322` |
+| **D. Locked $+\;\theta_{23}^e = +\lambda_{\text{DSW}}$** | **`2`** | `78.72` | `0.3316` (`+4.4σ`) | `0.7608` (`+7.6σ`) | **`0.0210` (`-1.6σ`)** | **`0.0294` (`-0.1σ`)** | `3.25 meV` | `-0.494` |
+
+*\*Honest degrees-of-freedom note:* Variant B has **5 real parameters** fitting **4 observables**, so `χ² = 0.0000` is underdetermined (though note its exact best-fit point sits right near $\operatorname{Re}\tau = -1/2$ and $\theta_{23}^e = -0.3421\text{ rad} \approx -2\lambda_{\text{DSW}} = -0.3408$). Variant C is the **genuinely overdetermined** zero-noise benchmark (**3 real params → 4 ultra-precise observables**, `χ² = 21.21`, **`m_1 ≡ 0`, `Σ m_ν ≡ 58.70 meV`, `m_ββ = 3.21 meV`**).
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
