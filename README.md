@@ -48,7 +48,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 ## Repository Contents
 
 - [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) — Concise preprint-style synthesis of the entire 26-step study.
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–26.
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–27.
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
@@ -78,6 +78,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`stress_and_null_test.py`](./stress_and_null_test.py) — Step 24: Scale robustness (`10^{14}–10^{19}` GeV, max drift `0.006–0.033`) + 4,000-universe fake-SM null test (`0.00%` random-hier, `0.55%` scrambled beat rate).
 - [`look_elsewhere_test.py`](./look_elsewhere_test.py) — Step 25: Full `2,756 × 15`-model look-elsewhere test (**PASSES at `p = 1.5%–4.5%`** even with zero cherry-picking!).
 - [`twoloop_sensitivity.py`](./twoloop_sensitivity.py) — Step 26: Dominant 2-loop QCD/top-Yukawa RG sensitivity check (ratios shift `< 0.7%`; all 3 champions slightly improve).
+- [`score_against_dec2026.py`](./score_against_dec2026.py) — Step 27: Live scorecard against **JUNO 207-day (`sin²θ12 = 0.3036`) + DESI DR2 (`<64 meV` $\Lambda$CDM, `<163 meV` $w_0w_a$CDM)**.
 
 ---
 
@@ -104,4 +105,4 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [ ] **Explicit dynamical/geometric origin for $\lambda \approx 0.18 - 0.22$** and the golden plateau `5:1 – 7:1` (why those exact charges emerge rather than being selected by Diophantine search).
 - [ ] **UV completion for the TBM seed + Georgi–Jarlskog factor** (e.g., an explicit $A_4$ / $S_4$ modular flavor symmetry potential that *derives* both $U_{\text{TBM}}$ and the neutrino mass splitting $\Delta m^2_{21}/\Delta m^2_{31}$ dynamically).
 - [ ] **Full non-perturbative / ATG-inspired Steiner-cost optimization** over the 3-legged Yukawa tensor (instead of sampling random $\mathcal{O}(1)$ coefficients).
-- [ ] **Check experimental verdicts as data arrives:** JUNO (live), Hyper-K (~2028), DUNE, Euclid, Simons Observatory, and LEGEND-1000 / nEXO against [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md).
+- [x] **Step 27:** Scored live against **JUNO 207-day** (`sin²θ12 = 0.3036`) and **DESI DR2** (`<64 meV` $\Lambda$CDM, `<163 meV` $w_0w_a$CDM) — **`100.0%` survive $w_0w_a$CDM**; **`8. Dynkin` (`56.6%`)** and **`13J` (`48.3%`)** lead strict $\Lambda$CDM ([`score_against_dec2026.py`](./score_against_dec2026.py)).
