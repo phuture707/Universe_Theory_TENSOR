@@ -149,6 +149,39 @@ Both land *just below* the minimum possible value allowed for observed light neu
 
 ---
 
+## Step 6 — 6×6 Type-I Seesaw Monte Carlo Test (`seesaw_6x6_probe.py`)
+
+**Hypothesis tested:** If the Dirac neutrino matrix $m_D$ is just as hierarchical/low-rank as the charged sectors (or sits near Step 5's `~1.12` extrapolation), does multiplying through a random, gauge-neutral heavy right-handed Majorana block $M_R$ in $m_\nu = -m_D M_R^{-1} m_D^T$ flatten the masses and scramble mixing into PMNS?
+
+*(20,000 random samples per case; observed targets: $\|m_\nu\|_*/\|m_\nu\|_F \in [1.155, 1.45]$, $\||U_{\text{PMNS}}|-I\|_F \in [1.10, 1.65]$ with actual `1.357`.)*
+
+### Regime 1: Anarchic $M_R$ (random 3×3 complex symmetric Gaussian)
+
+| $m_D$ shape | $m_D$ $\|Y\|_*/\|Y\|_F$ | $\to$ $m_\nu$ median (IQR) | Mixing median | Hit Shape | Hit Mixing | Hit **BOTH** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Up-like** | `1.003` | **`1.000`** (`1.00–1.00`) | `0.005` | `0.0%` | `0.0%` | **`0.0%`** |
+| **Down-like** | `1.022` | **`1.001`** (`1.00–1.00`) | `0.064` | `0.1%` | `0.0%` | **`0.0%`** |
+| **Lepton-like** | `1.057` | **`1.004`** (`1.00–1.01`) | `0.063` | `0.6%` | `0.0%` | **`0.0%`** |
+| **Step 5 ext.** | `1.121` | **`1.015`** (`1.01–1.03`) | `0.206` | `2.9%` | `0.1%` | **`0.0%`** |
+
+### Regime 2: Hierarchical $M_R = U_R^T \operatorname{diag}(d_i^2) U_R$ (random $U_R$)
+
+| $m_D$ shape | $m_D$ $\|Y\|_*/\|Y\|_F$ | $\to$ $m_\nu$ median (IQR) | Mixing median | Hit Shape | Hit Mixing | Hit **BOTH** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Up-like** | `1.003` | **`1.000`** (`1.00–1.00`) | `1.080` *(num. noise on ~0 modes)* | `0.0%` | `0.0%` | **`0.0%`** |
+| **Down-like** | `1.022` | **`1.000`** (`1.00–1.00`) | `0.093` | `0.1%` | `0.1%` | **`0.0%`** |
+| **Lepton-like** | `1.057` | **`1.000`** (`1.00–1.00`) | `0.088` | `0.0%` | `0.3%` | **`0.0%`** |
+| **Step 5 ext.** | `1.121` | **`1.001`** (`1.00–1.00`) | `0.297` | `1.3%` | `1.6%` | **`0.5%`** |
+
+### Result: Hypothesis **Refuted** (Failing Upward!)
+Throwing a **random** $M_R$ into the 6×6 seesaw does **not** flatten or scramble a hierarchical $m_D$—it **makes it even sharper** (`1.000–1.015`, near-zero mixing, **`0.0%`–`0.5%` hit rate**). Because $m_D$ enters *twice* in $m_D M_R^{-1} m_D^T$, the hierarchy gets **squared** unless $M_R$ is specifically aligned to cancel it.
+
+**What this teaches us (sharp constraint on any tensor-cost theory):**
+- In a Type-I seesaw, the flatness and huge mixing of neutrinos **cannot** come from a random right-handed block $M_R$ sitting behind a quark-like $m_D$.
+- Either **(a)** the **left-handed** structure of $m_D$ itself is already flat/largely mixed (e.g., lepton-doublet "lopsidedness" or anarchy on $L_L$), **or** **(b)** $M_R$ is **deliberately structured/aligned** with $m_D$ (flavor symmetry / sequential dominance / cancellation).
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
