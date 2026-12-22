@@ -1,6 +1,6 @@
 # Conversation Context & Prompt Log
 
-Timestamped record of the user prompts and line of reasoning that led to the **70-step computational exploration (`v3.3-complete`)** in this repository (`2026-12-21T23:54Z` → `2026-12-22T15:46Z`).
+Timestamped record of the user prompts and line of reasoning that led to the **71-step computational exploration (`v3.3-complete`)** in this repository (`2026-12-21T23:54Z` → `2026-12-22T15:54Z`).
 
 1. **Initial spark:** Asked about the Standard Model, missing gravity, seemingly "missing" particle families, and whether known particle masses could come from matrix multiplication or arithmetic tensors.
 2. **Why 3×3 & gravity:** Asked why mass matrices are 3×3, whether particle masses change with gravity, and whether gravity acts as a hidden vector constraint.
@@ -77,3 +77,4 @@ Timestamped record of the user prompts and line of reasoning that led to the **7
     - Tested exact `R∧R` closure with integer `|q_φ|` (`step67_anomaly_closure_check.py`: `|q_φ|=4 → 0.22508`, `|q_φ|=7 → 0.17014`, `22-16=6`), then tried to break it (`step68_break_step67_and_cabibbo.py`: refuted `|q_φ|=4` at `9/15` IQR, measured `4.63%` look-elsewhere, and showed `SU(6)`'s exact `+6` trace `Tr=61 → λ=0.1794` lifts `v3.3` to **`13/15` IQR** and **`m_c/m_t = 0.00328`**!).
     - **Step 69 (`step69_grand_finale.py` — `v3.3-complete` Grand Finale):** Verified **Davidson–Ibarra thermal leptogenesis** (`100×–10,000×` margin above Planck `η_B = 6.12e-10` across all 5 built-in couplings) + **100,000-universe `v3.3` (`Tr=61`) check** (`13/15` IQR, `m_c/m_t = 0.00324` [`2.2%`], `|sin 2φ_12| = 0.704`).
     - **Step 70 (`step70_explicit_5x5_seesaw.py`):** Full-circle return to matrix sizes — unfolded the `3 × 3` neutrino shadow into its explicit **`5 × 5`** parent (`3` active + `2` heavy), showing both columns of `m_D (3×2)` share the **exact same `76.03 GeV` amplitude** (so **`r = 5.5280` is literally `M_1 / M_2`**), Schur complement matches to `1.06×10⁻¹⁶`, and non-unitarity leak is `2.41×10⁻²⁴`.
+    - **Step 71 (`step71_atg_blind_tensor_opt.py`):** Blind ATG-inspired 3-legged tensor optimization with **zero prebaked `14C`** and free `λ` — raw SM alone lands within `6%` of `A_3 = A_2 = A_1`, Steiner `L1` independently rediscovers **`Q_L=(3,2,0), d_R=(1,0,0), λ=0.2212`**, and full ATG finds a `2×`-rescaled copy of `14C`'s lepton sector.

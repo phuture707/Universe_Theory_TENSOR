@@ -1,16 +1,16 @@
 # Universe Theory: Tensor-Cost & Arithmetic Constraints (Conceptual Note)
 
-- **Timestamp:** `2026-12-22T00:22:44Z`
+- **Last updated:** `2026-12-22T15:54:54Z` (**`v3.3-complete`, Steps 1–71**)
 - **Target repo:** `phuture707/Universe_Theory_TENSOR`
-- **Status:** Speculative conceptual framework / research brainstorm (not a proven physical theory).
+- **Status:** Exploratory computational flavor-physics study — speculative, brutally honest, and **not** a proven Theory of Everything or peer-reviewed claim.
 
-![Universe_Theory_TENSOR 20-Step Summary Dashboard](./summary_dashboard.svg)
+![Universe_Theory_TENSOR v3.3 Summary Dashboard](./summary_dashboard.svg)
 
 ---
 
-## Current Best Algorithm (`v3.3` — `SU(6)`-Descended `14C`, Steps 1–63)
+## Current Best Algorithm (`v3.3-complete` — `SU(6)`-Descended `14C`, Steps 1–71)
 
-> **Quick links:** [`14C_SUMMARY.md`](./14C_SUMMARY.md) (**full `v3.3` summary & scorecard**) · [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) (**falsifiable predictions**) · [`RESULTS.md`](./RESULTS.md) (**Steps 1–63 log**)
+> **Quick links:** [`14C_SUMMARY.md`](./14C_SUMMARY.md) (**full `v3.3` summary & scorecard**) · [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) (**falsifiable predictions**) · [`RESULTS.md`](./RESULTS.md) (**Steps 1–71 log**)
 
 Run [`verify_all.py`](./verify_all.py) (zero local imports, **`7/7 PASS` in ~0.42 s**) to reproduce the core `14C`/`v3.0`/`v3.1` checks, and [`step63_su6_reconcile_ur.py`](./step63_su6_reconcile_ur.py) for the **`v3.3` `SU(6)` upgrade**:
 
@@ -38,7 +38,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
    | :--- | :--- | :--- | :--- | :--- |
    | **Quarks** | Strong + Weak + EM | Extreme ($m_t \gg m_c \gg m_u$) | Tiny (CKM ≈ identity) | Strongest charge/arithmetic constraints collapse the tensor onto a cheap **rank-1 dominant axis** $(M, 0, 0)$ with tiny corrections; aligned up/down axes yield tiny mixing. |
    | **Charged leptons** | Weak + EM (no color) | Strong ($m_\tau \gg m_\mu \gg m_e$) | *(mixed with neutrinos)* | Intermediate constraints; still strongly hierarchical (with the empirical Koide relation as a geometric clue). |
-   | **Neutrinos** | Weak only (neutral) | Much flatter | Huge (PMNS scrambled) | Fewer charge constraints + possible hidden **6×6 seesaw** matrix ($m_\nu \sim -m_D M_R^{-1} m_D^T$) relax/smear the tensor into "anarchy" (flatter spectrum, large mixing). |
+   | **Neutrinos** | Weak only (neutral) | Much flatter | Huge (PMNS scrambled) | Minimal **5×5 Rank-2 seesaw** (`3` active + `2` heavy right-handed neutrinos from `SU(6)`) yields $m_1 \equiv 0$, $\sum m_\nu \equiv 58.70\text{ meV}$, and large mixing (`r = M_1/M_2 = 5.53`). |
 
 ---
 
@@ -176,6 +176,15 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [x] **Step 71:** **Blind ATG-inspired 3-legged tensor optimization** (zero prebaked `14C`, free `λ`) — raw SM lands within `6%` of `A_3=A_2=A_1`, Steiner `L1` independently rediscovers **`Q_L=(3,2,0), d_R=(1,0,0), λ=0.2212`**, and full ATG hits a `2×`-rescaled copy of `14C`'s lepton sector ([`step71_atg_blind_tensor_opt.py`](./step71_atg_blind_tensor_opt.py)).
 
 ### Computational Open Items: **0 Remaining ✅**
-*(Awaiting only future real-world experimental data: DUNE / Hyper-K for ordering & `δ_CP`, DESI / Euclid / Simons Obs. for `Σ m_ν = 58.70 meV`, and LEGEND-1000 / nEXO for `m_ββ = 2.22–3.04 meV`, plus deeper theoretical UV derivation of why nature chooses these specific integers.)*
-- [ ] **Full non-perturbative / ATG-inspired Steiner-cost optimization** over the 3-legged Yukawa tensor.
-- [ ] **Wait for real experimental verdicts:** **DUNE / Hyper-K** (mass ordering & `δ_CP ≈ 82°/98°`), **DESI / Euclid / Simons Obs.** (`Σ m_ν = 58.70 meV`), and **LEGEND-1000 / nEXO** (`m_ββ = 2.22 meV`).
+*(Every computational check in the repo is done — including Step 71's blind ATG-inspired tensor optimization. Only future real-world experiments remain: DUNE / Hyper-K for ordering & `δ_CP`, DESI / Euclid / Simons Obs. for `Σ m_ν = 58.70 meV`, and LEGEND-1000 / nEXO for `m_ββ = 2.22–3.03 meV`.)*
+
+---
+
+## Conclusions (After 71 Steps)
+
+What started as a simple brainstorm about 3×3 matrices converged into a clean, self-contained, **falsifiable effective flavor framework (`v3.3-complete`)**:
+
+1. **Two integer tuples carry the entire model:** Unbroken `SU(6) ⊃ SU(5) × U(1)_X` with $\mathbf{10} = (3,2,0)$ and $\mathbf{\bar{5}} = (1,0,0)$ satisfies exact `SU(6)³ = Tr(U(1)_X) = U(1)_X³ = 0`, exact $A_3 = A_2 = A_1 = 16$, and $\mathrm{Tr}(q) = 55$ (`61` including `SU(6)`'s heavy `5 ⊕ 5̄'` pair → `λ = 0.1794`).
+2. **The blind optimization test backs up the shape (Step 71):** Starting with *zero* prebaked `14C` charges, fitting the raw Standard Model alone lands within `6%` of $A_3 = A_2 = A_1$, and adding continuous Steiner `L1` wiring cost independently rediscovers $Q_L = (3,2,0)$, $d_R = (1,0,0)$, and $\lambda = 0.2212$.
+3. **Zero random numbers across all 15 observables:** Symmetric `Z_12` quarks (`Y_u = Y_u^T` + `GJ = 3`) hit **`1.10×` avg error** (`|J_CKM| = 3.90e-5` vs. `4.04e-5`), while `Z_12` `C_e` + exact `A_4` Minimal Rank-2 `5 × 5` seesaw (`r = M_1/M_2 = 5.5280`, shared `76.03 GeV` `m_D` amplitude, non-unitarity leak `2.41e-24`) reproduces Dec 2026 neutrino data at `χ² = 6.77` (`v3.1 #1`: `2.31`) and clears thermal leptogenesis by `100×–10,000×`.
+4. **Honest bottom line:** This is **not** a proven Theory of Everything (`2.29σ–2.59σ` strict Bonferroni / `3.09σ–3.35σ` raw in Step 55, discrete choices still awaiting a deeper UV action, and gravity/dark matter untouched). Its real value is **clean, public, timestamped falsifiability** — Normal Ordering, $m_1 = 0$, $\sum m_\nu = 58.70\text{ meV}$, $m_{\beta\beta} = 2.22\text{–}3.03\text{ meV}$, and near-maximal $|\sin\delta_{\text{CP}}| \approx 0.95\text{–}0.99$.
