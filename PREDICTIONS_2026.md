@@ -19,8 +19,17 @@
 | **`14C` Rank-2 + TBM (50k MC)** | **NO** | **`0.000`** | **`58.70`** | `8.24` | `1.81` | `0.339` | `0.481` | `0.0171` | `|J|≈0.016` |
 
 - **DESI DR2 $\Lambda$CDM (`< 64 meV` 95% CL):** **`100.0%` PASS** (`58.70 meV`).
-- **Inverted Ordering escape hatch (`Step 38`):** **NONE** (`14C-IO` fails `θ_13` & `r_nu` by `33×–39×`).
-- **Exact quark CP (`v3.2` Circulant `Z_12`):** `|J_CKM| = 4.81e-5` (2-loop SM: `4.04e-5`).
+- **Inverted Ordering escape hatch (`Step 38` / `Step 64`):** **NONE** (`5̄=(0,0,1)` fails `θ_13` & `r_nu` by `22×–39×`).
+- **Exact quark CP (`v3.3` unbroken `SU(6)` Sym `Z_12`):** **`|J_CKM| = 3.90e-5`** (2-loop SM: `4.04e-5`, **`RMS = 0.0409` / `1.10×`**!).
+
+### Heavy UV / `SU(6)` Scale Windows (Step 65 — Order-of-Magnitude Estimates, Far Beyond LHC)
+| Heavy State | Scale Window (`GeV`) | Note |
+| :--- | :---: | :--- |
+| **Heavy `N_1` (seesaw)** | **`1.8 × 10¹³ – 6.1 × 10¹⁴`** | Across built-in `v3.3` couplings (`λ_DSW`, `y_t`, `g_GUT`, `1.0`) |
+| **Lighter `N_2` (`N_1 / 5.53`)** | **`3.2 × 10¹² – 1.1 × 10¹⁴`** | **100%** of `y_D ∈ [0.01, √4π]` pass leptogenesis (`≥10⁹`) & sub-GUT (`≤10¹⁶`)! |
+| **`SU(6)` GUT Higgs / `5 ⊕ 5̄'` / `Z'`** | **`2.1 × 10¹⁵ – 4.15 × 10¹⁷`** | $\lambda_{\mathrm{DSW}}^q M_{\mathrm{Pl}}$ (`q = 1..4`); decouples cleanly above colliders |
+
+*Honest note: low-energy data only fixes the seesaw ratio $m_D^2 / M_R$ and relative scales (`r = 5.53`, `λ_DSW = 0.1704`), so these are order-of-magnitude UV windows, not exact masses.*
 
 ---
 

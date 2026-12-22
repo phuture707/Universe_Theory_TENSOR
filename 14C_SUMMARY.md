@@ -1,7 +1,7 @@
-# `14C` → `v3.3` (`SU(6)`-Descended) — Summary of Our Leading Candidate (Steps 1–63)
+# `14C` → `v3.3` (`SU(6)`-Descended) — Summary of Our Leading Candidate (Steps 1–65)
 
-- **Timestamp:** `2026-12-22T14:02:17Z`
-- **Repository:** `phuture707/Universe_Theory_TENSOR` (**63 steps complete, `v3.3` tagged**)
+- **Timestamp:** `2026-12-22T14:42:56Z`
+- **Repository:** `phuture707/Universe_Theory_TENSOR` (**65 steps complete, `v3.3` tagged**)
 - **Status:** Promising *effective* flavor-texture framework — **not** a proven Theory of Everything, and **not** a peer-reviewed claim.
 
 ---
@@ -88,7 +88,11 @@ Think of the model as **one base skeleton (`14C`)** that we upgraded twice to re
 | **$\sum m_\nu$** | **DESI / Euclid / Simons Obs.** | **`58.70 meV` exact** | Firm measurement well above `~60 meV` |
 | **$m_\beta$** | **KATRIN / Project 8** | **`8.24–8.78 meV`** *(null)* | Detection $\gtrsim 40\text{ meV}$ |
 | **$m_{\beta\beta}$** | **KamLAND-Zen / LEGEND-1000 / nEXO** | **`1.81–3.04 meV`** *(Majorana)* | Detection $\gtrsim 15\text{ meV}$ |
-| **`sin(δ_CP)`** | **DUNE / Hyper-K** | **`+0.953–0.990`** (`v3.1/v3.2`; **`#3` LO: `-0.990`**) | CP conservation strongly confirmed |
+| **`sin(δ_CP)`** | **DUNE / Hyper-K** | **`+0.953–0.990`** (`v3.1/v3.3`; **`#3` LO: `-0.990`**) | CP conservation strongly confirmed |
+
+### Heavy UV / `SU(6)` Scale Windows (`Step 65`, Order-of-Magnitude Only)
+- **Seesaw singlets (`N_1, N_2`):** `M_R1 ≈ 1.8×10¹³ – 6.1×10¹⁴ GeV`, `M_R2 ≈ 3.2×10¹² – 1.1×10¹⁴ GeV` (`100%` of natural `y_D ∈ [0.01, √4π]` pass thermal leptogenesis `≥10⁹ GeV` and stay `≤ M_GUT`).
+- **`SU(6)` GUT Higgs / `5 ⊕ 5̄'` / `Z'`:** `λ_DSW^q M_Pl ≈ 2.1×10¹⁵ – 4.15×10¹⁷ GeV` (`q = 1..4`) — completely decoupled above LHC reach (no new collider particles needed to test `v3.3`!).
 
 ---
 
