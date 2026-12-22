@@ -85,11 +85,12 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`step67_anomaly_closure_check.py`](./step67_anomaly_closure_check.py) — Step 67: Exact `R∧R` closure (`Tr_ALL = 384`) hits **Cabibbo `0.22508` at `|q_φ|=4` (`0.16%`)** and **`v3.3` `0.17014` at `|q_φ|=7` (`0.13%`)**; proves `A(SU(6)²U(1)) - A(SU(5)²U(1)) = 22 - 16 = 6`.
 - [`step68_break_step67_and_cabibbo.py`](./step68_break_step67_and_cabibbo.py) — Step 68: Breaks `|q_φ|=4` (`9/15` IQR, `m_u/m_c` `10×` high) & checks `√(2/π²n)` look-elsewhere (`4.63%` at `0.2%`), while **`SU(6)`'s exact `+6` trace (`Tr=61 → λ=0.1794`) lifts `v3.3` to `13/15` IQR & `m_c/m_t = 0.00328` (`3.5%`)!**
 - [`step69_grand_finale.py`](./step69_grand_finale.py) — Step 69 (**Grand Finale — `v3.3-complete`**): All 5 built-in couplings clear **Davidson–Ibarra thermal leptogenesis** (`100×–10,000×` above Planck `η_B = 6.12e-10`), + **100k-universe `v3.3` (`Tr=61`) check: `13/15` IQR, `m_c/m_t = 0.00324` (`2.2%`), `|sin 2φ_12| = 0.704`!**
+- [`step70_explicit_5x5_seesaw.py`](./step70_explicit_5x5_seesaw.py) — Step 70: Explicit **`5 × 5`** `v3.3` seesaw matrix — both `m_D` columns share the **exact same `76.03 GeV` amplitude** (`r = 5.5280` is literally `M_1 / M_2`!), Schur error `1.06e-16`, non-unitarity leak **`2.41e-24`**.
 - [`14C_SUMMARY.md`](./14C_SUMMARY.md) — **Stand-alone summary of our most promising candidate (`14C`)**, scorecard, pre-registered predictions & honest limitations.
 - [`ENTANGLEMENT_AND_SYNTHESIS.md`](./ENTANGLEMENT_AND_SYNTHESIS.md) — **Full 40-step synthesis (`v2.0`)**: entanglement as Schmidt rank > 1, non-commutativity, journey recap & open frontier.
 - [`NONCOMMUTATIVITY.md`](./NONCOMMUTATIVITY.md) — How non-commuting matrices connect Heisenberg uncertainty, neutrino oscillations (**`11.16×`** larger commutator than quarks), and CP violation.
 - [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) — Concise preprint-style synthesis of the study.
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–69 (**`v3.3-complete`**).
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–70 (**`v3.3-complete`**).
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel dark-mode vector dashboard updated for **`v3.3` (Steps 1–64)**.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.

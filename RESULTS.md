@@ -1526,3 +1526,18 @@ Closes the **69-step** exploration by verifying that **`v3.3`'s two right-handed
 
 ---
 **69 steps complete. Public, timestamped, honest, and ready for nature to vote via JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Observatory, and LEGEND-1000.**
+## Step 70 — Explicit `5 × 5` Neutrino Seesaw Matrix of `v3.3` (`step70_explicit_5x5_seesaw.py`)
+
+Constructs and verifies the **full explicit `5 × 5` symmetric Majorana seesaw matrix** (`3` active + `2` heavy right-handed neutrinos) reproducing `v3.3` (`τ* = -0.5 + 1.11895i`, `r = 5.5280`, `φ = 5π/4`) to machine precision (`1.06 × 10⁻¹⁶`):
+
+- **Clean algebraic factorization:** Setting `M_R = diag(M_1, M_2)` with `M_1 / M_2 = r = 5.5280` makes **both columns of `m_D (3×2)` share the exact same amplitude** (`amp = 76.03 GeV` at `y_D = y_t @ 10¹⁶ GeV`):
+  $$m_D = \mathrm{amp} \cdot \big[\, v_{1'}(\tau^*) \;\;|\;\; e^{i 5\pi/8} v_{1''}(\tau^*) \,\big]$$
+- **All 5 exact eigenvalues (`y_D = y_t @ 10¹⁶ GeV`):**
+  - `m_1 = 0.0000 meV` · `m_2 = 8.5947 meV` · `m_3 = 50.0999 meV` (`Σ = 58.69 meV`)
+  - `M_2 = 2.087 × 10¹³ GeV` · `M_1 = 1.154 × 10¹⁴ GeV` (`M_1 / M_2 = 5.5280`)
+  - Direct `5 × 5` SVD cross-check (`@100 eV`, `cond ~ 10⁴`): `m_1 = 3.61e-13 meV`, `m_2 = 8.594`, `m_3 = 49.962` meV.
+- **Exact `3 × 3` PMNS non-unitarity leak (`η = m_D M_R⁻² m_D†`):**
+  - At `M_1 = 1.15 × 10¹⁴ GeV`: **`max(η) = 2.41 × 10⁻²⁴`** (PMNS rows sum to `1 - 2.4e-24` — indistinguishable from exact `3 × 3` unitarity!).
+  - `max(η)` only reaches the DUNE/JUNO-visible threshold (`~10⁻³`) if `M_1` drops all the way down to **`~1 keV – 10 eV`**.
+
+---
