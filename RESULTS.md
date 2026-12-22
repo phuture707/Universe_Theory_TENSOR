@@ -1187,3 +1187,22 @@ Unifies the quark sector, full 3×3 charged-lepton matrix `C_e` (**NO separate `
 - While the quark sector (`C_u, C_d`) is a **100% exhaustive** 2-parameter-per-matrix Circulant `Z_12` scan, `C_e` was found by sampling `500,000` unconstrained `Z_12` matrices (`33,078` passed `err_e < 0.03`). So `v3.2` proves an **explicit, zero-random-noise, fully unified `Z_12` solution exists** for all 15 observables — deriving the exact `C_e` entries from a single symmetry principle remains an open theoretical target.
 
 ---
+## Step 51 — Full 2-Loop SM RGEs & Exhaustive `Z_12` `C_e` Symmetry Scans (`step51_ce_symmetry_and_full2loop.py`)
+
+### 1. Full 2-Loop SM RGEs (`M_Z → 10¹⁶ GeV`, incl. Higgs quartic `λ_H` + complete EW/Yukawa 2-loop)
+- Gauge & Higgs quartic: `g1 = 0.5771, g2 = 0.5250, g3 = 0.5285`, **`λ_H = -0.0457`** *(reproduces the famous metastable SM vacuum!)*
+- Mass ratios shift by **`< 0.6%`**: `m_c/m_t = 0.00317`, `m_u/m_c = 0.00205`, `m_s/m_b = 0.02113`, `m_d/m_s = 0.05024`, `m_μ/m_τ = 0.05882`, `m_e/m_μ = 0.00474`, **`|J_CKM| = 4.04e-05`** (`4.03e-05`).
+- **Step 50's Circulant `Z_12` quarks re-scored:** `log10-RMS = 0.0947 → 0.0983` (**`1.24× → 1.25×` avg factor** — virtually unchanged!).
+
+### 2. Exhaustive `Z_12` Symmetry Scans for `C_e` → Unswapped `v3.1` `M_ν`
+| `Z_12` Family | Mats | `m_μ/m_τ` (`0.0588`) | `m_e/m_μ` (`0.00474`) | `Q_Koide` | **`χ²_nu`** | `s12, s23, s13, r_nu` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Strict `SU(5)` `C_e = C_d^T` | `1` | `0.05200` | `0.02185` | `0.66152` | `157.08` | `0.276, 0.530, 0.0290, 0.0295` |
+| Circulant `Z_12` | `144` | `0.05200` | `0.02185` | `0.66152` | `64.24` | `0.284, 0.461, 0.0184, 0.0295` |
+| **Skew-Circulant `Z_12`** | **`144`** | `0.03202` | `0.01261` | `0.71810` | **`16.95`** | **`0.303, 0.470, 0.0217, 0.0295`** |
+| **Hermitian `Z_12`** | **`6,912`** | **`0.05784`** | `0.00758` | **`0.66507`** | **`18.73`** | **`0.297, 0.675, 0.0215, 0.0295`** |
+
+- Upgrading from `Z_6 → Z_12` cuts `χ²_nu` **18×–32×** across exhaustive symmetry families (Hermitian: `338.5 → 18.73`; Circulant: `2,074 → 64.24`; Skew-Circulant `144` mats hits **`16.95`** with `s12=0.303, s13=0.0217, r=0.0295`!).
+- *Honest note:* Unconstrained `Z_12` (Step 50) still wins overall (`χ²_nu = 7.25`, `m_e/m_μ` to `1.5%`); among tiny exhaustive families, **Hermitian `Z_12`** is the closest simultaneous match to both charged leptons and `v3.1` neutrinos.
+
+---
