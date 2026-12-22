@@ -889,6 +889,22 @@ Scans **ALL `2,756` exact `A3 = A2 = A1` models** in **`17.6 ms`** with **ZERO f
 
 ---
 
+## Step 36 — Head-to-Head Showdown: `P51` vs. `v1.0` Champion `14C` (`pareto51_showdown.py`)
+
+Full 15-observable **Rank-2 Minimal Seesaw (`m_1 ≡ 0`, `Σ m_ν ≡ 58.70 meV`, `100.0%` DESI `<64 meV`)** showdown with **zero fitted continuous parameters** (`λ = λ_DSW = sqrt(Tr(q)/192π²)`):
+
+| Contender (`n = 50,000`) | $\lambda_{\text{DSW}}$ | **`NLL_15`** | **`IQR`** | **`90% CI`** | `s2_12` | `s2_23` | **`s2_13` (`0.022`)** | `r_nu` | `|J_CKM|` | `m_ββ` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `P51` Pure Rk2 (`L_L=000`) | `0.1641` | `-13.60` | `9/15` | `14/15` | `0.500` | `0.499` | `0.2965` *(13× too big)* | `0.0392` | `2.08e-5` | `16.6` |
+| `P51` Rk2+TBM (`L_L=000`) | `0.1641` | `-13.85` | `9/15` | `14/15` | `0.464` | `0.552` | `0.2506` *(11× too big)* | `0.0386` | `2.03e-5` | `16.5` |
+| `14C` Pure Rk2 (`L_L=100`) | `0.1704` | `-14.42` | `12/15` | **`15/15`** | `0.083` | `0.487` | **`0.0304`** | `0.0162` | **`2.56e-5`** | **`1.84`** |
+| **`14C` Rk2+TBM (`L_L=100`)** | **`0.1704`** | **`-15.17`** | **`13/15`** | **`15/15`** | **`0.339`** | **`0.481`** | **`0.0171`** | `0.0157` | **`2.50e-5`** | **`1.82`** |
+
+### Verdict: **`14C` Defends Its Crown Undefeated!**
+Why the 9-observable quark-only Pareto scan picked `P51`—and why the **neutrinos immediately caught it**: `L_L = (0,0,0)` leaves $\theta_{13}$ completely unsuppressed (`0.25–0.30`, over **11× too large**!). That **single unit of charge on the 1st-generation lepton doublet `L_L = (1,0,0)`** in **`14C`** suppresses `sin²θ13` straight onto **`0.0171–0.0304`** (vs. NuFIT **`0.0220`**), giving **`13/15` IQR**, **`15/15` 90% CI**, **`NLL_15 = -15.17`**, and **`100.0%` DESI `<64 meV` survival**!
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
