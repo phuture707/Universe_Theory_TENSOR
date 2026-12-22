@@ -47,7 +47,8 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ## Repository Contents
 
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–25.
+- [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) — Concise preprint-style synthesis of the entire 26-step study.
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–26.
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
@@ -76,6 +77,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`pin_delta_cp_test.py`](./pin_delta_cp_test.py) — Step 23: Collapses the $\cos\delta_{\text{CP}}$ IQR width **5.6×** (`1.41 → 0.25`) by isolating `|U_e[1,2]|` (**`δ_CP ≈ 96°/264°`**, `|J_PMNS| = 0.0334`).
 - [`stress_and_null_test.py`](./stress_and_null_test.py) — Step 24: Scale robustness (`10^{14}–10^{19}` GeV, max drift `0.006–0.033`) + 4,000-universe fake-SM null test (`0.00%` random-hier, `0.55%` scrambled beat rate).
 - [`look_elsewhere_test.py`](./look_elsewhere_test.py) — Step 25: Full `2,756 × 15`-model look-elsewhere test (**PASSES at `p = 1.5%–4.5%`** even with zero cherry-picking!).
+- [`twoloop_sensitivity.py`](./twoloop_sensitivity.py) — Step 26: Dominant 2-loop QCD/top-Yukawa RG sensitivity check (ratios shift `< 0.7%`; all 3 champions slightly improve).
 
 ---
 
@@ -95,8 +97,10 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [x] **Step 19–20:** Map the complete exact `k:1` tower (`1:1 → 9:1`, golden plateau **`5:1–8:1`**) + generate [`summary_dashboard.svg`](./summary_dashboard.svg).
 - [x] **Step 21–25:** Combine exact GS champions with zero-parameter TBM ($A_4/S_4$) neutrino seed (`13/13` in 90% CI, **`NLL_13 = -14.82`**), collapse $\cos\delta_{\text{CP}}$ width **5.6×**, pass scale-robustness (`10^{14}–10^{19}` GeV), **and pass full 41,340-trial look-elsewhere correction (`p = 1.5%–4.5%`)** ([`look_elsewhere_test.py`](./look_elsewhere_test.py)).
 
+- [x] **Step 26:** Dominant 2-loop QCD + top-Yukawa RG sensitivity check (all ratios shift `< 0.7%`, champion NLLs improve slightly) ([`twoloop_sensitivity.py`](./twoloop_sensitivity.py)) + preprint synthesis ([`PAPER_DRAFT.md`](./PAPER_DRAFT.md)).
+
 ### To Do ⬜
-- [ ] **2-loop RG running + exact pole-to-$\overline{\text{MS}}$ threshold corrections** (including top-quark & $\lambda$ precision effects).
+- [ ] **Full exact 2-loop RGEs + pole-to-$\overline{\text{MS}}$ threshold matching** (including electroweak/quartic 2-loop terms).
 - [ ] **Explicit dynamical/geometric origin for $\lambda \approx 0.18 - 0.22$** and the golden plateau `5:1 – 7:1` (why those exact charges emerge rather than being selected by Diophantine search).
 - [ ] **UV completion for the TBM seed + Georgi–Jarlskog factor** (e.g., an explicit $A_4$ / $S_4$ modular flavor symmetry potential that *derives* both $U_{\text{TBM}}$ and the neutrino mass splitting $\Delta m^2_{21}/\Delta m^2_{31}$ dynamically).
 - [ ] **Full non-perturbative / ATG-inspired Steiner-cost optimization** over the 3-legged Yukawa tensor (instead of sampling random $\mathcal{O}(1)$ coefficients).

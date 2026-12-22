@@ -687,6 +687,21 @@ Even **after full look-elsewhere correction** across all `41,340` exact `A3 = A2
 
 ---
 
+## Step 26 — 2-Loop SM RG & Threshold Sensitivity Check (`twoloop_sensitivity.py`)
+
+Adds dominant 2-loop QCD ($\mathcal{O}(g_3^4)$) and top-Yukawa ($\mathcal{O}(y_t^4, g_3^2 y_t^2)$) corrections to the 1-loop SM gauge and Yukawa RGEs from $M_Z$ to $10^{16}\text{ GeV}$:
+
+- **Gauge couplings:** $g_1$ (`+0.27%`), $g_2$ (`+0.30%`), $g_3$ (`-0.50%`)
+- **Third-gen Yukawas:** $y_t$ (`0.463 → 0.432`, `-6.62%`), $y_b$ (`0.00612 → 0.00579`, `-5.38%`), $y_\tau$ (`-1.41%`)
+- **All mass ratios & CKM angles:** shifted by **`< 0.7%`** (`|J_CKM|`: `4.08e-5 → 4.03e-5`, `-1.30%`)
+- **Champion NLL shifts (slightly *improved*!):**
+  - `5:1 14C`: `-6.842 → -6.846` (**`-0.0041`**)
+  - `6:1 11F`: `-5.887 → -5.890` (**`-0.0028`**)
+  - `7:1 15C`: `-7.199 → -7.215` (**`-0.0161`**)
+- **Global best RMS across all 2,756 exact GS models:** `0.1974` (1-loop) vs. **`0.1978`** (2-loop).
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
