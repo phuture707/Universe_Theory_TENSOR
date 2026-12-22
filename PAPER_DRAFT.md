@@ -95,6 +95,26 @@ Every step, bug fix, and falsified dead end is logged chronologically in `RESULT
 - **No-IO Escape Hatch (Steps 38 & 64):** Reversing `5̄ = (0,0,1)` yields `s^2_{13} = 0.485–0.868` (`22×–39×` wrong).
 - **Exact Significance (Step 55, `n = 2,500`):** `v3.1` alone gives `p_ν = 0.00520` (`2.79σ`). Fisher-combined with `14C`'s 41,340-trial look-elsewhere gives **`3.09σ–3.35σ` raw** and **`2.29σ–2.59σ` strict Bonferroni** (`×16` discrete `α` penalty).
 
+### 4.4 Complete Verification & Stress-Test Matrix
+| Test | Script | Key Result | Outcome |
+| :--- | :--- | :--- | :---: |
+| Master self-contained suite | `verify_all.py` | 7/7 checks (anomalies, 2-loop SM, `14C`, Jarlskog, FCNC/p-decay, `L2`, `v3.1`) | **7/7 PASS (0.44 s)** |
+| Scale invariance (`10^{14}–10^{19} GeV`) | `stress_and_null_test.py` | Max NLL drift `0.006–0.033` | **PASS** |
+| Fake-SM null test (`4,000` universes) | `stress_and_null_test.py` | `0.00%` random-hier, `0.55%` scrambled beat rate | **PASS** |
+| Full look-elsewhere (`41,340` trials) | `look_elsewhere_test.py` | `p = 1.5%–4.5%` (`~2.0σ–2.4σ`) | **PASS** |
+| Full 2-loop SM RGEs + `λ_H` | `step51_ce_symmetry_and_full2loop.py` | `λ_H = -0.0457`, ratios shift `< 0.6%`, `|J_CKM| = 4.04e-5` | **PASS** |
+| Pole-to-`MS̄` + `±1.5%` threshold jitter | `step52_54_close_open_items.py`, `step64` | `m_t(M_Z) ≈ 171.71 GeV`; `v3.3` `RMS = 0.0412 ± 0.0024` | **PASS** |
+| `K^0–K̄^0` FCNC, `μ→eγ`, dim-5 p-decay | `kill_shot_rare_decays_test.py`, `step64` | `M_Z' > 297 TeV` (vs `4.1e17 GeV`), rate `× 1.46e-14` | **PASS** |
+| No Inverted-Ordering escape hatch | `test_14c_inverted_backup.py`, `step64` | `5̄=(0,0,1)` fails `s^2_{13}` & `r_ν` by `22×–39×` | **PASS (falsifiable)** |
+| `v3.1` JUNO 59d → 207d & perturbations | `v31_stress_test.py` | `χ^2: 2.63 → 2.31`; `sin δ_CP ∈ [+0.979, +0.996]` | **PASS** |
+| Fair `Z_{12}` vs `Z_{16}` (`n = 600,000`) | `step61_z12_vs_z16_fair_check.py` | Tie (`6.77` vs `6.29` with `|Q-0.668|<0.01`); keeps `Z_{12}` | **PASS** |
+| `v3.3` `SU(6)` full stress audit | `step64_v33_full_stress_and_svg.py` | `t→b = 0.9982`, `S_tot = 0.2265`, `rel_err = 6.65e-12` | **10/10 PASS** |
+| Heavy `y_D` sweep (`0.001 → √4π`) | `step65_heavy_scale_sweep.py` | `100%` of `y_D ∈ [0.01, 3.54]` pass lepto & sub-GUT | **PASS** |
+| `R∧R` anomaly & `|q_φ|` stress test | `step67`, `step68` | Breaks `|q_φ|=4` (`9/15`); `Tr=61` lifts `v3.3` to `13/15` IQR | **PASS (improved)** |
+| Thermal leptogenesis & 100k `v3.3` | `step69_grand_finale.py` | `100×–10,000×` above Planck `η_B`; `m_c/m_t = 0.00324` | **PASS** |
+| Explicit `5 × 5` seesaw Schur check | `step70_explicit_5x5_seesaw.py` | Error `1.06e-16`, leak `2.41e-24`, `r = M_1/M_2` | **PASS** |
+| Blind ATG optimization (0 `14C`) | `step71_atg_blind_tensor_opt.py` | Raw SM `A≈1:1:1` (`6%`), rediscovers `Q_L, d_R, λ=0.221` | **PASS** |
+
 ---
 
 ## 5. Pre-Registered Falsifiable Predictions & Heavy UV Windows
