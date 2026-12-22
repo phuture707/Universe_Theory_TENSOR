@@ -1385,3 +1385,23 @@ Checks whether `14C` embeds cleanly into `SU(6)` (one anomaly-free generation: $
 - So `14C` still prefers **split/orbifold `SU(5)`** (where `u_R` shifts from `(3,2,0) → (4,1,0)`), with `SU(6)` acting only as an optional higher UV parent that gives two right-handed singlets naturally.
 
 ---
+## Step 63 (**Major Catch!**) — Reconciling `u_R` Inside Exact Unbroken `SU(6)` (`step63_su6_reconcile_ur.py`)
+
+In Step 62, unbroken `SU(5)/SU(6)` (`10 = Q_L = u_R = e_R = (3,2,0)`, `5̄ = d_R = L_L = (1,0,0)`) appeared to fail on `m_u/m_c`. **Why?** Because Step 62 didn't enforce **`SU(5)/SU(6)`'s symmetric `Y_u = Y_u^T`** (`10_i · 10_j · 5_H`)!
+
+Once `Y_u` is properly symmetric (using `Z_12` phases, `A = 16:16:16`, `Tr(q) = 55`, `λ_DSW = 0.1704`):
+
+| Model | `u_R` | `Y_u` | `GJ_u` | `RMS` (8 obs) | Avg Factor | `m_c/m_t` (`0.00317`) | `m_u/m_c` (`0.00205`) | **`\|J_CKM\|` (`4.04e-5`)** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `14C` (split `u_R`) | `(4,1,0)` | Circ `Z_12` (`144`) | `1` | `0.0983` | `1.25×` | `0.00262` | `0.00224` | `4.81e-05` |
+| Unbroken `SU(6)` | `(3,2,0)` | Circ `Z_12` (`144`) | `1` | `0.4193` | `2.63×` | `0.00147` | `0.02513` | `3.83e-05` |
+| **Unbroken `SU(6)`** | **`(3,2,0)`** | **Sym `Z_12` (`30k`)** | **`1`** | **`0.1083`** | **`1.28×`** | `0.00173` | **`0.00184`** | `3.21e-05` |
+| **Unbroken `SU(6)`** | **`(3,2,0)`** | **Sym `Z_12` (`30k`)** | **`3`** | **`0.0409`** | **`1.10×`** | **`0.00328`** | **`0.00220`** | **`3.90e-05`** |
+| Unbroken `SU(6)` (`λ=0.1794`) | `(3,2,0)` | Sym `Z_12` (`30k`) | `3` | `0.0422` | `1.10×` | `0.00374` | `0.00214` | `4.51e-05` |
+
+### Key Takeaway
+- **No orbifold `u_R` split is needed!** With exact unbroken `SU(6)` multiplets ($\mathbf{10}=(3,2,0)$, $\mathbf{\bar{5}}=(1,0,0)$), **even without `GJ_u=3`**, symmetric `Y_u` fixes `m_u/m_c` (`0.025 → 0.00184` vs `0.00205`, `RMS = 0.1083` / `1.28×`)!
+- **Adding the same `GJ = 3` factor on `(Y_u)_{22}`** sets a **new all-time quark record**: **`RMS = 0.0409` (`1.10×` avg factor!)**, **`m_c/m_t = 0.00328` (`3.5%`)**, **`m_u/m_c = 0.00220` (`7.3%`)**, and **`|J_CKM| = 3.90e-05` (`3.5%`)**!
+- *Honest caveat:* Symmetric `Z_12` searched `30,000` matrices (vs. `144` for Circulant `Z_12`), so part of the `0.0983 → 0.0409` gain comes from the larger phase menu — though the crucial fix (`m_u/m_c: 0.025 → 0.00184`) works **without `GJ_u = 3`**, simply from symmetric `Y_u = Y_u^T`.
+
+---
