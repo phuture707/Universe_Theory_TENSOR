@@ -1505,3 +1505,24 @@ Brutally stress-tests Step 67's integer `|q_φ|` hits and scores **all four** ex
 - **Improves `v3.3` via `SU(6)`'s exact `+6` heavy-pair trace (`55 + 6 = 61 → λ = 0.17942`):** lifts IQR **`12/15 → 13/15`**, pins **`m_c/m_t = 0.00328`** (`3.5%` from full 2-loop SM `0.00317`!), and lifts `|V_us|` and `|J_CKM|` closer to experiment without any arbitrary tuning.
 
 ---
+## Step 69 (**Grand Finale — `v3.3-complete`**) — Matter–Antimatter Leptogenesis & 100k Verification (`step69_grand_finale.py`)
+
+Closes the **69-step** exploration by verifying that **`v3.3`'s two right-handed neutrinos** (`m_1 ≡ 0`, `m_3 = 50.10 meV`, `r = 5.5280`) easily clear the **Davidson–Ibarra thermal leptogenesis** ceiling needed to generate all matter in the visible universe (Planck observed: `η_B = 6.12 × 10⁻¹⁰`), alongside a **`100,000`-universe** check at `SU(6)`'s exact `Tr = 55 + 6 = 61 → λ = 0.17942`:
+
+### 1. Thermal Leptogenesis Ceiling (`η_B` vs. Planck `6.12 × 10⁻¹⁰`)
+| Coupling `y_D` | `M_R2` (`GeV`) | `\|ε\|_max` | `η_B` (`κ = 0.02..0.10`) | Status |
+| :--- | :---: | :---: | :---: | :--- |
+| `λ_DSW` (`0.1704`) | `3.18e12` | `3.13e-04` | `6.0e-08 – 3.0e-07` | **PASS** |
+| **`λ_61` (`0.1794`)** | **`3.52e12`** | **`3.48e-04`** | **`6.7e-08 – 3.3e-07`** | **PASS** |
+| `y_t @1e16` (`0.4367`) | `2.09e13` | `2.06e-03` | `4.0e-07 – 2.0e-06` | **PASS** |
+| `g_GUT` (`0.5285`) | `3.06e13` | `3.02e-03` | `5.8e-07 – 2.9e-06` | **PASS** |
+| `1.00` (Order-1) | `1.09e14` | `1.08e-02` | `2.1e-06 – 1.0e-05` | **PASS** |
+
+### 2. Final `100,000`-Universe `v3.3` Check (`Tr = 61 → λ = 0.17942`)
+- **`IQR = 13 / 15`** · **`90% CI = 14 / 15`** · **`DESI < 64 meV = 100.0%`** (`Σ m_ν ≡ 58.70 meV` exact!)
+- **`m_c / m_t` median = `0.00324`** (full 2-loop SM: **`0.00317`**, **`2.2%`!**)
+- **`|V_us|` median = `0.1832`** (`0.2254`) · **`|J_CKM|` median = `1.75e-05`** (`4.04e-5`)
+- **Majorana leptogenesis phase:** **`|sin(2φ_12)|` median = `0.704`** (`66.6% > 0.5`!)
+
+---
+**69 steps complete. Public, timestamped, honest, and ready for nature to vote via JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Observatory, and LEGEND-1000.**

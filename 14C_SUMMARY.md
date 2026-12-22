@@ -1,7 +1,7 @@
-# `14C` → `v3.3` (`SU(6)`-Descended) — Summary of Our Leading Candidate (Steps 1–68)
+# `14C` → `v3.3` (`SU(6)`-Descended) — Summary of Our Leading Candidate (Steps 1–69)
 
-- **Timestamp:** `2026-12-22T15:01:19Z`
-- **Repository:** `phuture707/Universe_Theory_TENSOR` (**68 steps complete, `v3.3` tagged**)
+- **Timestamp:** `2026-12-22T15:14:15Z`
+- **Repository:** `phuture707/Universe_Theory_TENSOR` (**69 steps complete, `v3.3-complete` tagged**)
 - **Status:** Promising *effective* flavor-texture framework — **not** a proven Theory of Everything, and **not** a peer-reviewed claim.
 
 ---
@@ -97,7 +97,8 @@ Think of the model as **one base skeleton (`14C`)** that we upgraded twice to re
 ### Anomaly & Curvature Audit (`Steps 66–68` — Plain English)
 - **Curved modular space (`Step 66`):** `v3.3`'s neutrino Bures metric is nearly isotropic (`g_yy/g_xx = 0.881`) on the `K = -1` hyperbolic plane (internal 2D modular curvature, *not* 4D spacetime gravity $g_{\mu\nu}$).
 - **Exact heterotic `R∧R` gap (`Steps 66–68`):** Requires `Tr_ALL(q) = 24 × 16 = 384` (vs. visible `55`; remaining `329` sits in hidden-sector singlets). With flavon charge `|q_φ|`, `|q_φ|=4` (`0.22508`) **broke** inside `v3.3` (`9/15` IQR, `m_u/m_c` `10×` high), and `√(2/π²n)` look-elsewhere is `4.63%` at `0.2%` — so those hits are **neat coincidences, not proofs**.
-- **Genuine `SU(6)` improvement (`Tr = 55 + 6 = 61 → λ = 0.1794`):** Proving `A(SU(6)²U(1)) - A(SU(5)²U(1)) = 22 - 16 = 6 = (s_10 + s_5̄)` adds the exact heavy `(5 + 5̄')` pair contribution — lifting `v3.3`'s ensemble from **`12/15 → 13/15` IQR** and pinning **`m_c/m_t = 0.00328`** (`3.5%` from full 2-loop SM `0.00317`)!
+- **Genuine `SU(6)` improvement (`Tr = 55 + 6 = 61 → λ = 0.1794`):** Proving `A(SU(6)²U(1)) - A(SU(5)²U(1)) = 22 - 16 = 6 = (s_10 + s_5̄)` adds the exact heavy `(5 + 5̄')` pair contribution — lifting `v3.3`'s ensemble from **`12/15 → 13/15` IQR** and pinning **`m_c/m_t = 0.00324–0.00328`** (`2.2%–3.5%` from full 2-loop SM `0.00317`)!
+- **Grand Finale leptogenesis (`Step 69`):** All 5 built-in `v3.3` couplings easily clear the Davidson–Ibarra thermal leptogenesis bound (`η_B = 6.0×10⁻⁸ – 1.0×10⁻⁵` vs. Planck `6.12×10⁻¹⁰`), with `|sin(2φ_12)| = 0.704` (`66.6% > 0.5`) — plenty of CP to make all the matter in the visible universe!
 
 ---
 

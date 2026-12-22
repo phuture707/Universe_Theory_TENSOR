@@ -84,11 +84,12 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`step66_flavor_gravity_bridge.py`](./step66_flavor_gravity_bridge.py) — Step 66: Flavor ↔ curvature & gravity bridge — catches the `R∧R` hidden-trace gap (`55` vs `384`), measures `ρ_ν(τ)`'s nearly isotropic **Bures metric (`g_yy/g_xx = 0.881`)** on `K = -1` hyperbolic space, and logs `m_ββ` vs `ρ_Λ^(1/4) ≈ 2.25 meV`.
 - [`step67_anomaly_closure_check.py`](./step67_anomaly_closure_check.py) — Step 67: Exact `R∧R` closure (`Tr_ALL = 384`) hits **Cabibbo `0.22508` at `|q_φ|=4` (`0.16%`)** and **`v3.3` `0.17014` at `|q_φ|=7` (`0.13%`)**; proves `A(SU(6)²U(1)) - A(SU(5)²U(1)) = 22 - 16 = 6`.
 - [`step68_break_step67_and_cabibbo.py`](./step68_break_step67_and_cabibbo.py) — Step 68: Breaks `|q_φ|=4` (`9/15` IQR, `m_u/m_c` `10×` high) & checks `√(2/π²n)` look-elsewhere (`4.63%` at `0.2%`), while **`SU(6)`'s exact `+6` trace (`Tr=61 → λ=0.1794`) lifts `v3.3` to `13/15` IQR & `m_c/m_t = 0.00328` (`3.5%`)!**
+- [`step69_grand_finale.py`](./step69_grand_finale.py) — Step 69 (**Grand Finale — `v3.3-complete`**): All 5 built-in couplings clear **Davidson–Ibarra thermal leptogenesis** (`100×–10,000×` above Planck `η_B = 6.12e-10`), + **100k-universe `v3.3` (`Tr=61`) check: `13/15` IQR, `m_c/m_t = 0.00324` (`2.2%`), `|sin 2φ_12| = 0.704`!**
 - [`14C_SUMMARY.md`](./14C_SUMMARY.md) — **Stand-alone summary of our most promising candidate (`14C`)**, scorecard, pre-registered predictions & honest limitations.
 - [`ENTANGLEMENT_AND_SYNTHESIS.md`](./ENTANGLEMENT_AND_SYNTHESIS.md) — **Full 40-step synthesis (`v2.0`)**: entanglement as Schmidt rank > 1, non-commutativity, journey recap & open frontier.
 - [`NONCOMMUTATIVITY.md`](./NONCOMMUTATIVITY.md) — How non-commuting matrices connect Heisenberg uncertainty, neutrino oscillations (**`11.16×`** larger commutator than quarks), and CP violation.
 - [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) — Concise preprint-style synthesis of the study.
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–68 (**`v3.3`**).
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–69 (**`v3.3-complete`**).
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel dark-mode vector dashboard updated for **`v3.3` (Steps 1–64)**.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
@@ -137,7 +138,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ---
 
-## Experimental / Computational Checklist (Status as of Step 63 — `v3.3`)
+## Experimental / Computational Checklist (Status as of Step 69 — `v3.3-complete`)
 
 ### Done ✅
 - [x] **Step 1:** Evolve quark and charged-lepton masses to $10^{16}\text{ GeV}$ via 1-loop SM RG running ([`rg_evolve.py`](./rg_evolve.py)).
@@ -168,6 +169,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [x] **Steps 55–58:** **Significance, invariants, ablation & likelihood** — exact `n=2,500` 2D `p_nu = 0.0052` (`3.09σ–3.35σ` raw / `2.29σ–2.59σ` strict Bonferroni Fisher), total flavor entropy **`0.2263` vs. `0.2262 bits`**, no-hierarchy proof that `Z_12` circulants exact-commute without `14C`, and **`14C` ranked `#1 / 5,659` (`0.02%`)** with `θ_13` suppression ([`step55_exact_pvalue_fisher.py`](./step55_exact_pvalue_fisher.py), [`step56_geometric_invariants.py`](./step56_geometric_invariants.py), [`step57_no_hierarchy_check.py`](./step57_no_hierarchy_check.py), [`step58_14c_likelihood.py`](./step58_14c_likelihood.py)).
 - [x] **Steps 59–63 (`v3.3` Milestone):** Ruled out `Z_9` (`40°`) & fairly tied `Z_16` (`22.5°`) to keep `Z_12`; then embedded `14C` into **unbroken `SU(6)`** (`10 = (3,2,0), 5̄ = (1,0,0)` — **only 2 tuples**, exact `SU(6)³=U(1)_X³=0`, two natural singlets `1, 1'`) with **symmetric `Y_u = Y_u^T` + `GJ = 3`**, setting a **new all-time quark record: `RMS = 0.0409` (`1.10×`), `|J_CKM| = 3.90e-5`** ([`step62_su6_embedding_check.py`](./step62_su6_embedding_check.py), [`step63_su6_reconcile_ur.py`](./step63_su6_reconcile_ur.py)).
 - [x] **Steps 64–68:** `v3.3` passes **`10/10` stress tests** + new SVG dashboard (`step64`), `100%` of natural `y_D ∈ [0.01, √4π]` pass leptogenesis & sub-GUT (`step65`), `ρ_ν(τ)` Bures metric nearly isotropic (`g_yy/g_xx = 0.881`) on `K=-1` space (`step66`), and `R∧R` closure (`step67–68`) breaks `|q_φ|=4` (`9/15` IQR) while **`SU(6)`'s exact `+6` trace (`Tr=61 → λ=0.1794`) improves `v3.3` to `13/15` IQR & `m_c/m_t = 0.00328`**.
+- [x] **Step 69 (`v3.3-complete` Grand Finale):** **Thermal leptogenesis check** clears Planck `η_B = 6.12e-10` with `100×–10,000×` margin across all 5 built-in couplings + **100k-universe `v3.3` (`Tr=61`) verification: `13/15` IQR, `m_c/m_t = 0.00324` (`2.2%`), `|sin 2φ_12| = 0.704`** ([`step69_grand_finale.py`](./step69_grand_finale.py)).
 
 ### Computational Open Items: **0 Remaining ✅**
 *(Awaiting only future real-world experimental data: DUNE / Hyper-K for ordering & `δ_CP`, DESI / Euclid / Simons Obs. for `Σ m_ν = 58.70 meV`, and LEGEND-1000 / nEXO for `m_ββ = 2.22–3.04 meV`, plus deeper theoretical UV derivation of why nature chooses these specific integers.)*
