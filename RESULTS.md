@@ -118,6 +118,37 @@ Even in the *most* hierarchical allowed case ($\nu$ NO, $m_1 = 0$ eV), neutrinos
 
 ---
 
+## Step 5 — Testing "Gauge-Charge Strength → Tensor Cost" (`charge_vs_cost.py`)
+
+**Hypothesis tested:** Does a sector's rank-1 collapse depend smoothly on its exact 1-loop SM gauge-charge strength $\gamma_f = \sum_i c_{f,i} g_i^2$ (or pure group-theory quadratic Casimir sum $C_2(f_L) + C_2(f_R)$) at $10^{16}\text{ GeV}$?
+
+| Sector | $\gamma_f$ (`@1e16`) | $C_2(f_L+f_R)$ | $\|Y\|_*/\|Y\|_F - 1$ | $S_{\text{vN}}$ | $\theta_K$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Up quarks** | `3.1551` | `3.7000` | `0.00317` | `0.00011` | `52.386°` |
+| **Down quarks** | `2.9563` | `3.5000` | `0.02207` | `0.00359` | `47.711°` |
+| **Charged leptons** | `1.3618` | `1.5000` | `0.05727` | `0.02093` | `45.054°` |
+| **$\nu$ (Dirac)** | `0.7655` | `0.9000` | *(extrapolated)* | *(extrapolated)* | — |
+| **$\nu$ (Weinberg)** | `0.8218` | `1.8000` | *(extrapolated)* | *(extrapolated)* | — |
+
+### Result: Naive Exponential-in-$\gamma_f$ Fit **Fails** ($R^2 \approx 0.65 - 0.67$)
+Fitting $\ln(\|Y\|_*/\|Y\|_F - 1) = a + b x$ on the 3 charged sectors alone gives:
+- With $x = \gamma_f$: $R^2 = \mathbf{0.665}$ (`Up`: actual `1.0032` vs fit `1.0070`; `Down`: actual `1.0221` vs fit `1.0090`; `Lepton`: actual `1.0573` vs fit `1.0633`).
+- With $x = C_2(f_L + f_R)$: $R^2 = \mathbf{0.647}$.
+- With $S_{\text{vN}}$ and $x = \gamma_f$: $R^2 = \mathbf{0.675}$.
+
+**Why it fails:** `Down` has only **6% smaller** $\gamma_f$ than `Up` (`2.956` vs `3.155`), yet its distance from rank-1 is **7× larger** (`0.0221` vs `0.0032`). Meanwhile `Lepton` has less than **half** the $\gamma_f$ of `Down` (`1.362`), yet is only **2.6×** further from rank-1 (`0.0573`). So the hypercharge/color Casimir sum *alone* does **not** drive a smooth exponential collapse.
+
+### Interesting Out-of-Sample Extrapolation
+Even with that poor fit, extrapolating $\gamma_f$ down to neutrinos yields:
+- **$\nu_{\text{Dirac}}$ ($\gamma = 0.766$):** predicted $\|Y\|_*/\|Y\|_F = \mathbf{1.1313}$, $S_{\text{vN}} = \mathbf{0.0936}$
+- **$\nu_{\text{Weinberg}}$ ($\gamma = 0.822$):** predicted $\|Y\|_*/\|Y\|_F = \mathbf{1.1226}$, $S_{\text{vN}} = \mathbf{0.0826}$
+
+Both land *just below* the minimum possible value allowed for observed light neutrinos (`NO m1 = 0 eV` gives `1.1550` and `0.1186`)—meaning **no simple $m_1$ matches directly**. This points toward **two natural explanations**:
+1. The actual organizing variable is **not** $\gamma_f$ (e.g., notice $|Q_{\text{EM}}|$ or top-Yukawa scale / weak-isospin asymmetry between $u_R$ and $d_R$ separates `Up` vs `Down` much more sharply).
+2. A **seesaw mechanism** ($m_\nu = -m_D M_R^{-1} m_D^T$) could take a hierarchical Dirac neutrino matrix $m_D$ (closer to `1.12`) and lift/flatten it into the observed light neutrino spectrum (`≥ 1.155`) while scrambling mixing angles.
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).

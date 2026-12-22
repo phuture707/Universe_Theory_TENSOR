@@ -45,11 +45,12 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ## Repository Contents
 
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results for Steps 1–4 (including neutrinos).
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–5.
 - [`rg_evolve.py`](./rg_evolve.py) — Step 1: 1-loop SM RG evolution of $g_1, g_2, g_3, Y_u, Y_d, Y_e$ ($M_Z \to 10^{16}\text{ GeV}$).
 - [`tensor_cost_probe.py`](./tensor_cost_probe.py) — Step 2: Parameter-free rank/entropy/Koide/anarchy comparison.
 - [`color_factor_check.py`](./color_factor_check.py) — Step 3: Factor-of-3 (Georgi–Jarlskog) and GST mass-mixing checks.
 - [`neutrino_probe.py`](./neutrino_probe.py) — Step 4: Neutrinos via 1-loop Weinberg operator + PMNS vs. CKM vs. Majorana anarchy.
+- [`charge_vs_cost.py`](./charge_vs_cost.py) — Step 5: Out-of-sample test of gauge-charge strength ($\gamma_f, C_2$) vs. tensor cost.
 
 ---
 
