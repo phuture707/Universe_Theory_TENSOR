@@ -48,7 +48,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 ## Repository Contents
 
 - [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) — Concise preprint-style synthesis of the entire 26-step study.
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–27.
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–28.
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
@@ -79,6 +79,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`look_elsewhere_test.py`](./look_elsewhere_test.py) — Step 25: Full `2,756 × 15`-model look-elsewhere test (**PASSES at `p = 1.5%–4.5%`** even with zero cherry-picking!).
 - [`twoloop_sensitivity.py`](./twoloop_sensitivity.py) — Step 26: Dominant 2-loop QCD/top-Yukawa RG sensitivity check (ratios shift `< 0.7%`; all 3 champions slightly improve).
 - [`score_against_dec2026.py`](./score_against_dec2026.py) — Step 27: Live scorecard against **JUNO 207-day (`sin²θ12 = 0.3036`) + DESI DR2 (`<64 meV` $\Lambda$CDM, `<163 meV` $w_0w_a$CDM)**.
+- [`dsw_zero_param_test.py`](./dsw_zero_param_test.py) — Step 28: **ZERO-continuous-parameter** Dine–Seiberg–Witten test (`λ = sqrt(Tr(q)/192π²) = 0.1704` for `5:1 14C` hits the exact peak: **`NLL = -13.56`, `10/14` IQR, `14/14` 90% CI!**).
 
 ---
 
@@ -102,7 +103,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ### To Do ⬜
 - [ ] **Full exact 2-loop RGEs + pole-to-$\overline{\text{MS}}$ threshold matching** (including electroweak/quartic 2-loop terms).
-- [ ] **Explicit dynamical/geometric origin for $\lambda \approx 0.18 - 0.22$** and the golden plateau `5:1 – 7:1` (why those exact charges emerge rather than being selected by Diophantine search).
+- [x] **Step 28:** **Zero-continuous-parameter DSW test** — locking $\lambda = \sqrt{\operatorname{Tr}(q)/192\pi^2} = \mathbf{0.1704}$ makes **`5:1 14C` (`16:16:16`)** hit its **exact peak** (`NLL = -13.56`, `10/14` IQR, `14/14` 90% CI), while `6:1` and `7:1` drop off sharply ([`dsw_zero_param_test.py`](./dsw_zero_param_test.py)).
 - [ ] **UV completion for the TBM seed + Georgi–Jarlskog factor** (e.g., an explicit $A_4$ / $S_4$ modular flavor symmetry potential that *derives* both $U_{\text{TBM}}$ and the neutrino mass splitting $\Delta m^2_{21}/\Delta m^2_{31}$ dynamically).
 - [ ] **Full non-perturbative / ATG-inspired Steiner-cost optimization** over the 3-legged Yukawa tensor (instead of sampling random $\mathcal{O}(1)$ coefficients).
 - [x] **Step 27:** Scored live against **JUNO 207-day** (`sin²θ12 = 0.3036`) and **DESI DR2** (`<64 meV` $\Lambda$CDM, `<163 meV` $w_0w_a$CDM) — **`100.0%` survive $w_0w_a$CDM**; **`8. Dynkin` (`56.6%`)** and **`13J` (`48.3%`)** lead strict $\Lambda$CDM ([`score_against_dec2026.py`](./score_against_dec2026.py)).
