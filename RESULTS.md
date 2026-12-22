@@ -1352,3 +1352,17 @@ Extends Step 59 across even-order clock groups `Z_8, Z_12, Z_16, Z_24` (`250,000
 - **Honest trade-off (`Z_12` vs `Z_16`):** **`Z_12`** harmonizes with `A_4`'s exact `Z_6` phases (`0°, 60°, 120°`) and gives better Koide (`0.669–0.673`), whereas **`Z_16`** achieves a much tighter full 3×3 `C_e` neutrino fit (`χ²_nu = 1.32`, `sin δ_CP = -0.994`) — partly because `Z_16` also gives a denser phase menu (`16⁸` vs `12⁸`!).
 
 ---
+## Step 61 — Fair Apples-to-Apples Double-Check: `Z_12` vs. `Z_16` (`step61_z12_vs_z16_fair_check.py`)
+
+Before promoting `Z_16` to `v3.3`, we ran an equal-budget **`n = 600,000`** distribution check requiring accurate charged leptons **and** Koide (`err_e < 0.03` and `|Q_Koide - 0.66793| < 0.01`):
+
+| Group | `Q_mats` | Quark `RMS` | Passing `Y_e` | `χ²_nu` `med / p1 / p0.1` | Global Refit `χ²` | `m_ββ` | **`sin(δ_CP)`** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Z_12` (`30°`)** | **`144`** | `0.0983` (`1.254×`) | `26,421` | `1326 / 68.3 / 21.1` | **`6.770`** | `3.03 meV` | **`+0.9536`** |
+| `Z_16` (`22.5°`) | `256` | `0.0937` (`1.241×`) | `25,313` | `1275 / 63.9 / 19.4` | **`6.286`** | `2.65 meV` | **`+0.9573`** |
+
+### Verdict: **Keep `v3.2-final` (`Z_12`) — Do NOT Promote to `v3.3`!**
+- **Great catch:** Step 60's `Z_16` outlier (`χ²_nu = 1.32`) had drifted off Koide (`Q = 0.6826`). Once real Koide (`|Q - 0.6679| < 0.01`) is enforced, `Z_12` and `Z_16` are **virtually tied** (`global χ² = 6.77` vs `6.29`, `sin δ_CP = +0.9536` vs `+0.9573`, **both `0` hits `< 5` in `600,000` draws!**).
+- **`Z_12` stays champion** because it is **simpler** (`144` vs `256` quark matrices), gives better `m_e/m_μ` (`0.00590` vs `0.00690`) and `Q_Koide` (`0.6698` vs `0.6716`), and contains `A_4`'s exact `Z_6` phases (`0°, 60°, 120°`), which `Z_16` lacks.
+
+---
