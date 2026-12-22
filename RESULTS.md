@@ -419,6 +419,50 @@ Step 13 gives us a **razor-sharp mathematical filter** for the next step:
 
 ---
 
+## Step 14 — Exhaustive Exact Green–Schwarz Diophantine Search (`diophantine_gs_search.py`)
+
+Algebraically solving $A_3 = A_2 = A_1$ collapses the exact mixed gauge anomaly conditions into **two pure integer conservation laws** on the generation sums $s_f = f_1 + f_2 + 0$:
+$$s_{u_R} + s_{d_R} = s_{Q_L} + s_{L_L}, \qquad s_{u_R} + s_{e_R} = 2 s_{Q_L}$$
+
+Scanned all **`2,070`** monotone non-increasing small-integer tuples strictly satisfying both equations (**`11.4 ms`**), then ran full Monte Carlo + $\lambda$ optimization (`+ GJ=3` on $(Y_e)_{22}$) on the top 12 candidates.
+
+### Top 5 Exact Anomaly-Consistent (`A3 = A2 = A1`) Models
+
+| Rank | $Q_L$ | $u_R$ | $d_R$ | $L_L$ | $e_R$ | $\lambda^*$ | RMS | In IQR |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1** | **`(3,2,0)`** | **`(4,1,0)`** | **`(1,0,0)`** | **`(1,0,0)`** | **`(3,2,0)`** | **`0.18`** | **`0.5802`** | **`9/14`** |
+| 2 | `(3,2,0)` | `(3,1,0)` | `(1,0,0)` | `(0,0,0)` | `(4,2,0)` | `0.16` | `0.7066` | `8/14` |
+| 3 | `(4,2,0)` | `(4,2,0)` | `(0,0,0)` | `(0,0,0)` | `(4,2,0)` | `0.22` | `0.7411` | `8/14` |
+| 4 | `(4,2,0)` | `(3,1,0)` | `(1,1,0)` | `(0,0,0)` | `(5,3,0)` | `0.22` | `0.7756` | `6/14` |
+| 5 | `(4,2,0)` | `(4,2,0)` | `(1,1,0)` | `(1,1,0)` | `(4,2,0)` | `0.28` | `0.9572` | `5/14` |
+
+### Champion Exact Anomaly-Consistent Model (`n = 25,000` random $\mathcal{O}(1)$ Universes)
+- **Charges:** $Q_L = (3,2,0),\; u_R = (4,1,0),\; d_R = (1,0,0),\; L_L = (1,0,0),\; e_R = (3,2,0)$
+- **Exact anomalies:** **$A_3 = 16.00,\; A_2 = 16.00,\; A_1 = 16.00$** (**`1.00 : 1.00 : 1.00` — exact!**), $\operatorname{Tr}(q) = 55.00$
+- **Notice the exact symmetry:** `sum(u_R) = sum(Q_L) = sum(e_R) = 5` and `sum(d_R) = sum(L_L) = 1`! Shifting **just 1 unit** from generation 2 to generation 1 on $u_R$ (`(3,2,0) → (4,1,0)`) keeps exact anomaly cancellation while fixing `m_u / m_c`!
+
+| Observable | SM `@1e16` | Champion Median | IQR (25%–75%) | In IQR? |
+| :--- | :---: | :---: | :---: | :---: |
+| `m_c / m_t` | `0.00317` | `0.00827` | `0.00444 – 0.01701` | no |
+| **`m_u / m_c`** | `0.00205` | **`0.00122`** | `0.00059 – 0.00264` | **YES** |
+| **`m_s / m_b`** | `0.02123` | **`0.02208`** | `0.01427 – 0.03327` | **YES** |
+| **`m_d / m_s`** | `0.05024` | **`0.05290`** | `0.02859 – 0.10214` | **YES** |
+| **`m_mu / m_tau`** | `0.05882` | **`0.04473`** | `0.02669 – 0.07140` | **YES** |
+| `m_e / m_mu` | `0.00474` | `0.02322` | `0.01195 – 0.04814` | no |
+| **`|V_us|`** | `0.22543` | **`0.26889`** | `0.16440 – 0.41481` | **YES** |
+| **`|V_cb|`** | `0.04770` | **`0.03824`** | `0.02283 – 0.05976` | **YES** |
+| `|V_ub|` | `0.00419` | `0.00842` | `0.00502 – 0.01388` | no |
+| `PMNS sin²θ12` | `0.30300` | `0.06047` | `0.02283 – 0.14133` | no |
+| **`PMNS sin²θ23`** | `0.57200` | **`0.48734`** | `0.23596 – 0.74073` | **YES** |
+| **`PMNS sin²θ13`** | `0.02200` | **`0.02575`** | `0.00949 – 0.06421` | **YES** |
+| `dm²_21 / dm²_31` | `0.02960` | `0.18259` | `0.08267 – 0.34366` | no |
+| **`Koide Q_e`** | `0.66793` | **`0.67543`** | `0.63061 – 0.71944` | **YES** |
+
+- **Symmetric RMS error:** **`0.5806`** (vs. `1.4969` for pure anarchy — **2.6× better!**)
+- **Normal Ordering neutrino prediction:** **$m_1 = \mathbf{0.00815\text{ eV}}$**, **$\sum m_\nu = \mathbf{0.0708\text{ eV}}$**!
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
