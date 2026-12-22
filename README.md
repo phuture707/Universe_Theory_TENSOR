@@ -48,7 +48,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 ## Repository Contents
 
 - [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) — Concise preprint-style synthesis of the entire 26-step study.
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–29.
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–30.
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
@@ -81,6 +81,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`score_against_dec2026.py`](./score_against_dec2026.py) — Step 27: Live scorecard against **JUNO 207-day (`sin²θ12 = 0.3036`) + DESI DR2 (`<64 meV` $\Lambda$CDM, `<163 meV` $w_0w_a$CDM)**.
 - [`dsw_zero_param_test.py`](./dsw_zero_param_test.py) — Step 28: **ZERO-continuous-parameter** Dine–Seiberg–Witten test (`λ = sqrt(Tr(q)/192π²) = 0.1704` for `5:1 14C` hits the exact peak: **`NLL = -13.56`, `10/14` IQR, `14/14` 90% CI!**).
 - [`modular_a4_exact.py`](./modular_a4_exact.py) — Step 29: Zero-random-noise exact weight-2 $A_4$ modular flavor symmetry test (**falsified at `χ² = 478,364`**, showing how brutal exact fitting is without $\mathcal{O}(1)$ clouds!).
+- [`modular_a4_seesaw_exact.py`](./modular_a4_seesaw_exact.py) — Step 30: Zero-noise $A_4$ modular **IO** (`χ² = 1,509`) & **Type-I Seesaw NO** (`χ² = 691`, **693× improvement**, `sin(δ_CP) = -0.9985`!).
 
 ---
 
@@ -105,6 +106,6 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 ### To Do ⬜
 - [ ] **Full exact 2-loop RGEs + pole-to-$\overline{\text{MS}}$ threshold matching** (including electroweak/quartic 2-loop terms).
 - [x] **Step 28:** **Zero-continuous-parameter DSW test** — locking $\lambda = \sqrt{\operatorname{Tr}(q)/192\pi^2} = \mathbf{0.1704}$ makes **`5:1 14C` (`16:16:16`)** hit its **exact peak** (`NLL = -13.56`, `10/14` IQR, `14/14` 90% CI), while `6:1` and `7:1` drop off sharply ([`dsw_zero_param_test.py`](./dsw_zero_param_test.py)).
-- [x] **Step 29:** Killed the random $\mathcal{O}(1)$ crutch — exact minimal weight-2 $A_4$ modular flavor symmetry (only $\tau$) is **falsified at `χ² = 478,364` (`659σ` on $\sin^2\theta_{13}$)** ([`modular_a4_exact.py`](./modular_a4_exact.py)).
+- [x] **Step 29–30:** Killed the random $\mathcal{O}(1)$ crutch — minimal weight-2 $A_4$ modular NO Weinberg (`χ² = 478,364`) → IO (`χ² = 1,509`) → Type-I Seesaw NO (**`χ² = 691`**, **693× drop**, `sin(δ_CP) = -0.9985`) ([`modular_a4_seesaw_exact.py`](./modular_a4_seesaw_exact.py)).
 - [ ] **Full non-perturbative / ATG-inspired Steiner-cost optimization** over the 3-legged Yukawa tensor (instead of sampling random $\mathcal{O}(1)$ coefficients).
 - [x] **Step 27:** Scored live against **JUNO 207-day** (`sin²θ12 = 0.3036`) and **DESI DR2** (`<64 meV` $\Lambda$CDM, `<163 meV` $w_0w_a$CDM) — **`100.0%` survive $w_0w_a$CDM**; **`8. Dynkin` (`56.6%`)** and **`13J` (`48.3%`)** lead strict $\Lambda$CDM ([`score_against_dec2026.py`](./score_against_dec2026.py)).

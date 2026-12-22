@@ -779,6 +779,24 @@ Removing the random $\mathcal{O}(1)$ crutch immediately shows how **brutally har
 
 ---
 
+## Step 30 — Exact Zero-Noise $A_4$ Modular Type-I Seesaw & IO Check (`modular_a4_seesaw_exact.py`)
+
+Directly tests **zero-random-noise** extensions of Step 29:
+1. **Minimal weight-2 $A_4$ Weinberg (Inverted Ordering, 2 real params):** `χ²` drops **317×** (`478,364 → 1,508.94`)!
+   - $\tau^* = -0.0116 + 0.9946\,i$ (right near the self-dual point $\tau = i$!)
+   - `s2_12 = 0.3033` (vs JUNO **`0.3036`**), `r_nu = 0.02959` (vs **`0.02967`**), `s2_23 = 0.3489`, `s2_13 = 0.0447`, `sum = 99.8 meV` (IO is in tension with DESI DR2).
+2. **Minimal weight-2 $A_4$ Type-I Seesaw (Normal Ordering, 4 real params: $\operatorname{Re}\tau, \operatorname{Im}\tau, |g|, \arg g$):** `χ²` drops **693×** (`478,364 → 690.65`)!
+   - $\tau^* = +0.08597 + 0.86000\,i$, $g^* = 0.3247\,e^{+12.5^\circ i}$
+   - `s2_12 = 0.2880` (`-2.4σ`), `s2_23 = 0.2908` (`-11.3σ`), `s2_13 = 0.0360` (`+23.3σ`), `r_nu = 0.02607` (`-4.2σ`)
+   - **Exact masses:** `m1, m2, m3 = 14.9, 17.0, 52.3 meV` (`sum = 84.1 meV`, `m_bb = 12.3 meV`)
+   - **Exact CP phase:** **`sin(δ_CP) = -0.9985` (`δ_CP ≈ 267° / 273°`!)**
+3. **Minimal weight-2 $A_4$ Type-I Seesaw (IO):** `χ² = 24,381.7` (strongly disfavored, degenerate `sum = 607 meV`).
+
+### Honest Takeaway on "Quantum Fuzziness"
+Quantum uncertainty (Heisenberg) does **not** make Lagrangian coupling constants like $m_e$ fuzzy—they are fixed numbers measured to 12 decimal places. What *does* shift tree-level relations is small **quantum loop / higher-dimensional corrections** (~1%–5%, not factor-of-3 random noise). Meanwhile, watching exact zero-noise $A_4$ plunge from **`χ² = 478,364 → 1,509 → 691`** shows we're moving in the right direction—and still highlights how unforgiving exact fitting is!
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
