@@ -760,6 +760,25 @@ $$\lambda_{\text{DSW}} = \sqrt{\frac{\operatorname{Tr}(q)}{192\pi^2}}$$
 
 ---
 
+## Step 29 — Killing the Random $\mathcal{O}(1)$ Crutch: Exact $A_4$ Modular Symmetry (`modular_a4_exact.py`)
+
+**No random coefficients. No probability clouds.** Tests Feruglio's minimal weight-2 $A_4$ Weinberg neutrino mass matrix (only **2 real numbers**: $\tau = \operatorname{Re}\tau + i\operatorname{Im}\tau$ in the fundamental domain of $SL(2,\mathbb{Z})$) directly against **JUNO 207-day + NuFIT 6.0** precision measurements (Normal Ordering).
+
+- **Math sanity check at self-dual point $\tau = i$:** $|Y_2/Y_1| = 0.7321$ (exact $|1-\sqrt{3}| = 0.7321$), $|Y_3/Y_1| = 0.2679$ (exact $|-2+\sqrt{3}| = 0.2679$).
+
+### Result: **Brutally Falsified** (`χ² = 478,364`!)
+- Best-fit modulus: $\tau^* = -0.39483 + 0.86000\,i$
+- $\sin^2\theta_{12}$: `0.6946` vs. `0.3036 ± 0.0064` (**`+61.1 σ`**)
+- $\sin^2\theta_{23}$: `0.7858` vs. `0.5720 ± 0.0250` (**`+8.6 σ`**)
+- $\sin^2\theta_{13}$: `0.4174` vs. `0.0220 ± 0.0006` (**`+659.0 σ`**)
+- $\Delta m^2_{21}/\Delta m^2_{31}$: `0.1901` vs. `0.0294 ± 0.0008` (**`+200.9 σ`**)
+- Implied $\sum m_\nu = 110.5\text{ meV}$, $m_{\beta\beta} = 36.8\text{ meV}$
+
+### Honest Takeaway
+Removing the random $\mathcal{O}(1)$ crutch immediately shows how **brutally hard** exact flavor physics actually is! Minimal weight-2 $A_4$ Weinberg in Normal Ordering with only $\tau$ is **ruled out by hundreds of sigma**—showing why real modular flavor models must extend to Inverted Ordering, Type-I seesaw singlets, or higher-weight modular forms.
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
