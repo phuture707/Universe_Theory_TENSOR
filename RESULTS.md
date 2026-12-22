@@ -1084,3 +1084,27 @@ Eliminates random sampling **entirely** by running **100% exhaustive** scans ove
 - **Honest lepton caveat:** None of the three symmetry-restricted `C_e` families simultaneously satisfies `m_e/m_μ`, `Q_Koide`, and `v3.0 L2` neutrinos (`χ²_nu = 338–2,400`), showing that the charged-lepton/neutrino bridge still needs a different symmetry (or a separate `2–3` rotation mechanism) rather than a simple circulant or symmetric `Z_6` matrix.
 
 ---
+## Step 47 (**v3.0 Breakthrough**) — Breaking the 45° Lock: `P_23` Eliminated by `14C`'s Exact `π/4` (`v3_break_45deg_lock.py`)
+
+In Step 46, we realized `14C` ($L_L=(1,0,0), e_R=(3,2,0)$) with $|C_{ij}| = 1$ mathematically locks $|\theta_{23}^e| \equiv 45^\circ$ ($\pi/4$). Testing **`θ_23^e = ±45°`** directly against **ALL 3 exact zero-noise $A_4$ Rank-2 pairs** (`m_1 ≡ 0`, `Σ m_ν ≡ 58.70 meV`, `100%` DESI `< 64 meV`) **immediately eliminates the ad-hoc `μ↔τ` swap matrix `P_23`!**
+
+### 1. Exact `+45°` (From `14C` `L_L=(1,0,0)` + `Z_6`, **`swap = False` — NO `P_23`!**)
+- **Pair `('1p', '1pp')` on CP-invariant boundary $\operatorname{Re}\tau = -1/2$:**
+  - `χ² = 20.989` (NO `P_23` matrix at all!)
+  - $\tau^* = -0.5000 + 1.1177i$, $r^* = 5.528$, $\phi^* = 227.7^\circ \approx 5\pi/4$ (exact same point as `v3.0 L2`!)
+  - **`sin²θ12 = 0.3016` (`-0.31σ` vs JUNO 207-day!)**
+  - **`sin²θ13 = 0.0220` (`0.00σ` vs NuFIT 6.0!)**
+  - **`r_nu = 0.02950` (`+0.09σ` vs JUNO 207-day!)**
+  - `sin²θ23 = 0.6862` (`+4.6σ` vs `0.572 ± 0.025` — the *entire* `χ² = 20.99`!)
+  - **`m_ββ = 2.16 meV`**, **`sin(δ_CP) = -0.914` (`δ_CP ≈ 246° / 294°` — right on T2K/NOvA's hint!)**
+
+### 2. Full 3×3 `Z_6` `C_e` From Step 45 + All $A_4$ Rank-2 Pairs
+- Best pair `('1p', '1pp')` (`swap = False`): `χ² = 168.79` ($\tau = -0.5 + 0.9710i$, $r = 5.737$, $\phi = 259.8^\circ$, `s2_12 = 0.3288`, `s2_23 = 0.2641`, `s2_13 = 0.0212`, `r_nu = 0.02956`, `m_ββ = 1.94 meV`, `sin δ_CP = +0.981`).
+
+### 3. Single Texture Zero (`C_e[1,2] = 0` in `Z_6`) + `v3.0 L2`
+- Breaks the `45°` lock all the way down to `|θ_23^e| = 0.14°` (`m_μ/m_τ = 0.0863`, `m_e/m_μ = 0.00544`, `χ²_nu = 87.91`, `s2_12 = 0.3342`, `s2_23 = 0.7487`, `s2_13 = 0.0197`, `r_nu = 0.02943`, `m_ββ = 3.04 meV`).
+
+### Plain-English Verdict
+The exact **`+45°`** rotation forced automatically by `14C` (`L_L=(1,0,0)`) + unit-magnitude phases **replaces `v3.0 L2`'s ad-hoc `P_23` swap matrix** and lands right on the **exact same `A_4` modulus** ($\tau = -0.5 + 1.1177i$, $r = 5.528$, $\phi \approx 5\pi/4$) — hitting `θ12`, `θ13`, and `r_nu` to **`0.00–0.31σ`**, flipping `sin(δ_CP)` straight to **`-0.914`**, and leaving only `sin²θ23 = 0.686` (`+4.6σ`) as the remaining geometric offset!
+
+---
