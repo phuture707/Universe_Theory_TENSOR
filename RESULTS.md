@@ -855,6 +855,20 @@ Replaces the 3×3 Weinberg block with the **minimal Type-I seesaw** containing o
 
 ---
 
+## Step 34 (**v1.0 Milestone**) — End-to-End Verification & Leptogenesis Check (`v1_final_verification.py`)
+
+Full end-to-end verification of our **v1.0 Crown Champion** — **Exact Green–Schwarz `5:1 14C`** (`Q_L=(3,2,0), u_R=(4,1,0), d_R=L_L=(1,0,0), e_R=(3,2,0), A3=A2=A1=16, Tr(q)=55`) + **$\lambda_{\text{DSW}} = \sqrt{55/(192\pi^2)} = 0.1704$** (**zero fitted continuous parameters!**) + **`GJ = 3`** + **Minimal Rank-2 Seesaw** (`3×2` $m_D$, `2×2` $M_R \implies m_1 \equiv 0$, $\sum m_\nu \equiv 58.70\text{ meV}$) — scored across **ALL 15 observables** (`14` + blind 2-loop `|J_CKM| = 4.03e-5`):
+
+| Variant (`n = 50,000`) | **`NLL_15`** | **`IQR`** | **`90% CI`** | `DESI <64 meV` | `r_nu` (`0.0294`) | `s2_12` (`0.304`) | `m_β` | `m_ββ` | Leptogenesis `\|sin 2φ\|` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **A. Pure Rank-2 (no TBM)** | **`-14.43`** | **`12 / 15`** | **`15 / 15`** | **`100.0%`** | `0.0161` | `0.082` | `9.31 meV` | `1.81 meV` | **`0.705`** (`66.9% >0.5`) |
+| **B. Rank-2 + TBM seed** | **`-15.19`** | **`13 / 15`** | **`15 / 15`** | **`100.0%`** | `0.0157` | **`0.339`** | **`8.24 meV`** | **`1.81 meV`** | **`0.709`** (`66.5% >0.5`) |
+
+- **`|J_CKM|` (blind out-of-sample):** `2.51e-05` (2-loop SM: `4.03e-05`)
+- **All-time best score across the entire 34-step repository:** **`NLL_15 = -15.19`**, **`13 / 15` inside IQR**, **`15 / 15` inside 90% CI**, **`100.0%` DESI DR2 $\Lambda$CDM survival**!
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
