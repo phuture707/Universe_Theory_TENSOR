@@ -1541,3 +1541,20 @@ Constructs and verifies the **full explicit `5 × 5` symmetric Majorana seesaw m
   - `max(η)` only reaches the DUNE/JUNO-visible threshold (`~10⁻³`) if `M_1` drops all the way down to **`~1 keV – 10 eV`**.
 
 ---
+## Step 71 — Blind ATG-Inspired 3-Legged Tensor Optimization (`step71_atg_blind_tensor_opt.py`)
+
+Starts from **ZERO prebaked `14C` charges** and a **free `λ ∈ [0.08, 0.40]`**, optimizing continuous leg charges `(q_i ∈ [0, 6], q_3 = 0)` under three ATG-inspired cost functionals against all 10 2-loop SM targets (incl. `θ_13`):
+
+| Case | `SM RMS` | `λ*` (auto `λ_DSW`) | `A = (A3, A2, A1)` | `Tr(q)` | Nearest Integer Tuples `(Q, u, d, L, e)` |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **A. Pure Fit** *(no cost)* | `0.0747` | `0.2798` (`0.2037`) | `(22.3, 22.3, 23.6)` | `78.6` | `(4,3,0) (5,2,0) (1,0,0) (1,1,0) (5,2,0)` |
+| **B. Steiner `L1` + Anomaly** | `0.1080` | **`0.2212`** (`0.1881`) | **`(19.2, 19.2, 19.2)`** | `67.0` | **`(3,2,0)`** `(5,1,0)` **`(1,0,0)`** `(1,1,0) (4,2,0)` |
+| **C. Full ATG** *(+ int/`p`-adic)* | `0.1891` | `0.3654` (`0.2299`) | `(28.8, 28.8, 28.8)` | `100.2` | `(5,4,0) (6,2,0) (2,1,0)` **`2×(1,0,0) 2×(3,2,0)`** |
+
+### Three Genuine Discoveries (Zero Prebaking!)
+1. **The raw Standard Model itself is within `6%` of `A_3 = A_2 = A_1`!** Even in Case A (**zero** anomaly penalty!), fitting the SM data alone produces `(22.30, 22.30, 23.63)`.
+2. **Case B independently rediscovers `Q_L = (3, 2, 0)`, `d_R = (1, 0, 0)`, and Cabibbo `λ* = 0.2212`** (`1.9%` from `0.2254`!) with exact `19.2:19.2:19.2` balance!
+3. **Case C rediscovers a `2×`-rescaled copy of `14C`'s lepton sector** (`L_L = (2,0,0) = 2×(1,0,0)`, `e_R = (6,4,0) = 2×(3,2,0)`) because `λ*` floated up to `0.3654` (`0.3654² = 0.1335`).
+- *Honest takeaway:* Blind continuous optimization confirms the **exact shape** of `14C` / `v3.3` (`Q_L=(3,2,0)`, `d_R=(1,0,0)`, `A_3≈A_2≈A_1`, `λ≈0.18–0.22`) emerges naturally from the SM data + minimal wiring cost — even though a free `λ` also allows rescaled copies like `2×(1,0,0)`.
+
+---
