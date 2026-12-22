@@ -10,6 +10,7 @@ local module imports (only numpy + scipy):
   4. Non-commutativity (Lepton/Quark commutator) & exact Jarlskog identity
   5. 14C rare decays, K0-K0bar FCNC bound, dim-5 proton decay & no IO hatch
   6. v3.0 L2 Zero-Noise Exact A4 Modular Rank-2 (2 params -> 4 obs, chi2=0.0165)
+  7. v3.1 Complex 45-deg A4 Rank-2 (NO P_23, NO -2*lam_DSW, chi2=2.31)
 """
 
 import time
@@ -69,10 +70,10 @@ def a4_forms(tau):
 def main():
     t0 = time.perf_counter()
     passed = 0
-    total = 6
+    total = 7
 
     print("=" * 88)
-    print("MASTER VERIFICATION SUITE — Universe_Theory_TENSOR (v3.0, Steps 1-43)")
+    print("MASTER VERIFICATION SUITE — Universe_Theory_TENSOR (v3.1, Steps 1-49)")
     print("=" * 88)
 
     # --- CHECK 1: Exact Green-Schwarz anomalies & DSW scale ---
@@ -207,6 +208,28 @@ def main():
     ok6 = chi2 < 0.05
     passed += int(ok6)
     print(f"[{'PASS' if ok6 else 'FAIL'}] 6. v3.0 L2 Exact A4 Rank-2 (2 params->4 obs): chi2={chi2:.4f}, s12={s2_12:.5f}, s23={s2_23:.5f}, s13={s2_13:.5f}, r={rn:.5f}, m_bb={m_bb:.2f} meV")
+
+    # --- CHECK 7: v3.1 Complex 45-deg A4 Rank-2 (NO P_23, NO -2*lam_DSW!) ---
+    tau31 = -0.5 + 1.11581j; r31 = 5.5283; phi31 = 5.0 * np.pi / 4.0; alpha31 = np.radians(210.0)
+    y1, y2, y3 = a4_forms(tau31)
+    v1p, v1pp = np.array([y2, y1, y3]), np.array([y3, y2, y1])
+    M31 = np.outer(v1p, v1p) + r31 * np.exp(1j * phi31) * np.outer(v1pp, v1pp)
+    c45, s45 = np.cos(np.pi / 4.0), np.sin(np.pi / 4.0)
+    ea = np.exp(1j * alpha31)
+    Ue31 = np.array([[1, 0, 0], [0, c45, s45 * ea], [0, -s45 * np.conj(ea), c45]], dtype=np.complex128)
+    Me31 = Ue31.conj().T @ M31 @ Ue31.conj()
+    wl31, Ul31 = np.linalg.eigh(Me31 @ Me31.conj().T); sl31 = np.sqrt(np.maximum(wl31, 0))
+    Ua31 = np.abs(Ul31)
+    s13_31 = float(Ua31[0,2]**2); c13_31 = 1 - s13_31
+    s12_31 = float(Ua31[0,1]**2 / c13_31); s23_31 = float(Ua31[1,2]**2 / c13_31)
+    rn_31 = float(wl31[1] / wl31[2])
+    chi2_31 = ((s12_31-JUNO_S2_12)/JUNO_S2_12_E)**2 + ((s23_31-S2_23_T)/S2_23_E)**2 + ((s13_31-S2_13_T)/S2_13_E)**2 + ((rn_31-JUNO_R_NU)/R_NU_E)**2
+    m_bb_31 = float(abs(Me31[0,0]) * (np.sqrt(DM2_31_NO) / sl31[2]) * 1000.0)
+    J31 = float(np.imag(Ul31[0,1]*Ul31[1,2]*np.conj(Ul31[0,2])*np.conj(Ul31[1,1])))
+    sdcp_31 = float(J31 / (np.sqrt(s12_31*(1-s12_31)*s23_31*(1-s23_31)*s13_31)*c13_31))
+    ok7 = (chi2_31 < 2.5) and (abs(sdcp_31) > 0.95)
+    passed += int(ok7)
+    print(f"[{'PASS' if ok7 else 'FAIL'}] 7. v3.1 Complex 45° (NO P_23, NO -2lam): chi2={chi2_31:.3f}, s12={s12_31:.5f}, s23={s23_31:.5f}, s13={s13_31:.5f}, r={rn_31:.5f}, m_bb={m_bb_31:.2f} meV, sin(dCP)={sdcp_31:+.4f}")
 
     print("=" * 88)
     print(f"RESULT: {passed}/{total} CHECKS PASSED in {time.perf_counter()-t0:.2f} s")

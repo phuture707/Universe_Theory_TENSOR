@@ -8,6 +8,19 @@
 
 ---
 
+## Current Best Algorithm (`v3.1`, Steps 1–49)
+
+Run [`verify_all.py`](./verify_all.py) (zero local imports, **`7/7 PASS` in ~0.45 s**) to reproduce every flagship result:
+
+1. **Exact anomaly-free leg weights (`14C`):** $Q_L=(3,2,0),\; u_R=(4,1,0),\; d_R=L_L=(1,0,0),\; e_R=(3,2,0)$ → exact $A_3=A_2=A_1=16$ (`1:1:1`), $\operatorname{Tr}(q)=55$.
+2. **String-scale DSW step (zero continuous tuning):** $\lambda_{\text{DSW}} = \sqrt{55/(192\pi^2)} = \mathbf{0.1704}$ ($g_s$ cancels at cutoff $M_s = g_s M_P$), plus `GJ = 3` on $(Y_e)_{22}$.
+3. **Zero-noise discrete `Z_6` quark sector (`C_u, C_d`):** **Circulant `Z_6` (only 36 mats!)** hits all 8 quark observables at **`1.32×` avg factor** (`|J_CKM| = 3.19e-5`); **Symmetric `Z_6` (`7,776` mats)** hits **`1.26×`** ([`v3_z6_symmetry_search.py`](./v3_z6_symmetry_search.py)).
+4. **Zero-noise `v3.1` $A_4$ Modular Rank-2 neutrino sector:** $M_\nu = v_{1'}v_{1'}^T + r e^{i\phi} v_{1''}v_{1''}^T$ rotated by `14C`'s exact complex `45°` `U_e^(23)(π/4, α)` (**NO `P_23` swap, NO `-2λ_DSW`!**):
+   - Fixed: $\operatorname{Re}\tau = -1/2$ ($SL(2,\mathbb{Z})$ CP line), $\phi = 5\pi/4$, $\alpha = 7\pi/6 = 210^\circ$, $m_1 \equiv 0$, $\sum m_\nu \equiv \mathbf{58.70\text{ meV}}$ (`100%` DESI `< 64 meV`).
+   - **2 free params** ($\operatorname{Im}\tau = 1.11581, r = 5.5283$) → **4 Dec 2026 obs at `χ² = 2.312`** (`s2_12 = 0.30360`, `s2_23 = 0.53400`, `s2_13 = 0.02199`, `r_nu = 0.02946`), **`m_ββ = 2.22 meV`**, **`sin δ_CP = +0.9896`** (`2D look-elsewhere: 0.8%`).
+
+---
+
 ## Core Idea
 
 In the Standard Model, fermion masses and flavor mixing come from **3×3 Yukawa coupling matrices** (which represent a **3-legged tensor** connecting left-handed fermions $\psi_L^i$, right-handed fermions $\psi_R^j$, and the Higgs field $H$). The Standard Model leaves the entries of these matrices as unexplained experimental inputs.
@@ -47,17 +60,18 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ## Repository Contents
 
-- [`verify_all.py`](./verify_all.py) — **Self-contained master verification suite** (zero local imports, runs in ~0.44 s): double-checks all 6 flagship results (`16:16:16` anomalies/DSW, 2-loop SM RGEs, `14C` Rank-2 + TBM `13/15` IQR / `15/15` 90% CI, Jarlskog commutator identity `3.87e-12`, FCNC/proton decay, and `v3.0 L2` zero-noise exact $A_4$ Rank-2 `χ² = 0.0165`).
+- [`verify_all.py`](./verify_all.py) — **Self-contained master verification suite** (zero local imports, runs in ~0.45 s): double-checks all **7** flagship results (`16:16:16` anomalies/DSW, 2-loop SM RGEs, `14C` Rank-2 + TBM, Jarlskog identity, FCNC/proton decay, `v3.0 L2` `χ²=0.0165`, and **`v3.1` complex `45°` `χ²=2.312`**).
 - [`investigate_caveats_and_coeffs.py`](./investigate_caveats_and_coeffs.py) — Step 44: Audits all 3 caveats (`M_s` vs. `M_P` DSW scale, unbiased `v3.0 L2` phase/angle scans + 2D look-elsewhere, and discrete `Z_4/Z_6/Z_8` roots-of-unity coefficients + $A_4$ forms at $\tau^*$).
 - [`v3_z6_explicit_texture.py`](./v3_z6_explicit_texture.py) — Step 45: Explicit **zero-random-noise `Z_6` (`±1, ±ω, ±ω²`)** quark & charged-lepton textures (`log10-RMS = 0.0989`, `1.26×` avg factor!) bridged directly into `v3.0 L2` neutrinos.
 - [`v3_z6_symmetry_search.py`](./v3_z6_symmetry_search.py) — Step 46: **100% exhaustive** symmetry-constrained `Z_6` scans — **Circulant (`36` mats!) hits all 8 quark obs at `1.32×` avg factor** (`|J_CKM| = 3.19e-5`), **Symmetric (`7,776` mats) hits `1.26×`!**
 - [`v3_break_45deg_lock.py`](./v3_break_45deg_lock.py) — Step 47: `14C`'s exact **`+45°`** lepton angle (**NO ad-hoc `P_23` swap!**) lands on the **exact same `A_4` modulus** (`τ=-0.5+1.1177i`, `r=5.528`, `φ=227.7°`, **`χ²=20.99`**, `θ12/θ13/r_nu` within **`0.00–0.31σ`**, **`sin δ_CP = -0.914`**!).
 - [`v3_complex_45deg_z6.py`](./v3_complex_45deg_z6.py) — Step 48 (**`v3.1` Milestone**): Complex `45°` rotation `U_e^(23)(π/4, α)` eliminates **both `P_23` AND `-2λ_DSW`** — **`α = 210°` hits `χ² = 2.31` (`0.00σ, -1.5σ, -0.01σ, +0.03σ`, `sin δ_CP = +0.990`, `m_ββ = 2.22 meV`)**, and **`α ≡ φ ≡ 225°` hits exact `sin δ_CP = +1.0000`!**
+- [`v31_stress_test.py`](./v31_stress_test.py) — Step 49 (**`v3.1` Stress Test**): JUNO 59-day → 207-day cross-check (`χ²: 2.63 → 2.31`), perturbation stability (`sin δ_CP` locked `+0.979..+0.996`), and 2D look-elsewhere (**`0.8%` for `χ² < 2.5`**).
 - [`14C_SUMMARY.md`](./14C_SUMMARY.md) — **Stand-alone summary of our most promising candidate (`14C`)**, scorecard, pre-registered predictions & honest limitations.
 - [`ENTANGLEMENT_AND_SYNTHESIS.md`](./ENTANGLEMENT_AND_SYNTHESIS.md) — **Full 40-step synthesis (`v2.0`)**: entanglement as Schmidt rank > 1, non-commutativity, journey recap & open frontier.
 - [`NONCOMMUTATIVITY.md`](./NONCOMMUTATIVITY.md) — How non-commuting matrices connect Heisenberg uncertainty, neutrino oscillations (**`11.16×`** larger commutator than quarks), and CP violation.
 - [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) — Concise preprint-style synthesis of the study.
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–43 (**`v3.0`**).
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–49 (**`v3.1`**).
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
