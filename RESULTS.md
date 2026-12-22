@@ -1333,3 +1333,22 @@ Tests whether `Z_9` (`40°`, since `9 = 3×3`) beats `Z_6`, `Z_8`, or `Z_12` on 
 - **`Z_12` (`30°`) still wins overall** — lowest `χ²_nu = 7.18`, sharpest Koide (`0.6693`), and near-maximal `sin(δ_CP) = +0.954`.
 
 ---
+## Step 60 — `Z_16` (`22.5°`) & Diminishing Returns Curve (`step60_z16_curve.py`)
+
+Extends Step 59 across even-order clock groups `Z_8, Z_12, Z_16, Z_24` (`250,000` `C_e` samples each, full 2-loop SM `@1e16 GeV`, unswapped `v3.1` `M_ν`):
+
+| Group | Step | `Q_mats` | Quark `RMS` | `\|J_CKM\|` (`4.04e-5`) | **`χ²_nu`** | `Q_Koide` (`0.6679`) | **`sin(δ_CP)`** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Z_8` | `45.0°` | `64` | `0.0973` (`1.25×`) | `3.52e-05` | `8.48` | `0.6759` | `+0.796` |
+| `Z_12` | `30.0°` | `144` | `0.0983` (`1.25×`) | `4.81e-05` | `7.24` | **`0.6732`** | `+0.954` |
+| **`Z_16`** | **`22.5°`** | **`256`** | **`0.0937` (`1.24×`)** | `3.49e-05` | **`1.32`** | `0.6826` | **`-0.994`** |
+| `Z_24` | `15.0°` | `576` | `0.0895` (`1.23×`) | `4.24e-05` | `0.88` | `0.6823` | `-0.451` |
+
+### Key Takeaways
+- **`Z_16` (`22.5° = π/8`) cuts `χ²_nu` by `5.5×` (`7.24 → 1.32`)!**
+  - `s2_12 = 0.307` (`+0.5σ`), `s2_23 = 0.549` (`-0.9σ`), `s2_13 = 0.0217` (`-0.5σ`), and **`sin(δ_CP) = -0.994`** (`δ_CP ≈ 264° / 276°` — right on T2K/NOvA's `~270°` hint!).
+  - Contains **`Z_8`**, so `φ = 225° = 5π/4` sits naturally inside it.
+- **Classic diminishing returns past `Z_16`:** `Z_24` more than doubles the circulant search (`256 → 576`) to move quarks only `1.24× → 1.23×`, and Koide slightly *worsens* (`0.6823`).
+- **Honest trade-off (`Z_12` vs `Z_16`):** **`Z_12`** harmonizes with `A_4`'s exact `Z_6` phases (`0°, 60°, 120°`) and gives better Koide (`0.669–0.673`), whereas **`Z_16`** achieves a much tighter full 3×3 `C_e` neutrino fit (`χ²_nu = 1.32`, `sin δ_CP = -0.994`) — partly because `Z_16` also gives a denser phase menu (`16⁸` vs `12⁸`!).
+
+---
