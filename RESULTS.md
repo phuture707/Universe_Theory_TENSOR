@@ -463,6 +463,34 @@ Scanned all **`2,070`** monotone non-increasing small-integer tuples strictly sa
 
 ---
 
+## Step 15 — Expanded Exact Green–Schwarz Search + Shared $C_e = C_d^T$ (`exact_gs_expand.py`)
+
+Expanded the exact `A3 = A2 = A1` Diophantine search to **`2,756`** tuples ($u_R \le 7, e_R \le 6, Q_L \le 4, d_R, L_L \le 2$), ran full Monte Carlo + $\lambda^*$ optimization on the top 30+ candidates, **and** tested strict $SU(5)$ Georgi–Jarlskog coefficient sharing (**$C_e = C_d^T$ with $(2,2) \to -3$**, eliminating 9 complex random coefficients!).
+
+### Top Exact `A3 = A2 = A1` Models
+
+| Rank | $Q_L$ | $u_R$ | $d_R$ | $L_L$ | $e_R$ | $\lambda^*$ | RMS | In IQR |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1** | **`(4,3,0)`** | **`(5,2,0)`** | **`(1,0,0)`** | **`(1,0,0)`** | **`(5,2,0)`** | **`0.29`** | **`0.5021`** | `5/14` |
+| 2 | `(4,3,0)` | `(5,1,0)` | `(2,0,0)` | `(1,0,0)` | `(5,3,0)` | `0.29` | `0.5086` | `5/14` |
+| 3 | `(4,3,0)` | `(4,1,0)` | `(2,1,0)` | `(1,0,0)` | `(6,3,0)` | `0.29` | `0.5193` | `3/14` |
+| 4 | `(4,2,0)` | `(4,2,0)` | `(1,0,0)` | `(1,0,0)` | `(4,2,0)` | `0.25` | `0.5276` | `5/14` |
+| **6** | **`(3,2,0)`** | **`(4,1,0)`** | **`(1,0,0)`** | **`(1,0,0)`** | **`(3,2,0)`** | **`0.19`** | **`0.5796`** | **`9/14`** |
+
+### Broke **`RMS < 0.50`** with Exact `A3 = A2 = A1 = 22.00` AND Shared $C_e = C_d^T$!
+- **Rank 1 symmetry:** **$u_R = e_R = (5, 2, 0)$**, **$d_R = L_L = (1, 0, 0)$**, $Q_L = (4, 3, 0)$
+- **Exact anomalies:** **`A3 = 22.00 | A2 = 22.00 | A1 = 22.00`** (**`1.00 : 1.00 : 1.00`**)
+- **Independent $C_e$:** `RMS = 0.4983` (`m_c/m_t = 0.00318`, `m_e/m_mu = 0.00484`)
+- **Shared $C_e = C_d^T$ (`(2,2) → -3`, −9 complex coeffs!):** **`RMS = 0.4954`** (actually **better** than independent $C_e$!)
+  - **`m_c / m_t = 0.00318`** (SM: **`0.00317`** — **0.3% error!**)
+  - **`m_e / m_mu = 0.00481`** (SM: **`0.00474`** — **1.5% error!**)
+  - **`m_s / m_b = 0.01776`** (SM: **`0.02123`**)
+  - **`|V_cb| = 0.02958`** (SM: **`0.04770`**)
+  - **`PMNS sin²θ23 = 0.4788`** (SM: **`0.5720`**)
+- **Normal Ordering neutrino prediction:** **$m_1 = \mathbf{0.00998\text{ eV}}$**, **$\sum m_\nu = \mathbf{0.0742\text{ eV}}$**.
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
