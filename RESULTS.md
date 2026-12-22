@@ -645,6 +645,32 @@ The caveat is now **quantitatively solved**: the width of $\cos\delta_{\text{CP}
 
 ---
 
+## Step 24 — Proof-or-Falsify Stress Test: Scale Robustness & Fake-Universe Null Test (`stress_and_null_test.py`)
+
+Two brutal checks designed to expose fragility or overfitting:
+
+### Test 1 — Scale Robustness (`10^{14}` → `10^{19}` GeV, 10 obs incl. `|J_CKM|`)
+
+| Model | `@1e14 GeV` | `@1e16 GeV` | `@1e19 GeV` | **Max Drift** |
+| :--- | :---: | :---: | :---: | :---: |
+| **`5:1 14C` ($\lambda=0.18$)** | `-6.859` | `-6.853` | `-6.844` | **`0.009`** |
+| **`6:1 11F` ($\lambda=0.22$)** | `-5.956` | `-5.952` | `-5.945` | **`0.006`** |
+| **`7:1 15C` ($\lambda=0.26$)** | `-7.214` | `-7.190` | `-7.157` | **`0.033`** |
+
+Virtually **zero sensitivity** across 5 orders of magnitude of energy (up to the Planck scale).
+
+### Test 2 — Fake-Universe Null Test (Real SM vs. 2,000 Scrambled & 2,000 Random Hierarchical Fake SMs)
+
+| Model | Real SM NLL | Scrambled Beat Rate (med) | Random-Hier Beat Rate (med) |
+| :--- | :---: | :---: | :---: |
+| **`5:1 14C` ($\lambda=0.18$)** | **`-6.85`** | **`0.55%`** (`+3.91`) | **`0.00%`** (`+18.81`) |
+| **`6:1 11F` ($\lambda=0.22$)** | `-5.95` | **`1.50%`** (`+5.45`) | **`0.00%`** (`+15.74`) |
+| **`7:1 15C` ($\lambda=0.26$)** | **`-7.19`** | **`1.35%`** (`+8.58`) | **`0.05%`** (`+24.36`) |
+
+*Honest look-elsewhere caveat:* The `0.55%`–`1.50%` scrambled beat rate is evaluated at the *fixed* winning charge tuples found in Steps 14–15 (out of `2,756` exact `A3=A2=A1` candidates), so it is **not** corrected for discrete model selection. A full nested-CV / look-elsewhere test would re-search all `2,756` tuples on every fake SM—an excellent next falsification check.
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
