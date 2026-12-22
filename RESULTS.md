@@ -82,7 +82,43 @@ Rescaled by $m_\tau / m_b$ at $10^{16}\text{ GeV}$ (removing overall $Y_d/Y_e$ n
 
 ---
 
+## Step 4 — Adding Neutrinos via the Weinberg Operator (`neutrino_probe.py`)
+
+Adds the 1-loop SM Higgs quartic $\lambda$ and dimension-5 Weinberg operator $\kappa$ ($m_\nu = -\frac{v^2}{4}\kappa$) from $M_Z$ to $10^{16}\text{ GeV}$ across four NuFIT-style benchmark scenarios (since the absolute lightest neutrino mass and ordering are not yet measured):
+
+| Sector / Baseline | $\|Y\|_*/\|Y\|_F$ | $S_{\text{vN}}$ | Effective Rank | Koide $Q$ | Koide Angle $\theta_K$ | Distance to Rank-1 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Pure Rank-1** $(0,0,1)$ | `1.00000` | `0.00000` | `1.0000` | `1.00000` | `54.736°` | `0.00000` |
+| **Up quarks** `@1e16` | `1.00317` | `0.00011` | `1.0001` | `0.89482` | `52.386°` | `0.00317` |
+| **Down quarks** `@1e16` | `1.02207` | `0.00359` | `1.0039` | `0.73623` | `47.711°` | `0.02126` |
+| **Charged leptons** `@1e16` | `1.05727` | `0.02093` | `1.0233` | `0.66793` | `45.054°` | `0.05875` |
+| **$\nu$ NO ($m_1 = 0$ eV)** | **`1.15499`** | **`0.11855`** | **`1.1391`** | `0.58560` | **`41.022°`** | `0.17007` |
+| **$\nu$ NO ($m_1 = 0.01$ eV)** | **`1.38324`** | **`0.34270`** | **`1.4572`** | `0.38213` | `20.937°` | `0.31216` |
+| **$\nu$ IO ($m_3 = 0$ eV)** | **`1.41417`** | **`0.63083`** | **`1.9998`** | `0.50001` | `35.265°` | `0.75838` |
+| **Random 3×3 (Dirac)** | `1.50211` | `0.60253` | `1.9582` | `0.37221` | `18.010°` | `0.53858` |
+| **Random 3×3 (Majorana)** | `1.53321` | `0.64829` | `2.0670` | `0.36500` | `16.028°` | `0.56805` |
+| **$\nu$ NO ($m_1 = 0.05$ eV)** | `1.70800` | `0.94834` | `2.8345` | `0.33560` | `4.709°` | `0.76831` |
+| **Flat** $(1,1,1)$ | `1.73205` | `1.00000` | `3.0000` | `0.33333` | `0.000°` | `0.91940` |
+
+### Distance from Random 3×3 Majorana Anarchy (`1.5332 ± 0.0939`)
+- $\nu$ NO ($m_1 = 0$ eV, $\sum m_\nu = 0.059$ eV): **`z = -4.03 σ`**
+- $\nu$ NO ($m_1 = 0.01$ eV, $\sum m_\nu = 0.074$ eV): **`z = -1.60 σ`**
+- $\nu$ IO ($m_3 = 0$ eV, $\sum m_\nu = 0.099$ eV): **`z = -1.27 σ`**
+- $\nu$ NO ($m_1 = 0.05$ eV, $\sum m_\nu = 0.172$ eV): **`z = +1.86 σ`**
+
+### Mixing Matrix Distance from Identity ($\||V| - I\|_F$)
+- **CKM (quarks):** `0.3263` (tightly aligned)
+- **PMNS (neutrinos):** **`1.3573`** (wildly mixed — within **1σ** of random Haar 3×3!)
+- **Random Haar 3×3:** `1.6474 ± 0.3028`
+
+### Takeaway
+Even in the *most* hierarchical allowed case ($\nu$ NO, $m_1 = 0$ eV), neutrinos extend the **unbroken monotonic ladder** from rank-1 down toward random anarchy:
+`Rank-1 → Up → Down → Charged Leptons → Neutrinos → Random 3×3 → Flat`
+—matching the qualitative ordering of gauge-charge constraints (color + weak + EM $\to$ weak + EM $\to$ weak only).
+
+---
+
 ## Caveats
-- 1-loop SM running only (2-loop RGEs, Higgs quartic coupling $\lambda$, and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
-- Neutrinos are intentionally excluded at this stage.
-- Low-rank proximity and factor-of-3 / GST relations are known empirical clues in flavor physics; they do **not** yet constitute a derived first-principles theory.
+- 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
+- Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
+- Low-rank proximity, anarchy, and factor-of-3 / GST relations are known empirical clues in flavor physics; they do **not** yet constitute a derived first-principles theory.
