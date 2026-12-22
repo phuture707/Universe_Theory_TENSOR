@@ -1293,3 +1293,26 @@ Strips out the prebaked `14C` hierarchy weights to separate **exactly** what com
 - Pure anarchy misses quark `|det(-i[ρ_u, ρ_d])|` by **400 million×** (`1.5e-4` vs `3.6e-13`).
 
 ---
+## Step 58 — Likelihood & Attractor Basin of `14C` (`step58_14c_likelihood.py`)
+
+Exact integer scan across **ALL `23,476` exact Green–Schwarz anomaly-balanced (`A3 = A2 = A1`) solutions** (non-increasing triples, max charge `≤ 5`, `q_3 = 0`) with **ZERO fitted continuous parameters** ($\lambda = \lambda_{\text{DSW}} = \sqrt{\operatorname{Tr}(q)/(192\pi^2)}$):
+
+### 1. Where `14C` Ranks (Zero Free Parameters!)
+- **Among ALL `23,476` exact GS solutions:** **`#2` (`top 0.01%`!)** — only `P51` (`L_L=(0,0,0)`, killed by `sin²θ13 = 0.251`) is ahead of it.
+- **Among all `5,659` with neutrino `θ_13` suppression (`L_L[0] > L_L[1] = L_L[2]`):** **`#1` (`top 0.02%`!)** — `RMS_DSW = 0.2244` vs. `#2` `0.2858`, `#3` `0.3422`, and **median `1.2976`!**
+
+### 2. How Rare Is That Error Threshold?
+| Threshold | ALL `23,476` Exact GS | With `θ_13` Suppression (`5,659`) |
+| :--- | :---: | :---: |
+| **`RMS_DSW < 0.25`** | **`2` (`0.01%`)** | **`1` (`0.02%` — `14C` alone!)** |
+| `RMS_DSW < 0.30` | `6` (`0.03%`) | `2` (`0.04%`) |
+| `RMS_DSW < 0.35` | `13` (`0.06%`) | `4` (`0.07%`) |
+| `RMS_DSW < 0.50` | `115` (`0.49%`) | `28` (`0.49%`) |
+| `RMS_DSW < 0.75` | `1,204` (`5.13%`) | `282` (`4.98%`) |
+
+### 3. Why the Math Funnels to `14C` (Not Pure Randomness!)
+- **`8 / 8` (`100%`) of the top 8** solutions share the **exact same `Q_L = (3, 2, 0)`** — forced directly by the Wolfenstein CKM hierarchy (`|V_us| ≈ λ`, `|V_cb| ≈ λ²`, `|V_ub| ≈ λ³`).
+- Only **`1.8%` (`433 / 23,476`)** of exact anomaly-balanced solutions even fall in the `5:1–7:1` (`s_QL / s_LL`) band — most sit near `1:1–3:1`.
+- **Honest verdict:** Given the real SM's CKM + masses + small `θ_13`, **`14C` is uniquely `#1` out of `5,659` (`0.02%`)**. In a blind universe picking charges uniformly at random, `14C` would be very rare (`0.01%–0.02%`); under the anomaly equations + minimal `Tr(q)` + `Q_L = (3,2,0)`, the math funnels straight onto it as a sharp peak.
+
+---
