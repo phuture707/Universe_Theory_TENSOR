@@ -1206,3 +1206,23 @@ Unifies the quark sector, full 3×3 charged-lepton matrix `C_e` (**NO separate `
 - *Honest note:* Unconstrained `Z_12` (Step 50) still wins overall (`χ²_nu = 7.25`, `m_e/m_μ` to `1.5%`); among tiny exhaustive families, **Hermitian `Z_12`** is the closest simultaneous match to both charged leptons and `v3.1` neutrinos.
 
 ---
+## Steps 52–54 — Closing Every Computational Open Item (`step52_54_close_open_items.py`)
+
+### Step 52 — Pole-to-$\overline{\text{MS}}$ Threshold Matching + GUT/EW Jitter
+- `m_t(pole) = 172.57 GeV` → 2-loop QCD factor `1.0593` → `m_t(m_t) = 162.92 GeV` → `m_t(M_Z) ≈ 171.71 GeV` (matches our input `171.70 GeV` to **`0.01 GeV`**!).
+- Across `1,000` draws of `±1.5%` GUT/EW threshold matching jitter, `v3.2` Circulant `Z_12` holds rock solid at **`log10-RMS = 0.0985 ± 0.0023` (`1.255×` avg factor)**.
+
+### Step 53 — ATG-Inspired Tensor / Steiner Wiring Cost (`nuc/Frob` & `erank`)
+| Matrix | `nuc/Frob` (`1.0` = Rank-1) | `Z_12` Rand Median (`%` cheaper) | `erank` (`exp S_vN`) | Anarchy `erank` |
+| :--- | :---: | :---: | :---: | :---: |
+| **`Y_u (v3.2)`** | **`1.0026`** | `1.0069` (**`86.3%`**) | **`1.0001`** | `2.06` |
+| `Y_d (v3.2)` | `1.0261` | `1.0216` (`30.3%`) | **`1.0054`** | `1.93` |
+| `Y_e (v3.2)` | `1.0552` | `1.0457` (`20.7%`) | **`1.0218`** | `1.85` |
+
+- *Honest finding:* `14C` leg weights drive nearly all the low-rank compression (`erank ≈ 1.00–1.02` vs `1.85–2.06`), while `Z_12` phases mainly fine-tune subleading ratios and CP violation (`Y_u` sits in the cheapest `13.7%` of `Z_12` matrices!).
+
+### Step 54 — Mod-12 Algebraic Pattern & Global `v3.2` Refit (Full 3×3 `Z_12` `C_e`, 0 Random)
+- Exact mod-12 integers (units of `30° = π/6`): **`C_u = circ(0, 0, -1)`**, **`C_d = circ(0, +1, +7)`**, **`C_e[1,2] = 7` (`210°`)**.
+- Global 2-parameter refit ($\operatorname{Im}\tau = 1.11834, r = 5.5287$): **`χ² = 6.8662`** (down from `7.25`!), `s2_12 = 0.31139`, `s2_23 = 0.51845`, `s2_13 = 0.02146`, **`r_nu = 0.02943` (`0.00σ`)**, `m_1 = 0.00 meV`, `Σ m_ν = 58.70 meV`, **`m_ββ = 3.04 meV`**, **`sin(δ_CP) = +0.9527`**.
+
+---
