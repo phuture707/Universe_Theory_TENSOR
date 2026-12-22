@@ -120,7 +120,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ---
 
-## Experimental / Computational Checklist (Status as of Step 22)
+## Experimental / Computational Checklist (Status as of Step 49 — `v3.1`)
 
 ### Done ✅
 - [x] **Step 1:** Evolve quark and charged-lepton masses to $10^{16}\text{ GeV}$ via 1-loop SM RG running ([`rg_evolve.py`](./rg_evolve.py)).
@@ -135,13 +135,19 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [x] **Step 18:** Run blind out-of-sample Jarlskog CP test (**`15C` hits `|J_CKM| = 4.09e-5` vs `4.08e-5`!**) + ATG tensor wiring cost ([`atg_jarlskog_test.py`](./atg_jarlskog_test.py)).
 - [x] **Step 19–20:** Map the complete exact `k:1` tower (`1:1 → 9:1`, golden plateau **`5:1–8:1`**) + generate [`summary_dashboard.svg`](./summary_dashboard.svg).
 - [x] **Step 21–25:** Combine exact GS champions with zero-parameter TBM ($A_4/S_4$) neutrino seed (`13/13` in 90% CI, **`NLL_13 = -14.82`**), collapse $\cos\delta_{\text{CP}}$ width **5.6×**, pass scale-robustness (`10^{14}–10^{19}` GeV), **and pass full 41,340-trial look-elsewhere correction (`p = 1.5%–4.5%`)** ([`look_elsewhere_test.py`](./look_elsewhere_test.py)).
-
 - [x] **Step 26:** Dominant 2-loop QCD + top-Yukawa RG sensitivity check (all ratios shift `< 0.7%`, champion NLLs improve slightly) ([`twoloop_sensitivity.py`](./twoloop_sensitivity.py)) + preprint synthesis ([`PAPER_DRAFT.md`](./PAPER_DRAFT.md)).
+- [x] **Step 27:** Scored live against **JUNO 207-day** (`sin²θ12 = 0.3036`) and **DESI DR2** (`<64 meV` $\Lambda$CDM, `<163 meV` $w_0w_a$CDM) ([`score_against_dec2026.py`](./score_against_dec2026.py)).
+- [x] **Step 28:** **Zero-continuous-parameter DSW test** — locking $\lambda = \sqrt{\operatorname{Tr}(q)/192\pi^2} = \mathbf{0.1704}$ makes **`5:1 14C` (`16:16:16`)** hit its **exact peak** (`NLL = -13.56`, `10/14` IQR, `14/14` 90% CI) ([`dsw_zero_param_test.py`](./dsw_zero_param_test.py)).
+- [x] **Step 29–33:** Falsify naive zero-noise $A_4$ Weinberg/seesaw under DESI DR2 (`<64 meV`), then fix both DESI & `r_nu` via **Minimal Rank-2 Seesaw** ($m_1 \equiv 0$, $\sum m_\nu \equiv 58.70\text{ meV}$, **`100.0%` DESI survival**) ([`fix_desi_minimal_seesaw.py`](./fix_desi_minimal_seesaw.py)).
+- [x] **Step 34–36 (`v1.0` & `v2.0` Milestones):** End-to-end 15-observable + leptogenesis verification (**`NLL_15 = -15.19`, `13/15` IQR, `15/15` 90% CI**), global 2,756-model Pareto frontier, and `14C` vs. `P51` showdown ([`v1_final_verification.py`](./v1_final_verification.py), [`pareto51_showdown.py`](./pareto51_showdown.py)).
+- [x] **Step 37–39:** Rare-decay & kill-shot tests on **`14C`** (`|V_ij|²` across 70,000×, `K⁰–K̄⁰`, `μ→eγ`, dim-5 proton decay), **no-IO-escape-hatch proof**, and Jarlskog commutator identity (`3.87e-12` error) ([`kill_shot_rare_decays_test.py`](./kill_shot_rare_decays_test.py), [`test_14c_inverted_backup.py`](./test_14c_inverted_backup.py), [`commutator_jarlskog.py`](./commutator_jarlskog.py)).
+- [x] **Step 41–43 (`v3.0` Milestone):** Zero-noise exact $A_4$ modular **Minimal Rank-2** seesaw (`m_1 ≡ 0`, **`χ² = 0.0165`** in `L2` with 2 free params → 4 obs, `m_ββ = 2.22 meV`, `sin δ_CP = +0.4162`) ([`v3_overdetermined_lock_test.py`](./v3_overdetermined_lock_test.py)).
+- [x] **Step 44–46:** Caveat audit (`M_s` string cutoff cancels `g_s` → exact `0.1704`, `L2` 2D look-elsewhere `0.0%`), explicit zero-noise **`Z_6`** textures, and **100% exhaustive** `Z_6` symmetry scans (**Circulant `36` mats → `1.32×` quark avg factor**, **Symmetric `7,776` mats → `1.26×`**) ([`investigate_caveats_and_coeffs.py`](./investigate_caveats_and_coeffs.py), [`v3_z6_symmetry_search.py`](./v3_z6_symmetry_search.py)).
+- [x] **Step 47–49 (`v3.1` Milestone & Stress Test):** Complex `45°` `U_e^(23)(π/4, α)` **eliminates both `P_23` AND `-2λ_DSW`** — `α = 210°` hits **`χ² = 2.312`**, **`sin δ_CP = +0.9896`**, **`m_ββ = 2.22 meV`** (improves JUNO 59d → 207d, `0.8%` 2D look-elsewhere), and self-contained master suite [`verify_all.py`](./verify_all.py) passes **`7/7` in `0.44 s`** ([`v3_complex_45deg_z6.py`](./v3_complex_45deg_z6.py), [`v31_stress_test.py`](./v31_stress_test.py)).
 
 ### To Do ⬜
 - [ ] **Full exact 2-loop RGEs + pole-to-$\overline{\text{MS}}$ threshold matching** (including electroweak/quartic 2-loop terms).
-- [x] **Step 28:** **Zero-continuous-parameter DSW test** — locking $\lambda = \sqrt{\operatorname{Tr}(q)/192\pi^2} = \mathbf{0.1704}$ makes **`5:1 14C` (`16:16:16`)** hit its **exact peak** (`NLL = -13.56`, `10/14` IQR, `14/14` 90% CI), while `6:1` and `7:1` drop off sharply ([`dsw_zero_param_test.py`](./dsw_zero_param_test.py)).
-- [x] **Step 34 (`v1.0` Milestone):** End-to-end verification across **all 15 observables + leptogenesis CP check** — **`NLL_15 = -15.19`, `13/15` IQR, `15/15` 90% CI, `100.0%` DESI DR2 `<64 meV`, `|sin 2φ_12| = 0.709`** ([`v1_final_verification.py`](./v1_final_verification.py)).
-- [x] **Step 37–38:** Rare-decay & kill-shot tests on **`14C`** (`|V_ij|²` across 70,000×, `K⁰–K̄⁰`, `μ→eγ`, dim-5 proton decay) + **proves no IO escape hatch** (`14C-IO` fails by 33×–39×) ([`test_14c_inverted_backup.py`](./test_14c_inverted_backup.py)).
-- [ ] **Full non-perturbative / ATG-inspired Steiner-cost optimization** over the 3-legged Yukawa tensor (instead of sampling random $\mathcal{O}(1)$ coefficients).
-- [x] **Step 27:** Scored live against **JUNO 207-day** (`sin²θ12 = 0.3036`) and **DESI DR2** (`<64 meV` $\Lambda$CDM, `<163 meV` $w_0w_a$CDM) — **`100.0%` survive $w_0w_a$CDM**; **`8. Dynkin` (`56.6%`)** and **`13J` (`48.3%`)** lead strict $\Lambda$CDM ([`score_against_dec2026.py`](./score_against_dec2026.py)).
+- [ ] **Derive the exact discrete inputs from a single UV/geometric principle:** why `14C` charges, why `C_u / C_d` take their specific Circulant `Z_6` phases, and why $\alpha = 7\pi/6$ (`210°`) or $\alpha \equiv \phi \equiv 5\pi/4$ (`225°`).
+- [ ] **Unify the `C_e` charged-lepton matrix directly with `v3.1`'s complex `45°` rotation** (nailing `m_μ/m_τ`, `m_e/m_μ`, `Q_Koide`, AND `χ²_nu < 3` simultaneously from one symmetry rule).
+- [ ] **Full non-perturbative / ATG-inspired Steiner-cost optimization** over the 3-legged Yukawa tensor.
+- [ ] **Wait for real experimental verdicts:** **DUNE / Hyper-K** (mass ordering & `δ_CP ≈ 82°/98°`), **DESI / Euclid / Simons Obs.** (`Σ m_ν = 58.70 meV`), and **LEGEND-1000 / nEXO** (`m_ββ = 2.22 meV`).
