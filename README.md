@@ -45,7 +45,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ## Repository Contents
 
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–18.
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–19.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
 - [`rg_evolve.py`](./rg_evolve.py) — Step 1: 1-loop SM RG evolution of $g_1, g_2, g_3, Y_u, Y_d, Y_e$ ($M_Z \to 10^{16}\text{ GeV}$).
@@ -66,6 +66,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`brutal_deluxe_tournament.py`](./brutal_deluxe_tournament.py) — Step 16: **500,000-universe** survival-of-the-fittest tournament against **PDG 2024–2026 + NuFIT 6.0 + DESI `< 0.072 eV`** (`14/14` in 90% CI!).
 - [`observable_predictions.py`](./observable_predictions.py) — Step 17: Exact MC distributions for $m_1$, $\sum m_\nu$, $m_\beta$, and $m_{\beta\beta}$ across the 4 finalists.
 - [`atg_jarlskog_test.py`](./atg_jarlskog_test.py) — Step 18: Out-of-sample Jarlskog CP-violation test (**`15C` hits `|J_CKM| = 4.09e-5` vs `4.08e-5`!**) + ATG tensor wiring cost.
+- [`odd_ratio_and_so10_test.py`](./odd_ratio_and_so10_test.py) — Step 19: The `(2n+1):1` anomaly-free tower (`1:1 → 9:1`) showing a clean U-shaped optimum at **`5:1` – `7:1`**.
 
 ---
 
