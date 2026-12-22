@@ -1042,3 +1042,27 @@ And evaluating the exact $A_4$ weight-2 modular forms at `L2`'s $\tau^* = -0.5 +
 - Notable ratio: `|Y_3 / Y_1| = 0.1696` vs. $\lambda_{\text{DSW}} = 0.1704$ (`0.4%` difference — logged as an intriguing numerical coincidence, not yet derived).
 
 ---
+## Step 45 (**v3.0 Unified Zero-Noise Attempt**) — Explicit `Z_6` Textures for `14C` + `v3.0 L2` (`v3_z6_explicit_texture.py`)
+
+Replaces ALL random $\mathcal{O}(1)$ numbers in `14C` (`Q_L=(3,2,0), u_R=(4,1,0), d_R=L_L=(1,0,0), e_R=(3,2,0)`, $\lambda_{\text{DSW}} = 0.170365$, `GJ = 3`) with explicit **6th roots of unity** $C_{ij} \in Z_6 = \{\pm 1, \pm\omega, \pm\omega^2\}$ ($\omega = e^{2\pi i/3}$), and feeds the **full 3×3 charged-lepton rotation $U_e$** straight into `v3.0 L2`'s exact $A_4$ modular Rank-2 neutrino matrix ($\tau^* = -0.5 + 1.11571i$, $r^* = 5.5307$, $\phi = 5\pi/4$).
+
+### 1. Best Explicit `Z_6` Quark Pair (`62,500` top-paired candidates, zero continuous tuning)
+- **Overall `log10-RMS = 0.0989` (average factor `1.26×` across ALL 8 quark observables!):**
+  - `m_c/m_t = 0.00487` (`0.00319`), `m_u/m_c = 0.00220` (`0.00205`)
+  - `m_s/m_b = 0.02512` (`0.02109`), `m_d/m_s = 0.04831` (`0.05023`)
+  - `|V_us| = 0.19228` (`0.22434`), `|V_cb| = 0.03766` (`0.04670`), `|V_ub| = 0.00501` (`0.00435`)
+  - `|J_CKM| = 2.68e-5` (`4.03e-5`)
+- `C_u = [[-w, +1, -1], [-w, -w, +w2], [+1, +w, +1]]`
+- `C_d = [[-1, +w2, -1], [+w2, -1, -w2], [+w, +1, +1]]`
+
+### 2. Explicit `Z_6` Charged-Lepton Matrix `C_e` (`GJ = 3` on `[1,1]`) + `v3.0 L2` Neutrinos
+- **Blind `C_e` (charged leptons only):** `m_μ/m_τ = 0.05810` (`0.05880`), `m_e/m_μ = 0.00501` (`0.00474`), **`Q_Koide = 0.66868` (`0.66793`)**.
+- **Unified `C_e` + `v3.0 L2` (full 3×3 $U_e$):**
+  - `C_e = [[+w, -1, +w2], [+w2, +1, +w], [-w, -w2, +1]]`
+  - `m_μ/m_τ = 0.05790`, `m_e/m_μ = 0.00504`, `Q_Koide = 0.66897`
+  - `r_nu = 0.02943` (`0.00σ`), `s2_12 = 0.32685`, `s2_13 = 0.01971`, **`s2_23 = 0.73168`** (`χ²_nu = 68.50`)
+  - `m_1 = 0.00 meV`, `Σ m_ν = 58.70 meV` (DESI OK!), `m_ββ = 2.14 meV`, **`sin(δ_CP) = +0.997`**
+- **Honest diagnosis:** Zero random numbers remain anywhere in the 15-observable model! The remaining `χ²_nu = 68.50` comes directly from `14C`'s natural `2–3` lepton angle (`|U_e[1,2]| = 0.780 rad`) being larger than `L2`'s optimal `-0.341 rad`.
+- *Selection caveat:* Choosing the best `Z_6` matrices out of `250,000` samples adds discrete model-selection freedom; the real significance test is whether the matrix has a clean underlying symmetry (e.g., $A_4$ / orbifold boundary conditions) and whether its sharp predictions (`m_1 = 0`, `m_ββ ≈ 2.1–2.2 meV`, large `sin δ_CP`) survive future experiments.
+
+---
