@@ -250,6 +250,53 @@ With **$r = T(\mathbf{10})/T(\mathbf{\bar{5}}) = 3.0$** and **one single paramet
 
 ---
 
+## Step 9 — High-Res 1-Parameter Dynkin $r=3.0$ Deep Test (`dynkin_3_deep_test.py`)
+
+Tightens the evaluation from coarse windows to a **strictly symmetric median RMS score across all 13 individual Standard Model observables** (6 mass ratios, 3 CKM entries, 3 PMNS angles, and $\Delta m^2_{21}/\Delta m^2_{31}$) plus the full **Koide $Q_e$ distribution width** and a **falsifiable $m_1$ prediction**.
+
+### 1-Parameter Scan Comparison (`eps` in `[0.03, 0.14]`)
+- **Dynkin $r = 3.0$:** best $\epsilon^* = \mathbf{0.0800}$ (symmetric RMS = `0.7702`)
+- **Tensor $r = 2.0$:** best $\epsilon^* = 0.1200$ (symmetric RMS = `0.9603`)
+- **Flat $\mathbf{\bar{5}}$ $r = \infty$:** best $\epsilon^* = 0.0450$ (symmetric RMS = `0.7563`)
+
+### Full 14-Observable Check: Dynkin $r = 3.0$, $\epsilon^* = 0.0800$ (`n = 25,000`)
+*Weights: $w_{10} = (0.0064,\; 0.0800,\; 1.0000)$, $w_{\bar{5}} = (0.1857,\; 0.4309,\; 1.0000)$.*
+
+| Observable | SM `@1e16` | Model Median | IQR (25%–75%) | In IQR? |
+| :--- | :---: | :---: | :---: | :---: |
+| `m_c / m_t` | `0.00317` | `0.00921` | `0.00485 – 0.01956` | no |
+| `m_u / m_c` | `0.00205` | `0.00745` | `0.00353 – 0.01663` | no |
+| `m_s / m_b` | `0.02123` | `0.04510` | `0.02735 – 0.07489` | no |
+| **`m_d / m_s`** | `0.05024` | `0.03584` | `0.01967 – 0.06483` | **YES** |
+| **`m_mu / m_tau`** | `0.05882` | `0.04474` | `0.02753 – 0.07411` | **YES** |
+| `m_e / m_mu` | `0.00474` | `0.03613` | `0.01973 – 0.06586` | no |
+| `|V_us|` | `0.22543` | `0.11231` | `0.06786 – 0.17896` | no |
+| `|V_cb|` | `0.04770` | `0.10820` | `0.06574 – 0.17023` | no |
+| `|V_ub|` | `0.00419` | `0.01023` | `0.00608 – 0.01684` | no |
+| **`PMNS sin²θ12`** | `0.30300` | `0.23847` | `0.09965 – 0.46160` | **YES** |
+| `PMNS sin²θ23` | `0.57200` | `0.21874` | `0.08661 – 0.44822` | no |
+| **`PMNS sin²θ13`** | `0.02200` | `0.05182` | `0.01979 – 0.11782` | **YES** |
+| **`dm²_21 / dm²_31`** | `0.02960` | `0.04050` | `0.01570 – 0.10393` | **YES** |
+| **`Koide Q_e`** | `0.66793` | `0.66666` | `0.61748 – 0.71114` | **YES** |
+
+**Score:** **6 / 14** inside the central 50% (IQR) with only **1 free parameter**.
+
+### Koide $Q_e$ Distribution Width (Honest Check!)
+- Median = **`0.66666`**, Mean = `0.66307`, **Std = `0.06692`**
+- $P(|Q_e - 2/3| < 0.005) = \mathbf{5.67\%}$, $P(|Q_e - 2/3| < 0.020) = \mathbf{22.55\%}$
+- So `Q_e = 2/3` is **typical** (not an extreme outlier!) at $\epsilon = 0.08$, *not* a razor-sharp dynamical spike.
+
+### Falsifiable Neutrino Mass Prediction (Normal Ordering)
+- Model $\|k\|_*/\|k\|_F$: median = **`1.2248`** (IQR `1.1545 – 1.3183`)
+- Implied **lightest neutrino mass $m_1$:** **`0.00323 eV`** *(IQR: `0` to `0.00717 eV`)*
+- Implied **sum of masses $\sum m_\nu$:** **`0.0626 eV`** *(IQR: `0.059` to `0.0690 eV`)*
+
+### Exact Diagnosis of Remaining Tensions (What's Missing!)
+1. **Unequal generation steps on $\mathbf{10}$ (Wolfenstein pattern):** Equal steps $(\epsilon^2, \epsilon, 1)$ force $|V_{us}| \approx |V_{cb}| \approx 0.11$, whereas nature has $|V_{us}| = 0.225 \approx 5 \times |V_{cb}|$. That points directly to **$(\lambda^3, \lambda^2, 1)$** (with $\lambda \approx 0.22$) instead of $(\epsilon^2, \epsilon, 1)$!
+2. **Factor-of-3 split between Down and Charged Leptons:** Pure random $\mathcal{O}(1)$ noise forces $m_e/m_\mu \approx m_d/m_s \approx 0.036$, missing the real **~10.6× twist** (`0.00474` vs `0.05024`) from Step 3's Georgi–Jarlskog factor of 3.
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
