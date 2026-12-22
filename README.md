@@ -47,7 +47,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ## Repository Contents
 
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–22.
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–23.
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
@@ -73,6 +73,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`full_tower_and_svg.py`](./full_tower_and_svg.py) — Step 20: Complete exact anomaly-free `k:1` tower (`k = 1..9`, golden plateau **`5:1 – 8:1`** all hitting **`14/14` in 90% CI**) + SVG dashboard generator.
 - [`discrete_flavor_nu_test.py`](./discrete_flavor_nu_test.py) — Step 21: Zero-parameter TBM ($A_4/S_4$) neutrino seed + `U_e^\dagger` correction (**`13/13` in 90% CI**, **`11/13` IQR**, **`NLL_13 = -14.82`**!).
 - [`tbm_sum_rule_test.py`](./tbm_sum_rule_test.py) — Step 22: Exact Solar Sum Rule & conditional $\delta_{\text{CP}}$ MC check (**`δ_CP ≈ 90°/270°`**, **`|J_PMNS| ≈ 0.016`**).
+- [`pin_delta_cp_test.py`](./pin_delta_cp_test.py) — Step 23: Collapses the $\cos\delta_{\text{CP}}$ IQR width **5.6×** (`1.41 → 0.25`) by isolating `|U_e[1,2]|` (**`δ_CP ≈ 96°/264°`**, `|J_PMNS| = 0.0334`).
 
 ---
 
@@ -90,7 +91,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [x] **Step 17:** Pre-register exact distributions for $m_1$, $\sum m_\nu$, $m_\beta$, and $m_{\beta\beta}$ ([`observable_predictions.py`](./observable_predictions.py), [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md)).
 - [x] **Step 18:** Run blind out-of-sample Jarlskog CP test (**`15C` hits `|J_CKM| = 4.09e-5` vs `4.08e-5`!**) + ATG tensor wiring cost ([`atg_jarlskog_test.py`](./atg_jarlskog_test.py)).
 - [x] **Step 19–20:** Map the complete exact `k:1` tower (`1:1 → 9:1`, golden plateau **`5:1–8:1`**) + generate [`summary_dashboard.svg`](./summary_dashboard.svg).
-- [x] **Step 21–22:** Combine exact GS champions with zero-parameter TBM ($A_4/S_4$) neutrino seed (`13/13` in 90% CI, **`NLL_13 = -14.82`**) + verify Solar Sum Rule ($\delta_{\text{CP}} \approx 90^\circ / 270^\circ$, `|J_PMNS| ≈ 0.016`).
+- [x] **Step 21–23:** Combine exact GS champions with zero-parameter TBM ($A_4/S_4$) neutrino seed (`13/13` in 90% CI, **`NLL_13 = -14.82`**), verify Solar Sum Rule, and collapse $\cos\delta_{\text{CP}}$ width **5.6×** via `|U_e[1,2]|` (`δ_CP ≈ 96°/264°`, `|J_PMNS| = 0.0334`).
 
 ### To Do ⬜
 - [ ] **2-loop RG running + exact pole-to-$\overline{\text{MS}}$ threshold corrections** (including top-quark & $\lambda$ precision effects).

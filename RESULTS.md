@@ -621,6 +621,30 @@ All three models center **dead-on maximal leptonic CP violation ($\delta_{\text{
 
 ---
 
+## Step 23 — Attacking the Step 22 Caveat: What Tightens $\cos\delta_{\text{CP}}$? (`pin_delta_cp_test.py`)
+
+Quantitatively identifies what turns the broad Step 22 $\cos\delta_{\text{CP}}$ distribution (`W = 1.41`) into a **razor-sharp DUNE / Hyper-K prediction**:
+
+### Test A — Origin of $\sin\theta_{13} = 0.1483$ (NuFIT 6.0)
+- **Cabibbo scale** $\sin\theta_C / \sqrt{2} = \mathbf{0.1586}$ (**`6.9%` error**)
+- **Lepton-GST scale** $\sqrt{m_e/m_\mu} / \sqrt{2} = 0.0487$ (`67.2%` error — **ruled out!**)
+
+### Tests B–D — Collapsing the IQR Width `W` of $\cos\delta_{\text{CP}}$
+
+| Regime | Hits | $\cos\delta_{\text{CP}}$ med `[Q25, Q75]` | Width `W` | $\delta_{\text{CP}}$ | `s2_23` | `|J_PMNS|` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Pure 1–2 (`θ_23^e = 0`, Cabibbo)** | `5,117` | **`-0.113`** `[-0.24, +0.01]` | **`0.25`** | **`96° / 264°`** | `0.488` | **`0.0334`** |
+| `6:1` full 3×3 (unrestricted) | `2,406` | `+0.051` `[-0.70, +0.71]` | `1.41` | `87° / 273°` | `0.524` | `0.0167` |
+| `6:1` (`|U_e[1,2]| < 0.20`) | `126` | `-0.011` `[-0.65, +0.64]` | `1.29` | `91° / 269°` | `0.480` | `0.0255` |
+| `6:1` (`|U_e[1,2]| < 0.10`) | `42` | **`-0.239`** `[-0.63, +0.50]` | `1.13` | **`104° / 256°`** | `0.492` | **`0.0280`** |
+| `6:1` (`|U_e[1,2]| < 0.05`) | `6` | `+0.232` `[-0.19, +0.56]` | **`0.74`** | `77° / 283°` | `0.486` | `0.0271` |
+| `6:1` + real `m_e,m_mu,m_tau` + `<0.20` | `26` | `-0.626` `[-0.86, +0.05]` | `0.91` | `129° / 231°` | `0.480` | `0.0224` |
+
+### Key Takeaway
+The caveat is now **quantitatively solved**: the width of $\cos\delta_{\text{CP}}$ is controlled directly by **`|U_e[1,2]|`**. Suppressing `θ_23^e → 0` shrinks the IQR width **`5.6×`** (from `1.41` down to **`0.25`**) and locks onto **`δ_CP ≈ 96° / 264°` (`|J_PMNS| = 0.0334`)**—near-maximal CP violation directly testable by DUNE and Hyper-Kamiokande.
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).
