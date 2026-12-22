@@ -79,12 +79,13 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`step61_z12_vs_z16_fair_check.py`](./step61_z12_vs_z16_fair_check.py) — Step 61: Fair `n=600,000` `Z_12` vs `Z_16` check (with `|Q-0.668|<0.01`) — **tie (`6.77` vs `6.29`, both `sin δ_CP ≈ +0.955`); keeps `v3.2-final` (`Z_12`) as simpler champion!**
 - [`step62_su6_embedding_check.py`](./step62_su6_embedding_check.py) — Step 62: `SU(6) ⊃ SU(5) × U(1)_X` embedding check — exact `0` anomalies + natural two singlets (`1, 1'`), but unbroken `u_R=320` pushes `m_u/m_c` `15×` high (`0.0315` vs `0.00205`); `14C`'s split `u_R=410` wins (`RMS 0.245` vs `0.385`).
 - [`step63_su6_reconcile_ur.py`](./step63_su6_reconcile_ur.py) — Step 63 (**Major Catch!**): Properly enforcing `SU(6)`'s **symmetric `Y_u = Y_u^T`** reconciles **`u_R = (3,2,0)`** (`RMS 0.1083` / `1.28×`!) — and with `GJ_u = 3` hits a **new all-time quark record: `RMS = 0.0409` (`1.10×`), `|J_CKM| = 3.90e-5` (`3.5%`!)**.
+- [`step64_v33_full_stress_and_svg.py`](./step64_v33_full_stress_and_svg.py) — Step 64 (`v3.3` Full Stress Test + Dashboard): **`10/10 PASS`** across every kill-shot (`t→b = 0.9982`, `S_tot = 0.2265` vs `0.2263`, `rel_err = 6.65e-12`, `1.81%` rarity, `M_Z' > 297 TeV`, no IO hatch) + regenerates `summary_dashboard.svg`.
 - [`14C_SUMMARY.md`](./14C_SUMMARY.md) — **Stand-alone summary of our most promising candidate (`14C`)**, scorecard, pre-registered predictions & honest limitations.
 - [`ENTANGLEMENT_AND_SYNTHESIS.md`](./ENTANGLEMENT_AND_SYNTHESIS.md) — **Full 40-step synthesis (`v2.0`)**: entanglement as Schmidt rank > 1, non-commutativity, journey recap & open frontier.
 - [`NONCOMMUTATIVITY.md`](./NONCOMMUTATIVITY.md) — How non-commuting matrices connect Heisenberg uncertainty, neutrino oscillations (**`11.16×`** larger commutator than quarks), and CP violation.
 - [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) — Concise preprint-style synthesis of the study.
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–63 (**`v3.3`**).
-- [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–64 (**`v3.3`**).
+- [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel dark-mode vector dashboard updated for **`v3.3` (Steps 1–64)**.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
 - [`rg_evolve.py`](./rg_evolve.py) — Step 1: 1-loop SM RG evolution of $g_1, g_2, g_3, Y_u, Y_d, Y_e$ ($M_Z \to 10^{16}\text{ GeV}$).

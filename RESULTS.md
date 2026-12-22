@@ -1405,3 +1405,23 @@ Once `Y_u` is properly symmetric (using `Z_12` phases, `A = 16:16:16`, `Tr(q) = 
 - *Honest caveat:* Symmetric `Z_12` searched `30,000` matrices (vs. `144` for Circulant `Z_12`), so part of the `0.0983 → 0.0409` gain comes from the larger phase menu — though the crucial fix (`m_u/m_c: 0.025 → 0.00184`) works **without `GJ_u = 3`**, simply from symmetric `Y_u = Y_u^T`.
 
 ---
+## Step 64 (`v3.3` Full Stress Test & Updated Dashboard) — `step64_v33_full_stress_and_svg.py`
+
+Runs **every** previous kill-shot, invariant, and threshold stress test on **`v3.3` (unbroken `SU(6)`-descended `14C`: `10 = (3,2,0)`, `5̄ = (1,0,0)`, symmetric `Y_u = Y_u^T` + `GJ = 3`, `Z_12`, `A_4` Rank-2 neutrinos)** and regenerates [`summary_dashboard.svg`](./summary_dashboard.svg):
+
+| Check | Result | Status |
+| :--- | :--- | :---: |
+| **1. Exact Anomalies (`SU(6)` + GS)** | `SU(6)³=0`, `Tr(X)=0`, `X³=0`, `A=(16,16,16)`, `Tr(q)=55`, `λ=0.1704` | **PASS** |
+| **2. Sym `Z_12` `Y_u` Rarity (`+GJ_u=3`)** | **`1.81%`** (`1 in 55`!) hit `(m_c/m_t, m_u/m_c)` err `< 0.01` *(not a freak fluke!)* | **INFO** |
+| **3. Quarks (8 obs, full 2-loop SM)** | **`RMS = 0.0409` (`1.10×`)**, `m_c/m_t=0.00328`, `m_u/m_c=0.00220`, **`\|J_CKM\|=3.90e-5`** | **PASS** |
+| **4. Jarlskog Commutator Identity** | **`rel_err = 6.65e-12`** | **PASS** |
+| **5. `K⁰–K̄⁰` FCNC & Dim-5 Proton Decay** | `M_Z' > 297 TeV` (vs `4.1e17 GeV`), rate `× λ¹⁸ = 1.46e-14` | **PASS** |
+| **6. Rare Transitions `\|V_ij\|²` (70,000×)** | **`t→b: 0.9982 (0.9982)`**, `u→d: 0.9504 (0.9482)`, `s→u: 0.0495 (0.0503)`, `b→c: 1.77e-3 (1.68e-3)`, `t→d: 1.05e-4`, `b→u: 1.83e-5` | **PASS** |
+| **7. Geometric Invariants** | **`S_tot = 0.2265` (SM `0.2263`, `0.09%`!)**, **Bures `Q/L = 2.75°/45.98°`**, `det_Q = -5.52e-13` | **PASS** |
+| **8. `±1.5%` GUT/EW Threshold Jitter** | **`RMS = 0.0412 ± 0.0024` (`1.100×`)** | **PASS** |
+| **9. No IO Escape Hatch (`5̄ = 001`)** | `s2_13 = 0.485` (`22×` wrong!), `r_nu = 0.017` — **still killed!** | **PASS** |
+| **10. Updated `summary_dashboard.svg`** | 4-panel dark-mode vector dashboard (`v3.3`, Steps 1–64, `7,875` bytes) | **PASS** |
+
+- **Ways to still break `v3.3`:** Inverted Ordering (JUNO/DUNE/HK), `m_1 > 0` or `Σ m_ν` significantly above `~60 meV` (DESI/Euclid/Simons Obs.), `m_ββ ≳ 15 meV` (LEGEND-1000/nEXO), CP conservation in leptons (`sin δ_CP ≈ 0`, DUNE/HK), or a direct discovery of `K⁰–K̄⁰`/proton decay violating the high-scale suppression.
+
+---
