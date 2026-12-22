@@ -71,11 +71,12 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`step51_ce_symmetry_and_full2loop.py`](./step51_ce_symmetry_and_full2loop.py) — Step 51: **Full 2-loop SM RGEs** (`λ_H = -0.0457`, ratios shift `< 0.6%`, Circulant `Z_12` holds at `1.25×`) + exhaustive `Z_12` `C_e` symmetry scans (**Skew-Circulant `χ²_nu = 16.95`**, **Hermitian `18.73`**).
 - [`step52_54_close_open_items.py`](./step52_54_close_open_items.py) — Steps 52–54: **Pole-to-$\overline{\text{MS}}$ threshold matching** (`m_t(M_Z)≈171.71 GeV`, `1.255×`), **ATG Steiner/tensor cost** (`Y_u` cheaper than `86.3%` of `Z_12`!), and **global `v3.2` refit** (`χ² = 6.866`, `r_nu = 0.00σ`, `sin δ_CP = +0.953`).
 - [`step55_exact_pvalue_fisher.py`](./step55_exact_pvalue_fisher.py) — Step 55: High-N (`n=2,500`) exact 2D `p_nu = 0.0052` (`2.79σ`) + Fisher combined significance (**`3.09σ–3.35σ` raw**, **`2.29σ–2.59σ` strict Bonferroni**).
+- [`step56_geometric_invariants.py`](./step56_geometric_invariants.py) — Step 56: Basis-independent quantum-geometric flavor invariants — total entropy **`0.2263` vs `0.2262` bits (`0.04%`!)**, Bures angles (`2.9°/48.8°` vs `2.3°/46.0°`), and `det(-i[ρ_A,ρ_B])` (**`-3.62e-13` vs `-4.19e-13`** quarks!).
 - [`14C_SUMMARY.md`](./14C_SUMMARY.md) — **Stand-alone summary of our most promising candidate (`14C`)**, scorecard, pre-registered predictions & honest limitations.
 - [`ENTANGLEMENT_AND_SYNTHESIS.md`](./ENTANGLEMENT_AND_SYNTHESIS.md) — **Full 40-step synthesis (`v2.0`)**: entanglement as Schmidt rank > 1, non-commutativity, journey recap & open frontier.
 - [`NONCOMMUTATIVITY.md`](./NONCOMMUTATIVITY.md) — How non-commuting matrices connect Heisenberg uncertainty, neutrino oscillations (**`11.16×`** larger commutator than quarks), and CP violation.
 - [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) — Concise preprint-style synthesis of the study.
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–55 (**`v3.2-final`**).
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–56 (**`v3.2-final`**).
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.

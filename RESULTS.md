@@ -1244,3 +1244,33 @@ Zero p-hacking check replacing Step 49's small `n = 120` test with **`n = 2,500`
 - **Honest standard:** The raw combined significance clears **`3.09σ–3.35σ`**, while the strict Bonferroni-penalized value sits honestly at **`2.29σ–2.59σ`**. Only **future independent measurements** (JUNO, DUNE, Hyper-K, DESI, Euclid, LEGEND-1000) can legitimately push it past `3σ–5σ` without p-hacking.
 
 ---
+## Step 56 — Basis-Independent Geometric Flavor Invariants (`step56_geometric_invariants.py`)
+
+Treats each normalized flavor operator $\rho_f = H_f / \operatorname{Tr}(H_f)$ as a 3×3 quantum density matrix and compares the **real Standard Model (`full 2-loop @1e16 + Dec 2026 ν`)** directly against **`v3.2` (zero random numbers)** across invariants invisible to individual masses alone:
+
+### 1. Single-Sector Purity & Entropy (bits)
+| Sector | SM Purity | `v3.2` Purity | SM `S` (bits) | `v3.2` `S` (bits) |
+| :--- | :---: | :---: | :---: | :---: |
+| Up (`u`) | `0.999980` | `0.999986` | `0.000181` | `0.000127` |
+| Down (`d`) | `0.999105` | `0.998721` | `0.005635` | `0.007725` |
+| Lept (`e`) | `0.993127` | `0.993631` | `0.033174` | `0.031086` |
+| Neut (`ν`) | `0.944450` | `0.944460` | `0.187284` | `0.187255` |
+| **Total** | — | — | **`0.2263`** | **`0.2262`** *(0.04% match!)* |
+
+*(Out of a maximum possible `4 log2(3) = 6.3399 bits` — the entire SM flavor sector lives at **`3.57%` of max entropy**!)*
+
+### 2. Pairwise Geometric Angles & Commutator Invariants
+| Metric | Quarks SM | Quarks `v3.2` | Leptons SM | Leptons `v3.2` |
+| :--- | :---: | :---: | :---: | :---: |
+| Trace overlap `Tr(ρ_A ρ_B)` | `0.99727` | `0.99822` | `0.41796` | `0.46756` |
+| Hilbert–Schmidt angle | `3.862°` | `2.724°` | `64.434°` | `61.141°` |
+| Uhlmann Fidelity `F` | `0.99740` | `0.99835` | `0.43408` | `0.48300` |
+| **Bures geodesic angle** | **`2.921°`** | **`2.328°`** | **`48.788°`** | **`45.974°`** |
+| Commutator `\|\|[ρ_A, ρ_B]\|\|_F` | `0.06726` | `0.04746` | **`0.66034`** | **`0.66874`** |
+| **`det(-i[ρ_A, ρ_B])`** | **`-3.62e-13`** | **`-4.19e-13`** | `5.61e-06` | `-5.24e-06` |
+
+- **Bures angle ratio (Leptons / Quarks):** SM **`16.70×`** vs. `v3.2` **`19.75×`**.
+- **Commutator ratio (Leptons / Quarks):** SM **`9.82×`** vs. `v3.2` **`14.09×`**.
+- *Note:* Opposite sign on lepton `det(-i[ρ_e, ρ_ν])` reflects SM benchmark `δ_CP = 252°` vs. `v3.2`'s `sin δ_CP = +0.953` — magnitudes match to **`6.6%`**.
+
+---
