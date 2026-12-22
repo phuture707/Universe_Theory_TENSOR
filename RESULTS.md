@@ -1316,3 +1316,20 @@ Exact integer scan across **ALL `23,476` exact Green–Schwarz anomaly-balanced 
 - **Honest verdict:** Given the real SM's CKM + masses + small `θ_13`, **`14C` is uniquely `#1` out of `5,659` (`0.02%`)**. In a blind universe picking charges uniformly at random, `14C` would be very rare (`0.01%–0.02%`); under the anomaly equations + minimal `Tr(q)` + `Q_L = (3,2,0)`, the math funnels straight onto it as a sharp peak.
 
 ---
+## Step 59 — `Z_6` vs. `Z_8` vs. `Z_9` (`3×3`) vs. `Z_12` Head-to-Head (`step59_z9_comparison.py`)
+
+Tests whether `Z_9` (`40°`, since `9 = 3×3`) beats `Z_6`, `Z_8`, or `Z_12` on exhaustive Circulant quarks (`N²` mats/sector, full 2-loop SM `@1e16 GeV`) and full 3×3 `C_e` → unswapped `v3.1` `M_ν` (`250,000` samples each):
+
+| Group | Step | `Q_mats` | Quark `RMS` | `\|J_CKM\|` (`4.04e-5`) | **`χ²_nu`** | `Q_Koide` (`0.6679`) | `sin(δ_CP)` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Z_6` | `60°` | `36` | `0.1254` (`1.33×`) | `3.19e-05` | `18.43` | `0.6690` | `-0.745` |
+| **`Z_8`** | `45°` | `64` | **`0.0973` (`1.25×`)** | **`3.52e-05`** | **`8.48`** | `0.6759` | `+0.796` |
+| `Z_9` | `40°` | `81` | `0.1047` (`1.27×`) | `4.85e-05` | `17.99` | `0.7000` | `-0.742` |
+| **`Z_12`** | `30°` | `144` | `0.0983` (`1.25×`) | `4.81e-05` | **`7.18`** | **`0.6693`** | **`+0.954`** |
+
+### Key Takeaway
+- **`Z_9` (`3×3`) cleanly loses** to both `Z_8` and `Z_12`: because `9` is odd, it lacks `-1` (`180°`), `i` (`90°`), and `60°` — giving `χ²_nu = 17.99` and `Q_Koide = 0.7000`.
+- **`Z_8` (`45°`) is a strong dark horse** — beats `Z_12` slightly on quarks (`0.0973`, `|J_CKM| = 3.52e-5`, only `64` mats!) and nearly ties on neutrinos (`χ²_nu = 8.48`, and already contains `φ = 225° = 5π/4`!).
+- **`Z_12` (`30°`) still wins overall** — lowest `χ²_nu = 7.18`, sharpest Koide (`0.6693`), and near-maximal `sin(δ_CP) = +0.954`.
+
+---
