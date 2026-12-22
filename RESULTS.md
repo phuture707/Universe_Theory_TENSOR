@@ -355,6 +355,42 @@ Tests combining Model A's Dynkin $r=3.0$ structure with Model C's zero-parameter
 
 ---
 
+## Step 12 — Relaxing $Q_L = u_R$: **11 / 14** Observables Inside IQR (`relax_ql_ur_test.py`)
+
+Follows Step 11's diagnosis directly by breaking strict $Q_L = u_R = e_R$ equality by 1–2 integers on the **1st generation** only, while keeping **1 single continuous parameter ($\lambda$)** and zero-parameter Georgi–Jarlskog `GJ=3` on $(Y_e)_{22}$:
+
+- **Model G:** $Q_L=(3,2,0),\; u_R=(5,2,0),\; e_R=(4,2,0),\; d_R=L_L=(1,0,0)$ + `GJ=3` → best $\lambda^* = \mathbf{0.210}$ (`RMS = 0.524`, **`11 / 14` in IQR!**)
+- **Model H:** $Q_L=(3,2,0),\; u_R=(4,2,0),\; e_R=(4,2,0),\; d_R=L_L=(1,0,0)$ + `GJ=3` → best $\lambda^* = 0.190$ (`RMS = 0.553`, `10 / 14` in IQR)
+- **Model I:** $Q_L=(3,2,0),\; u_R=(5,2,0),\; e_R=(4,2,0),\; d_R=L_L=(1,2/3,0)$ + `GJ=3` → best $\lambda^* = 0.240$ (`RMS = 0.772`, `9 / 14` in IQR)
+
+### Full 14-Observable Table: **Model G** ($\lambda^* = 0.210$, `n = 25,000` random $\mathcal{O}(1)$ Universes)
+
+| Observable | SM `@1e16` | Model G Median | IQR (25%–75%) | In IQR? |
+| :--- | :---: | :---: | :---: | :---: |
+| **`m_c / m_t`** | `0.00317` | **`0.00287`** | `0.00154 – 0.00620` | **YES** |
+| **`m_u / m_c`** | `0.00205` | **`0.00215`** | `0.00104 – 0.00456` | **YES** |
+| **`m_s / m_b`** | `0.02123` | `0.03051` | `0.02013 – 0.04596` | **YES** |
+| **`m_d / m_s`** | `0.05024` | `0.06947` | `0.03775 – 0.12903` | **YES** |
+| **`m_mu / m_tau`** | `0.05882` | **`0.06075`** | `0.03648 – 0.09744` | **YES** |
+| **`m_e / m_mu`** | `0.00474` | **`0.00660`** | `0.00339 – 0.01338` | **YES** |
+| **`|V_us|`** | `0.22543` | `0.30368` | `0.18699 – 0.46595` | **YES** |
+| **`|V_cb|`** | `0.04770` | **`0.05491`** | `0.03250 – 0.08957` | **YES** |
+| `|V_ub|` | `0.00419` | `0.01331` | `0.00807 – 0.02131` | no |
+| `PMNS sin²θ12` | `0.30300` | `0.07977` | `0.02993 – 0.18542` | no |
+| **`PMNS sin²θ23`** | `0.57200` | **`0.48107`** | `0.23497 – 0.73571` | **YES** |
+| **`PMNS sin²θ13`** | `0.02200` | `0.03463` | `0.01276 – 0.08587` | **YES** |
+| `dm²_21 / dm²_31` | `0.02960` | `0.18595` | `0.08557 – 0.34822` | no |
+| **`Koide Q_e`** | `0.66793` | **`0.66132`** | `0.61660 – 0.70689` | **YES** |
+
+**NO neutrino prediction (Model G):** $m_1 = \mathbf{0.00861\text{ eV}}$, $\sum m_\nu = \mathbf{0.0716\text{ eV}}$.
+
+### Milestone Summary (Steps 1–12)
+- **Model G hits 6 / 6 (100%) of all charged-fermion mass ratios**, **Koide $Q_e$** (`0.661` vs `0.668`), **`|V_us|`**, **`|V_cb|`**, **`PMNS sin²θ23`**, and **`PMNS sin²θ13`**—all with **1 continuous parameter ($\lambda = 0.210$)** and random $\mathcal{O}(1)$ coefficients.
+- **Honest disclosure on degrees of freedom:** While there is only **1 continuous parameter** ($\lambda$), we selected 4 small discrete integer tuples (`Q_L, u_R, e_R, 5bar`) plus the fixed factor `GJ=3`—so this is a compact **effective Froggatt–Nielsen / leg-cost texture**, *not* yet a zero-choice first-principles derivation.
+- **Consistent prediction across ALL 10 variants (Steps 9–12):** **Normal Ordering**, **$m_1 \in [0.0030,\; 0.0091]\text{ eV}$**, **$\sum m_\nu \in [0.0622,\; 0.0726]\text{ eV}$**.
+
+---
+
 ## Caveats
 - 1-loop SM running only (2-loop RGEs and exact pole-to-$\overline{\text{MS}}$ threshold corrections will shift $m_b/m_\tau$ and $y_t$ modestly at high scales).
 - Neutrino results depend strongly on the unknown lightest mass $m_1$ (or $m_3$) and mass ordering, and do not yet include explicit right-handed neutrino thresholds (full 6×6 seesaw).

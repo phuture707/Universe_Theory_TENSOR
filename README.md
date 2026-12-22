@@ -45,7 +45,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ## Repository Contents
 
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–11.
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–12.
 - [`rg_evolve.py`](./rg_evolve.py) — Step 1: 1-loop SM RG evolution of $g_1, g_2, g_3, Y_u, Y_d, Y_e$ ($M_Z \to 10^{16}\text{ GeV}$).
 - [`tensor_cost_probe.py`](./tensor_cost_probe.py) — Step 2: Parameter-free rank/entropy/Koide/anarchy comparison.
 - [`color_factor_check.py`](./color_factor_check.py) — Step 3: Factor-of-3 (Georgi–Jarlskog) and GST mass-mixing checks.
@@ -57,6 +57,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`dynkin_3_deep_test.py`](./dynkin_3_deep_test.py) — Step 9: High-res 14-observable test of Dynkin $r=3.0$ + Koide width + falsifiable $m_1 \approx 0.0032\text{ eV}$ prediction.
 - [`wolfenstein_dynkin_test.py`](./wolfenstein_dynkin_test.py) — Step 10: 1-parameter Wolfenstein $(3,2,0)$ + Dynkin $r=3.0$ + GJ=3 test (**9 / 14** observables inside IQR!).
 - [`hybrid_su5_test.py`](./hybrid_su5_test.py) — Step 11: Hybrid models D, E, F (**Model F hits lowest RMS yet: `0.522`** at $\lambda = 0.240$).
+- [`relax_ql_ur_test.py`](./relax_ql_ur_test.py) — Step 12: Relaxing $Q_L=u_R$ (**Model G hits 11 / 14 observables inside IQR**, including **6 / 6 charged-fermion mass ratios**, at $\lambda = 0.210$).
 
 ---
 
