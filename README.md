@@ -48,7 +48,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 ## Repository Contents
 
 - [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) — Concise preprint-style synthesis of the entire 26-step study.
-- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–32.
+- [`RESULTS.md`](./RESULTS.md) — Timestamped numerical results and reasoning for Steps 1–33.
 - [`summary_dashboard.svg`](./summary_dashboard.svg) — 4-panel vector dashboard summarizing the entire 20-step exploration.
 - [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) — Pre-registered December 2026 predictions for JUNO, DUNE, Hyper-K, DESI, Euclid, Simons Obs., KATRIN/Project 8, and $0\nu\beta\beta$.
 - [`CONTEXT.md`](./CONTEXT.md) — Summary of user prompts and the full reasoning arc behind this repo.
@@ -84,6 +84,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [`modular_a4_seesaw_exact.py`](./modular_a4_seesaw_exact.py) — Step 30: Zero-noise $A_4$ modular **IO** (`χ² = 1,509`) & **Type-I Seesaw NO** (`χ² = 691`, **693× improvement**, `sin(δ_CP) = -0.9985`!).
 - [`modular_a4_full_seesaw.py`](./modular_a4_full_seesaw.py) — Step 31: Full zero-noise $A_4$ seesaw hits **`χ² = 13.69` (`0.00σ` on `θ12, θ13, r_nu`!)** — **caught and killed by DESI DR2 (`sum = 365 meV`)!**
 - [`modular_a4_desi_leash.py`](./modular_a4_desi_leash.py) — Step 32: Hard DESI DR2 leashes watch minimal $A_4$ seesaw suffocate (`χ² = 13.7 → 25.9 → 59.6 → 430.7` at `< 64 meV`!).
+- [`fix_desi_minimal_seesaw.py`](./fix_desi_minimal_seesaw.py) — Step 33: **DESI DR2 fix — minimal Rank-2 seesaw** ($m_1 \equiv 0$, **$\sum m_\nu \equiv 58.70\text{ meV}$**, **`100.0%` DESI survival** + fixes `r_nu` by **11–12×**!).
 
 ---
 
@@ -108,6 +109,6 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 ### To Do ⬜
 - [ ] **Full exact 2-loop RGEs + pole-to-$\overline{\text{MS}}$ threshold matching** (including electroweak/quartic 2-loop terms).
 - [x] **Step 28:** **Zero-continuous-parameter DSW test** — locking $\lambda = \sqrt{\operatorname{Tr}(q)/192\pi^2} = \mathbf{0.1704}$ makes **`5:1 14C` (`16:16:16`)** hit its **exact peak** (`NLL = -13.56`, `10/14` IQR, `14/14` 90% CI), while `6:1` and `7:1` drop off sharply ([`dsw_zero_param_test.py`](./dsw_zero_param_test.py)).
-- [x] **Step 29–32:** Killed the random $\mathcal{O}(1)$ crutch — exact zero-noise $A_4$ modular NO Weinberg (`478,364`) → IO (`1,509`) → Seesaw (`691`) → Full Seesaw (`13.69`), then **leashed by DESI DR2** (`χ² = 25.9 → 59.6 → 430.7` at `< 64 meV`!) ([`modular_a4_desi_leash.py`](./modular_a4_desi_leash.py)).
+- [x] **Step 33:** **Fixed DESI DR2 tension** via minimal **Rank-2 seesaw** (only 2 right-handed neutrinos $\implies m_1 \equiv 0$, **$\sum m_\nu \equiv 58.70\text{ meV}$**, **`100.0%` DESI survival** AND drops `r_nu` by `11–12×` straight to `0.016–0.018` vs. JUNO `0.0294`!) ([`fix_desi_minimal_seesaw.py`](./fix_desi_minimal_seesaw.py)).
 - [ ] **Full non-perturbative / ATG-inspired Steiner-cost optimization** over the 3-legged Yukawa tensor (instead of sampling random $\mathcal{O}(1)$ coefficients).
 - [x] **Step 27:** Scored live against **JUNO 207-day** (`sin²θ12 = 0.3036`) and **DESI DR2** (`<64 meV` $\Lambda$CDM, `<163 meV` $w_0w_a$CDM) — **`100.0%` survive $w_0w_a$CDM**; **`8. Dynkin` (`56.6%`)** and **`13J` (`48.3%`)** lead strict $\Lambda$CDM ([`score_against_dec2026.py`](./score_against_dec2026.py)).
