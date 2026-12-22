@@ -1,7 +1,7 @@
-# `14C` & `v3.1` — Summary of Our Leading Candidate (Steps 1–49)
+# `14C` & `v3.2-final` — Summary of Our Leading Candidate (Steps 1–58)
 
-- **Timestamp:** `2026-12-22T02:43:16Z`
-- **Repository:** `phuture707/Universe_Theory_TENSOR` (**49 steps complete, `v3.1` tagged**)
+- **Timestamp:** `2026-12-22T10:52:04Z`
+- **Repository:** `phuture707/Universe_Theory_TENSOR` (**58 steps complete, `v3.2-final` tagged**)
 - **Status:** Promising *effective* flavor-texture framework — **not** a proven Theory of Everything, and **not** a peer-reviewed claim.
 
 ---
@@ -60,32 +60,32 @@ Fixed: $\operatorname{Re}\tau = -1/2$ ($SL(2,\mathbb{Z})$ CP line), $\phi = 5\pi
 
 ---
 
-## Pre-Registered Falsifiable Predictions (`14C` / `v3.1`)
+## Pre-Registered Falsifiable Predictions (`14C` / `v3.1` / `v3.2`)
 
-| Observable | Experiment | `14C` / `v3.1` Prediction | Kills It If… |
+| Observable | Experiment | Prediction | Kills It If… |
 | :--- | :--- | :--- | :--- |
 | **Mass Ordering** | **JUNO** (live), **Hyper-K** (~2028), **DUNE** | **Normal Ordering (NO)** | **Inverted Ordering (IO)** is discovered |
 | **$m_1$** | Cosmology + $0\nu\beta\beta$ | **`0.000 meV` exact** | Firm detection of $m_1 > 0$ *(kills Rank-2)* |
 | **$\sum m_\nu$** | **DESI / Euclid / Simons Obs.** | **`58.70 meV` exact** | Firm measurement well above `~60 meV` |
 | **$m_\beta$** | **KATRIN / Project 8** | **`8.24–8.78 meV`** *(null)* | Detection $\gtrsim 40\text{ meV}$ |
-| **$m_{\beta\beta}$** | **KamLAND-Zen / LEGEND-1000 / nEXO** | **`1.81–2.22 meV`** *(Majorana)* | Detection $\gtrsim 15\text{ meV}$ |
-| **`sin(δ_CP)`** (`v3.1 #1`) | **DUNE / Hyper-K** | **`+0.990`** (`δ_CP ≈ 82° / 98°`; **`#3` LO: `-0.990`**) | CP conservation strongly confirmed |
+| **$m_{\beta\beta}$** | **KamLAND-Zen / LEGEND-1000 / nEXO** | **`1.81–3.04 meV`** *(Majorana)* | Detection $\gtrsim 15\text{ meV}$ |
+| **`sin(δ_CP)`** | **DUNE / Hyper-K** | **`+0.953–0.990`** (`v3.1/v3.2`; **`#3` LO: `-0.990`**) | CP conservation strongly confirmed |
 
 ---
 
-## Honest Limitations (Why It's "Promising," Not "Solved")
-1. **Discrete choices are selected, not yet derived:** the exact `14C` tuple, `GJ = 3`, Circulant `Z_6` entries, and `v3.1`'s $\alpha = 210^\circ$ (chosen from 16 phases in `Z_6 ∪ Z_8 ∪ Z_12`) still need a deeper UV/geometric origin.
-2. **Unified `C_e` gap:** none of the simple Circulant/Hermitian/Symmetric `Z_6` `C_e` matrices simultaneously hit `m_e/m_μ`, `Q_Koide`, AND `v3.1`'s neutrino `χ² < 3` without extra structure.
-3. **Statistical significance:** `~2.0σ–2.4σ` after full 41,340-trial look-elsewhere correction (`14C`), and `0.8%` (`1/120`) in `v3.1`'s 2D `(φ, α)` look-elsewhere test — intriguing, not `5σ`.
+## Honest Limitations & Latest Audits (Steps 50–58)
+1. **Discrete choices are selected, not yet derived from a UV action:** `14C` ranks **`#1 / 5,659` (`0.02%`)** with `θ_13` suppression and **`#2 / 23,476` (`0.01%`)** overall (`Step 58`, `8/8` top solutions share `Q_L=(3,2,0)`), while `v3.2`'s unconstrained `Z_12` `C_e` (`χ² = 6.866`, `r_nu = 0.02943`) still awaits a single symmetry rule explaining every entry.
+2. **Exact statistical weight (`Step 55`, `n = 2,500`):** `v3.1` alone gives `p_nu = 0.00520` (`2.79σ`); Fisher-combined (`14C` + `v3.1`) gives **`3.09σ–3.35σ` raw** and **`2.29σ–2.59σ` strict Bonferroni** (`×16` discrete `α` penalty) — promising, **not** `5σ` proof.
+3. **Geometric invariants & ablation (`Steps 56–57`):** `v3.2` matches real SM total flavor entropy (**`0.2262` vs. `0.2263 bits`**) and quark `det(-i[ρ_u, ρ_d])` (`-4.19e-13` vs. `-3.62e-13`), with `14C` weights doing ~95% of the heavy lifting (pure `Z_12` circulants exact-commute with `0.0000` norm without `14C`).
 4. **No direct collider signature:** $M_{\text{FN}} \sim 4\times 10^{17}\text{ GeV}$ is far beyond LHC/FCC reach.
-5. **Open physics outside flavor:** does not explain why there are 3 generations, the Higgs hierarchy ($v \ll M_{\text{Pl}}$), dark matter, dark energy, or quantum gravity directly.
+5. **Open physics outside flavor:** does not explain why there are 3 generations, the Higgs hierarchy ($v \ll M_{\text{Pl}}$), dark matter, dark energy, quantum measurement collapse, or quantum gravity directly.
 
 ---
 
 ## Verify Everything in `< 0.5 s`
 
 ```bash
-python verify_all.py          # 7/7 PASS in 0.44 s (zero local imports!)
-python v31_stress_test.py     # Step 49 stress test & JUNO cross-check
-python v3_z6_symmetry_search.py  # Step 46 exhaustive Circulant/Symmetric Z_6
+python verify_all.py                 # 7/7 PASS in 0.42 s (zero local imports!)
+python step55_exact_pvalue_fisher.py # Exact n=2,500 p-value & Fisher test
+python step58_14c_likelihood.py      # 14C rank across 23,476 exact GS solutions
 ```

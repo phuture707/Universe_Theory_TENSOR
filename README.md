@@ -127,7 +127,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 
 ---
 
-## Experimental / Computational Checklist (Status as of Step 49 — `v3.1`)
+## Experimental / Computational Checklist (Status as of Step 58 — `v3.2-final`)
 
 ### Done ✅
 - [x] **Step 1:** Evolve quark and charged-lepton masses to $10^{16}\text{ GeV}$ via 1-loop SM RG running ([`rg_evolve.py`](./rg_evolve.py)).
@@ -155,6 +155,7 @@ This note captures a conceptual hypothesis connecting the **flavor/mass hierarch
 - [x] **Step 50 (`v3.2` Unified `Z_12` Milestone):** Unified all 15 observables under **one** discrete group $Z_{12}$ — exhaustive **Circulant `Z_12` quarks hit record `1.24×` avg factor**, and full 3×3 `Z_12` `C_e` (`[1,2] = 210°`) drops `χ²_nu` **`9.5×`** to **`7.249`** with **NO separate `U_e^(23)` ansatz** ([`v32_unified_z12_search.py`](./v32_unified_z12_search.py)).
 - [x] **Step 51:** **Full 2-loop SM RGEs** (incl. Higgs quartic `λ_H = -0.0457` metastable vacuum; ratios shift `< 0.6%`, Circulant `Z_12` holds at `1.25×`) + exhaustive `Z_12` `C_e` scans (Skew-Circulant `144` mats → `χ²_nu = 16.95`, Hermitian `6,912` → `18.73`) ([`step51_ce_symmetry_and_full2loop.py`](./step51_ce_symmetry_and_full2loop.py)).
 - [x] **Steps 52–54:** **All computational open items closed** — pole-to-$\overline{\text{MS}}$ threshold matching (`m_t(M_Z) ≈ 171.71 GeV`, `1.255×`), ATG Steiner/tensor wiring cost (`Y_u` `nuc/Frob = 1.0026`, cheaper than `86.3%` of random `Z_12`), and mod-12 algebraic structure + global `v3.2` refit (**`χ² = 6.866`, `r_nu = 0.02943`**, **`m_ββ = 3.04 meV`**, **`sin δ_CP = +0.9527`**) ([`step52_54_close_open_items.py`](./step52_54_close_open_items.py)).
+- [x] **Steps 55–58:** **Significance, invariants, ablation & likelihood** — exact `n=2,500` 2D `p_nu = 0.0052` (`3.09σ–3.35σ` raw / `2.29σ–2.59σ` strict Bonferroni Fisher), total flavor entropy **`0.2263` vs. `0.2262 bits`**, no-hierarchy proof that `Z_12` circulants exact-commute without `14C`, and **`14C` ranked `#1 / 5,659` (`0.02%`)** with `θ_13` suppression ([`step55_exact_pvalue_fisher.py`](./step55_exact_pvalue_fisher.py), [`step56_geometric_invariants.py`](./step56_geometric_invariants.py), [`step57_no_hierarchy_check.py`](./step57_no_hierarchy_check.py), [`step58_14c_likelihood.py`](./step58_14c_likelihood.py)).
 
 ### Computational Open Items: **0 Remaining ✅**
 *(Awaiting only future real-world experimental data: DUNE / Hyper-K for ordering & `δ_CP`, DESI / Euclid / Simons Obs. for `Σ m_ν = 58.70 meV`, and LEGEND-1000 / nEXO for `m_ββ = 2.22–3.04 meV`, plus deeper theoretical UV derivation of why nature chooses these specific integers.)*
