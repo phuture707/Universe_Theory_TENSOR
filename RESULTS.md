@@ -1226,3 +1226,21 @@ Unifies the quark sector, full 3×3 charged-lepton matrix `C_e` (**NO separate `
 - Global 2-parameter refit ($\operatorname{Im}\tau = 1.11834, r = 5.5287$): **`χ² = 6.8662`** (down from `7.25`!), `s2_12 = 0.31139`, `s2_23 = 0.51845`, `s2_13 = 0.02146`, **`r_nu = 0.02943` (`0.00σ`)**, `m_1 = 0.00 meV`, `Σ m_ν = 58.70 meV`, **`m_ββ = 3.04 meV`**, **`sin(δ_CP) = +0.9527`**.
 
 ---
+## Step 55 — High-N Exact 2D `p`-Value & Fisher Combined Significance (`step55_exact_pvalue_fisher.py`)
+
+Zero p-hacking check replacing Step 49's small `n = 120` test with **`n = 2,500`** random `(φ, α)` trials (`508` refined with Nelder–Mead), then combining the two **independent** look-elsewhere p-values via Fisher's method (`df = 4`):
+
+### 1. Exact High-N 2D Look-Elsewhere for `v3.1` (`Re(τ) = -1/2`, `|θ_23^e| = 45°`)
+- **`χ² ≤ 2.312`:** **`12 / 2,500`** → **`p_nu = 0.00520`** (**`2.79σ`** two-sided)
+- `χ² ≤ 2.500`: `18 / 2,500` → `p = 0.00760`
+- `χ² ≤ 10.0`: `85 / 2,500` → `p = 0.03439`
+
+### 2. Fisher Combined Significance (`14C` Charged Fermions + `v3.1` Neutrinos)
+| Null Comparison | Raw (no `×16` `α` penalty) | **Strict Bonferroni (`×16` `α` penalty)** |
+| :--- | :---: | :---: |
+| Scrambled fake-SM (`p_ch = 0.040`) | `p = 0.00197` (**`3.09σ`**) | `p = 0.0223` (**`2.29σ`**) |
+| Random-hier fake-SM (`p_ch = 0.015`) | `p = 0.000815` (**`3.35σ`**) | `p = 0.00959` (**`2.59σ`**) |
+
+- **Honest standard:** The raw combined significance clears **`3.09σ–3.35σ`**, while the strict Bonferroni-penalized value sits honestly at **`2.29σ–2.59σ`**. Only **future independent measurements** (JUNO, DUNE, Hyper-K, DESI, Euclid, LEGEND-1000) can legitimately push it past `3σ–5σ` without p-hacking.
+
+---
