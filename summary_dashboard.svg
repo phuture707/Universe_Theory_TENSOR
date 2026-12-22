@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560">
+<style>
+  .bg { fill: #0d1117; }
+  .panel { fill: #161b22; stroke: #30363d; stroke-width: 1; rx: 8; }
+  .title { fill: #f0f6fc; font: bold 18px system-ui, -apple-system, sans-serif; }
+  .sub { fill: #8b949e; font: 12px system-ui, -apple-system, sans-serif; }
+  .ptitle { fill: #58a6ff; font: bold 13px system-ui, -apple-system, sans-serif; }
+  .lbl { fill: #c9d1d9; font: 11px system-ui, -apple-system, sans-serif; }
+  .tick { fill: #8b949e; font: 10px ui-monospace, SFMono-Regular, monospace; }
+  .grid { stroke: #21262d; stroke-width: 1; }
+  .ref { stroke: #f85149; stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .good { stroke: #3fb950; stroke-width: 1.5; stroke-dasharray: 4 3; }
+</style>
+<rect class="bg" width="960" height="560"/>
+<text x="28" y="34" class="title">Universe_Theory_TENSOR — 20-Step Summary Dashboard</text>
+<text x="28" y="54" class="sub">Exact Green-Schwarz Anomaly Tower (A3=A2=A1=3k+1) · PDG 2026 · NuFIT 6.0 · DESI BAO/Planck · Out-of-Sample |J_CKM|</text>
+<rect class="panel" x="24" y="72" width="444" height="220" rx="8"/>
+<text x="40" y="96" class="ptitle">A. Unbroken Monotonic Ladder  (||Y||* / ||Y||F @ 10¹⁶ GeV)</text>
+<text x="140" y="125" text-anchor="end" class="lbl">Pure Rank-1</text>
+<rect x="148" y="116" width="4.0" height="12" rx="3" fill="#3fb950" opacity="0.88"/>
+<text x="158.0" y="125" class="tick">1.000</text>
+<text x="140" y="146" text-anchor="end" class="lbl">Up quarks</text>
+<rect x="148" y="137" width="4.0" height="12" rx="3" fill="#58a6ff" opacity="0.88"/>
+<text x="158.0" y="146" class="tick">1.003</text>
+<text x="140" y="167" text-anchor="end" class="lbl">Down quarks</text>
+<rect x="148" y="158" width="8.4" height="12" rx="3" fill="#58a6ff" opacity="0.88"/>
+<text x="162.4" y="167" class="tick">1.022</text>
+<text x="140" y="188" text-anchor="end" class="lbl">Charged lep.</text>
+<rect x="148" y="179" width="21.7" height="12" rx="3" fill="#58a6ff" opacity="0.88"/>
+<text x="175.7" y="188" class="tick">1.057</text>
+<text x="140" y="209" text-anchor="end" class="lbl">ν NO (m₁=0)</text>
+<rect x="148" y="200" width="58.9" height="12" rx="3" fill="#d2a8ff" opacity="0.88"/>
+<text x="212.9" y="209" class="tick">1.155</text>
+<text x="140" y="230" text-anchor="end" class="lbl">ν NO (m₁=.01)</text>
+<rect x="148" y="221" width="145.5" height="12" rx="3" fill="#d2a8ff" opacity="0.88"/>
+<text x="299.5" y="230" class="tick">1.383</text>
+<text x="140" y="251" text-anchor="end" class="lbl">Major. anarchy</text>
+<rect x="148" y="242" width="202.5" height="12" rx="3" fill="#f85149" opacity="0.88"/>
+<text x="356.5" y="251" class="tick">1.533</text>
+<text x="140" y="272" text-anchor="end" class="lbl">Flat (1,1,1)</text>
+<rect x="148" y="263" width="278.2" height="12" rx="3" fill="#8b949e" opacity="0.88"/>
+<text x="432.2" y="272" class="tick">1.732</text>
+<rect class="panel" x="492" y="72" width="444" height="220" rx="8"/>
+<text x="508" y="96" class="ptitle">B. Exact Anomaly-Free Tower (k:1, A₃=A₂=A₁=3k+1) — NLL (lower is better)</text>
+<line class="grid" x1="540" y1="116.7" x2="912" y2="116.7"/>
+<text x="534" y="119.7" text-anchor="end" class="tick">-15</text>
+<line class="grid" x1="540" y1="144.2" x2="912" y2="144.2"/>
+<text x="534" y="147.2" text-anchor="end" class="tick">-5</text>
+<line class="grid" x1="540" y1="171.6" x2="912" y2="171.6"/>
+<text x="534" y="174.6" text-anchor="end" class="tick">5</text>
+<line class="grid" x1="540" y1="199.1" x2="912" y2="199.1"/>
+<text x="534" y="202.1" text-anchor="end" class="tick">15</text>
+<line class="grid" x1="540" y1="226.5" x2="912" y2="226.5"/>
+<text x="534" y="229.5" text-anchor="end" class="tick">25</text>
+<line class="grid" x1="540" y1="254.0" x2="912" y2="254.0"/>
+<text x="534" y="257.0" text-anchor="end" class="tick">35</text>
+<text x="540.0" y="270" text-anchor="middle" class="tick">1:1</text>
+<text x="586.5" y="270" text-anchor="middle" class="tick">2:1</text>
+<text x="633.0" y="270" text-anchor="middle" class="tick">3:1</text>
+<text x="679.5" y="270" text-anchor="middle" class="tick">4:1</text>
+<text x="726.0" y="270" text-anchor="middle" class="tick">5:1</text>
+<text x="772.5" y="270" text-anchor="middle" class="tick">6:1</text>
+<text x="819.0" y="270" text-anchor="middle" class="tick">7:1</text>
+<text x="865.5" y="270" text-anchor="middle" class="tick">8:1</text>
+<text x="912.0" y="270" text-anchor="middle" class="tick">9:1</text>
+<polyline fill="none" stroke="#58a6ff" stroke-width="2.5" points="540.0,254.0 586.5,254.0 633.0,142.1 679.5,156.0 726.0,121.2 772.5,122.2 819.0,120.7 865.5,123.7 912.0,128.9"/>
+<circle cx="540.0" cy="254.0" r="5" fill="#58a6ff" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="586.5" cy="254.0" r="5" fill="#58a6ff" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="633.0" cy="142.1" r="5" fill="#58a6ff" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="679.5" cy="156.0" r="5" fill="#58a6ff" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="726.0" cy="121.2" r="5" fill="#3fb950" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="772.5" cy="122.2" r="5" fill="#3fb950" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="819.0" cy="120.7" r="5" fill="#3fb950" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="865.5" cy="123.7" r="5" fill="#58a6ff" stroke="#0d1117" stroke-width="1.5"/>
+<circle cx="912.0" cy="128.9" r="5" fill="#58a6ff" stroke="#0d1117" stroke-width="1.5"/>
+<rect class="panel" x="24" y="314" width="444" height="220" rx="8"/>
+<text x="40" y="338" class="ptitle">C. Pre-Registered Σmᵥ (meV) vs DESI &amp; NO/IO Floors</text>
+<line class="good" x1="219.0" y1="352" x2="219.0" y2="496"/>
+<text x="219.0" y="512" text-anchor="middle" class="tick">NO 59</text>
+<line class="ref" x1="278.6" y1="352" x2="278.6" y2="496"/>
+<text x="278.6" y="512" text-anchor="middle" class="tick">DESI 72</text>
+<line class="ref" x1="399.7" y1="352" x2="399.7" y2="496"/>
+<text x="399.7" y="512" text-anchor="middle" class="tick">IO 99</text>
+<text x="172" y="378" text-anchor="end" class="lbl">8. Dynkin (2,1,0)</text>
+<line x1="219.1" y1="374" x2="317.8" y2="374" stroke="#3fb950" stroke-width="3" opacity="0.55"/>
+<circle cx="237.0" cy="374" r="6" fill="#3fb950"/>
+<text x="237.0" y="364" text-anchor="middle" class="tick">62.7</text>
+<text x="172" y="409" text-anchor="end" class="lbl">13J. 12G+LL tilt</text>
+<line x1="219.1" y1="405" x2="328.6" y2="405" stroke="#58a6ff" stroke-width="3" opacity="0.55"/>
+<circle cx="244.3" cy="405" r="6" fill="#58a6ff"/>
+<text x="244.3" y="395" text-anchor="middle" class="tick">64.3</text>
+<text x="172" y="440" text-anchor="end" class="lbl">14C. GS 16:16:16</text>
+<line x1="222.5" y1="436" x2="314.9" y2="436" stroke="#d2a8ff" stroke-width="3" opacity="0.55"/>
+<circle cx="275.1" cy="436" r="6" fill="#d2a8ff"/>
+<text x="275.1" y="426" text-anchor="middle" class="tick">71.2</text>
+<text x="172" y="471" text-anchor="end" class="lbl">15C. GS 22:22:22</text>
+<line x1="231.7" y1="467" x2="345.3" y2="467" stroke="#f0883e" stroke-width="3" opacity="0.55"/>
+<circle cx="288.3" cy="467" r="6" fill="#f0883e"/>
+<text x="288.3" y="457" text-anchor="middle" class="tick">74.2</text>
+<rect class="panel" x="492" y="314" width="444" height="220" rx="8"/>
+<text x="508" y="338" class="ptitle">D. Out-of-Sample CP Violation |J_CKM| (log₁₀ scale)</text>
+<line class="good" x1="683.4" y1="354" x2="683.4" y2="496"/>
+<text x="683.4" y="512" text-anchor="middle" class="tick">SM 4.1e-5</text>
+<text x="632" y="374" text-anchor="end" class="lbl">0. Pure Anarchy</text>
+<rect x="640" y="365" width="242.2" height="10" rx="3" fill="#f85149" opacity="0.88"/>
+<text x="888.2" y="374" class="tick">2.56e-02</text>
+<text x="632" y="400" text-anchor="end" class="lbl">8. Dynkin (2,1,0)</text>
+<rect x="640" y="391" width="48.4" height="10" rx="3" fill="#3fb950" opacity="0.88"/>
+<text x="694.4" y="400" class="tick">4.80e-05</text>
+<text x="632" y="426" text-anchor="end" class="lbl">13J. 12G+LL tilt</text>
+<rect x="640" y="417" width="66.3" height="10" rx="3" fill="#58a6ff" opacity="0.88"/>
+<text x="712.3" y="426" class="tick">8.58e-05</text>
+<text x="632" y="452" text-anchor="end" class="lbl">14C. GS 16:16:16</text>
+<rect x="640" y="443" width="46.8" height="10" rx="3" fill="#d2a8ff" opacity="0.88"/>
+<text x="692.8" y="452" class="tick">4.56e-05</text>
+<text x="632" y="478" text-anchor="end" class="lbl">15C. GS 22:22:22</text>
+<rect x="640" y="469" width="43.5" height="10" rx="3" fill="#f0883e" opacity="0.88"/>
+<text x="689.5" y="478" class="tick">4.09e-05</text>
+</svg>
