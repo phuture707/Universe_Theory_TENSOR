@@ -1108,3 +1108,29 @@ In Step 46, we realized `14C` ($L_L=(1,0,0), e_R=(3,2,0)$) with $|C_{ij}| = 1$ m
 The exact **`+45°`** rotation forced automatically by `14C` (`L_L=(1,0,0)`) + unit-magnitude phases **replaces `v3.0 L2`'s ad-hoc `P_23` swap matrix** and lands right on the **exact same `A_4` modulus** ($\tau = -0.5 + 1.1177i$, $r = 5.528$, $\phi \approx 5\pi/4$) — hitting `θ12`, `θ13`, and `r_nu` to **`0.00–0.31σ`**, flipping `sin(δ_CP)` straight to **`-0.914`**, and leaving only `sin²θ23 = 0.686` (`+4.6σ`) as the remaining geometric offset!
 
 ---
+## Step 48 (**v3.1 Breakthrough**) — Complex `45°` Rotation `U_e^(23)(π/4, α)` Eliminates `P_23` **AND** `-2λ_DSW` (`v3_complex_45deg_z6.py`)
+
+In `14C` with unit-magnitude complex phases, the `2–3` lepton rotation has amplitude locked at **exact `|sin θ_23^e| = 1/√2` (`45°`)** and a discrete relative phase $\alpha$:
+$$U_e^{(23)}(\pi/4, \alpha) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \tfrac{1}{\sqrt{2}} & \tfrac{e^{i\alpha}}{\sqrt{2}} \\ 0 & -\tfrac{e^{-i\alpha}}{\sqrt{2}} & \tfrac{1}{\sqrt{2}} \end{pmatrix}$$
+Fixed with **ZERO ad-hoc `P_23` swap** and **ZERO ad-hoc `-2λ_DSW` angle**:
+- $\operatorname{Re}\tau = -1/2$ (exact $SL(2,\mathbb{Z})$ CP-invariant boundary)
+- $\phi = 5\pi/4 = 225^\circ$ (exact discrete phase)
+- $|\theta_{23}^e| = 45^\circ$ (exact consequence of `14C` $L_L=(1,0,0)$ + $|C_{ij}|=1$)
+- $m_1 \equiv 0$, $\sum m_\nu \equiv 58.70\text{ meV}$ (`100.0%` DESI DR2 `< 64 meV`)
+
+### Top 3 Discrete Phases $\alpha$ (`16` tested in `Z_6 ∪ Z_8 ∪ Z_12`, **2 free real params: $\operatorname{Im}\tau, r$**)
+
+| Rank | $\alpha$ | `χ²` (↓) | `Im(τ)` | `r` | `s2_12` (`0.3036`) | `s2_23` (`0.572`) | `s2_13` (`0.0220`) | `r_nu` (`0.02943`) | `m_ββ` | **`sin(δ_CP)`** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **#1** | **`210°` (`7π/6`)** | **`2.312`** | `1.11581` | `5.5283` | **`0.30360` (`0.00σ`)** | **`0.53400` (`-1.5σ`)** | **`0.02199` (`-0.01σ`)** | **`0.02946` (`+0.03σ`)** | **`2.22 meV`** | **`+0.9896`** |
+| **#2** | **`225°` (`≡ φ!`)** | **`8.473`** | `1.11581` | `5.5346` | **`0.30359` (`-0.00σ`)** | `0.64476` (`+2.9σ`) | **`0.02199` (`-0.01σ`)** | **`0.02939` (`-0.05σ`)** | **`2.22 meV`** | **`+1.0000`** |
+| **#3** | **`30°` (`π/6`)** | `17.962` | `1.11560` | `5.5370` | **`0.30379` (`+0.03σ`)** | `0.46607` *(LO)* | **`0.02202` (`+0.03σ`)** | **`0.02937` (`-0.08σ`)** | **`2.22 meV`** | **`-0.9896`** |
+
+### Why This Is Our Cleanest Neutrino Model Yet
+- **Eliminates both** Step 43's ad-hoc `P_23` permutation **and** its ad-hoc `-2λ_DSW` angle — replacing them with `14C`'s **exact `45°`** amplitude + a single discrete phase $\alpha$.
+- **`#1` (`α = 7π/6 = 210°`)** hits **4/4** Dec 2026 observables within `1.5σ` (**`χ² = 2.31`**) with **`0.00σ, -0.01σ, +0.03σ`** on `θ12, θ13, r_nu`!
+- **`#2` (`α ≡ φ ≡ 5π/4`)** uses **one single shared phase** for both `M_ν` and `U_e`, predicting **exact maximal CP violation (`sin δ_CP = +1.0000`)**!
+- **`#3` (`α = 30°`)** sits in the **lower octant** (`s2_23 = 0.466`) with **`sin δ_CP = -0.9896` (`δ_CP ≈ 262° / 278°`)** — dead-on T2K/NOvA's CP hint!
+- *Honest caveat:* While far cleaner than `L2`, $\alpha$ was still selected from `16` discrete phases in `Z_6 ∪ Z_8 ∪ Z_12`, and `Z_6` alone (`#4`, `α = 0°`) only reached `χ² = 21.07`.
+
+---
