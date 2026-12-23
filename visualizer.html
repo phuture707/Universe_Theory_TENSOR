@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Universe_Theory_TENSOR — v3.3-complete Interactive Z₁₂ Matrix Visualizer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162032;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-text: #0f172a;
+      --gold: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 40px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 1.25rem; margin: 0 0 4px; }
+    .sub { color: var(--muted); font-size: 0.875rem; margin: 0 0 18px; }
+    .sub a { color: var(--accent); text-decoration: none; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .seg button {
+      background: var(--card-2);
+      color: var(--text);
+      border: 0;
+      border-left: 1px solid var(--border);
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg button:first-child { border-left: 0; }
+    .seg button.active { background: var(--accent); color: var(--accent-text); }
+    .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .play {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .play:hover { border-color: var(--accent); }
+    .slider-lbl { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+    .slider-lbl input { width: 110px; accent-color: var(--accent); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .main {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 680px) {
+      .main { grid-template-columns: 1fr; }
+    }
+    .clock-box { display: flex; flex-direction: column; align-items: center; }
+    .clock-note { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 6px; }
+    .mat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .mat-title { font-size: 1rem; font-weight: 700; }
+    .mat-badge { font-size: 0.78rem; color: var(--muted); }
+    .grid3 {
+      display: grid;
+      grid-template-columns: 64px repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      align-items: stretch;
+    }
+    .axis {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .axis-top { text-align: center; font-size: 0.78rem; color: var(--muted); padding-bottom: 2px; }
+    .cell {
+      text-align: left;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .cell:hover { border-color: var(--accent); }
+    .cell.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .cell-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .cell-mid { margin-top: 6px; font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; }
+    .gj { color: var(--gold); font-weight: 700; }
+    .meter { height: 4px; background: var(--bg); border-radius: 99px; margin-top: 6px; overflow: hidden; }
+    .meter > div { height: 100%; background: var(--accent); border-radius: 99px; }
+    .tick-arrow { transform-origin: 50% 50%; transition: transform 260ms cubic-bezier(.22,1,.36,1); }
+    table.m5 { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    table.m5 th { color: var(--muted); font-weight: 500; padding: 4px; }
+    table.m5 td { padding: 3px; }
+    .m5-btn {
+      width: 100%;
+      padding: 8px 4px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+    }
+    .m5-btn.md { color: var(--accent); border-color: rgba(56, 189, 248, 0.45); font-weight: 700; }
+    .m5-btn.mr { color: var(--gold); border-color: rgba(251, 191, 36, 0.55); font-weight: 700; }
+    .detail {
+      margin-top: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .detail strong { color: var(--text); }
+    .footnote { margin-top: 14px; font-size: 0.78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1><code>v3.3-complete</code> Interactive Z₁₂ Phase Clock &amp; Yukawa Matrix Visualizer</h1>
+    <p class="sub">
+      Exact matrices from <code>step63_su6_reconcile_ur.py</code> &amp; <code>step70_explicit_5x5_seesaw.py</code> ·
+      <a href="https://github.com/phuture707/Universe_Theory_TENSOR">phuture707/Universe_Theory_TENSOR</a>
+    </p>
+
+    <div class="panel">
+      <div class="bar">
+        <div class="seg">
+          <button data-mode="Yu" class="mode-btn active">Y_u (3×3)</button>
+          <button data-mode="Yd" class="mode-btn">Y_d (3×3)</button>
+          <button data-mode="M5" class="mode-btn">M_5×5 (Seesaw)</button>
+        </div>
+        <div class="controls">
+          <button id="playBtn" class="play">▶ Rotate Z₁₂</button>
+          <label class="slider-lbl">
+            Δk
+            <input id="shiftSlider" type="range" min="0" max="11" value="0" />
+            <span id="shiftVal" class="mono" style="color:var(--text);min-width:16px">0</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="main">
+        <div class="clock-box">
+          <svg id="clockSvg" viewBox="0 0 210 210" width="210" height="210"></svg>
+          <div class="clock-note mono" id="clockNote">e^(ikπ/6)</div>
+        </div>
+
+        <div>
+          <div class="mat-head">
+            <div class="mat-title" id="matTitle"></div>
+            <div class="mat-badge mono" id="matBadge"></div>
+          </div>
+          <div id="matrixHost"></div>
+          <div class="detail mono" id="detailBar"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="footnote">
+      Note: Particles do not literally orbit a clock in space. The Z₁₂ dial visualizes each Yukawa entry's discrete complex phase
+      <code>e^(ikπ/6)</code> (with <code>k = 0…11</code>), and rotating every entry together by <code>Δk</code> leaves all fermion masses and CKM mixing angles strictly invariant.
+    </p>
+  </div>
+
+  <script>
+    const LAM = Math.sqrt(55 / (192 * Math.PI * Math.PI));
+    const NOTE_MAP = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+
+    const DATA = {
+      Yu: {
+        title: "Y_u — Symmetric Up Quarks (10⊗10·5_H)",
+        badge: "log₁₀-RMS = 0.0409 (1.10×)",
+        rows: ["Q₁ (3)", "Q₂ (2)", "Q₃ (0)"],
+        cols: ["u₁ (3)", "u₂ (2)", "u₃ (0)"],
+        k: [[3,11,7],[11,9,2],[7,2,0]],
+        pow: [[6,5,3],[5,4,2],[3,2,0]],
+        clebsch: [[1,1,1],[1,3,1],[1,1,1]]
+      },
+      Yd: {
+        title: "Y_d — Circulant Down Quarks (10⊗5̄)",
+        badge: "A₃ = A₂ = A₁ = 16 exact",
+        rows: ["Q₁ (3)", "Q₂ (2)", "Q₃ (0)"],
+        cols: ["d₁ (1)", "d₂ (0)", "d₃ (0)"],
+        k: [[0,9,7],[7,0,9],[9,7,0]],
+        pow: [[4,3,3],[3,2,2],[1,0,0]],
+        clebsch: [[1,1,1],[1,1,1],[1,1,1]]
+      },
+      M5: {
+        title: "M_5×5 — Minimal Rank-2 A₄ Seesaw",
+        badge: "m₁ ≡ 0 · Σm_ν = 58.70 meV",
+        labels: ["ν_e", "ν_μ", "ν_τ", "N₁", "N₂"]
+      }
+    };
+
+    let mode = "Yu";
+    let shift = 0;
+    let timer = null;
+    let activeCell = null;
+
+    const clockSvg = document.getElementById("clockSvg");
+    const matrixHost = document.getElementById("matrixHost");
+    const detailBar = document.getElementById("detailBar");
+    const matTitle = document.getElementById("matTitle");
+    const matBadge = document.getElementById("matBadge");
+    const shiftSlider = document.getElementById("shiftSlider");
+    const shiftVal = document.getElementById("shiftVal");
+    const playBtn = document.getElementById("playBtn");
+    const clockNote = document.getElementById("clockNote");
+
+    function drawClock(activeKs = [], focusK = null) {
+      const cx = 105, cy = 105, R = 74, rLbl = 92;
+      let html = `
+        <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#334155" stroke-width="1.5" />
+        <line x1="${cx-R}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="#273449" stroke-dasharray="3 3" stroke-width="1" />
+        <line x1="${cx}" y1="${cy-R}" x2="${cx}" y2="${cy+R}" stroke="#273449" stroke-dasharray="3 3" stroke-width="1" />
+      `;
+      if (mode !== "M5" && activeKs.length >= 2) {
+        const uniq = [...new Set(activeKs.map(x => ((x % 12) + 12) % 12))];
+        for (let i = 0; i < uniq.length; i++) {
+          const k1 = uniq[i], k2 = uniq[(i + 1) % uniq.length];
+          const a1 = -k1 * Math.PI / 6, a2 = -k2 * Math.PI / 6;
+          html += `<line x1="${cx + R*Math.cos(a1)}" y1="${cy + R*Math.sin(a1)}" x2="${cx + R*Math.cos(a2)}" y2="${cy + R*Math.sin(a2)}" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.2" />`;
+        }
+      }
+      if (focusK !== null) {
+        const fk = ((focusK % 12) + 12) % 12;
+        const a = -fk * Math.PI / 6;
+        html += `<line x1="${cx}" y1="${cy}" x2="${cx + (R-2)*Math.cos(a)}" y2="${cy + (R-2)*Math.sin(a)}" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" />`;
+      }
+      for (let k = 0; k < 12; k++) {
+        const a = -k * Math.PI / 6;
+        const x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+        const lx = cx + rLbl * Math.cos(a), ly = cy + rLbl * Math.sin(a);
+        const isUsed = activeKs.some(v => (((v % 12) + 12) % 12) === k);
+        const isFocus = focusK !== null && (((focusK % 12) + 12) % 12) === k;
+        const rad = isFocus ? 7.5 : (isUsed ? 5.2 : 3);
+        const fill = isFocus ? "#38bdf8" : (isUsed ? "#fbbf24" : "#64748b");
+        const op = isFocus ? 1 : (isUsed ? 0.92 : 0.4);
+        html += `<circle cx="${x}" cy="${y}" r="${rad}" fill="${fill}" fill-opacity="${op}" />`;
+        html += `<text x="${lx}" y="${ly + 4}" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" fill="${isFocus ? '#38bdf8' : (isUsed ? '#e2e8f0' : '#64748b')}" font-weight="${isFocus ? '700' : '400'}">${k}</text>`;
+      }
+      const centerText = focusK !== null ? `k=${((focusK%12)+12)%12}` : (mode === "M5" ? "A₄" : `Δ=${shift}`);
+      html += `<circle cx="${cx}" cy="${cy}" r="19" fill="#162032" stroke="#334155" stroke-width="1" />`;
+      html += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" font-family="ui-monospace, monospace" font-weight="600" fill="#e2e8f0">${centerText}</text>`;
+      clockSvg.innerHTML = html;
+    }
+
+    function miniDial(k, active) {
+      const deg = -k * 30;
+      const stroke = active ? "#38bdf8" : "#e2e8f0";
+      return `<svg viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="11" fill="none" stroke="#334155" stroke-width="1.3"/><g class="tick-arrow" style="transform:rotate(${deg}deg)"><line x1="14" y1="14" x2="23" y2="14" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/><circle cx="23" cy="14" r="1.9" fill="${stroke}"/></g></svg>`;
+    }
+
+    function updateDetail(r, c) {
+      const d = DATA[mode];
+      const kCur = (d.k[r][c] + shift) % 12;
+      const p = d.pow[r][c], gj = d.clebsch[r][c];
+      const mag = gj * Math.pow(LAM, p);
+      detailBar.innerHTML = `<span><strong>[${r+1},${c+1}] ${gj>1 ? gj+'·' : ''}λ^${p}·e^(i${kCur*30}°)</strong></span><span>|Y| = ${mag.toExponential(2)} · tick ${kCur}/12 (${NOTE_MAP[kCur]})</span>`;
+    }
+
+    function render() {
+      const d = DATA[mode];
+      matTitle.textContent = d.title;
+      matBadge.textContent = d.badge;
+
+      if (mode === "M5") {
+        clockNote.textContent = "τ* = -0.5 + 1.119i (φ = 225°)";
+        const L = d.labels;
+        let html = `<div style="overflow-x:auto"><table class="m5"><thead><tr><th></th>`;
+        L.forEach(h => html += `<th>${h}</th>`);
+        html += `</tr></thead><tbody>`;
+        for (let r = 0; r < 5; r++) {
+          html += `<tr><th style="text-align:right;padding-right:6px">${L[r]}</th>`;
+          for (let c = 0; c < 5; c++) {
+            let txt = "0", cls = "m5-btn", info = "Exact zero (no ν–ν Majorana term)", kh = 0;
+            if (r < 3 && c >= 3) {
+              txt = c === 3 ? `v₁'[${r+1}]` : `v₁''[${r+1}]`;
+              cls = "m5-btn md";
+              info = c === 3 ? "m_D col 1: amp·v₁'(τ*) (amp = 76.03 GeV)" : "m_D col 2: amp·e^(i5π/8)·v₁''(τ*)";
+              kh = c === 3 ? 2 : 4;
+            } else if (r >= 3 && c < 3) {
+              txt = r === 3 ? `v₁'[${c+1}]` : `v₁''[${c+1}]`;
+              cls = "m5-btn md";
+              info = "m_Dᵀ symmetric transpose";
+              kh = r === 3 ? 2 : 4;
+            } else if (r === 3 && c === 3) {
+              txt = "M₁"; cls = "m5-btn mr"; kh = 0;
+              info = "Heavy singlet N₁ (M₁/M₂ = r = 5.5280)";
+            } else if (r === 4 && c === 4) {
+              txt = "M₂"; cls = "m5-btn mr"; kh = 6;
+              info = "Heavy singlet N₂ (1.8×10¹³–6.1×10¹⁴ GeV window)";
+            }
+            html += `<td><button class="${cls}" data-info="${info}" data-kh="${kh}">${txt}</button></td>`;
+          }
+          html += `</tr>`;
+        }
+        html += `</tbody></table></div>`;
+        matrixHost.innerHTML = html;
+        detailBar.innerHTML = `<span>Only <strong>2 heavy partners (N₁, N₂)</strong> push the seesaw → <strong>m₁ ≡ 0.000 meV</strong></span>`;
+        drawClock([0,2,4,6,8,10], null);
+        matrixHost.querySelectorAll("button").forEach(btn => {
+          const show = () => {
+            detailBar.textContent = btn.dataset.info;
+            drawClock([0,2,4,6,8,10], Number(btn.dataset.kh));
+          };
+          btn.addEventListener("mouseenter", show);
+          btn.addEventListener("click", show);
+        });
+        return;
+      }
+
+      clockNote.textContent = `e^(i(k+${shift})π/6) · invariant overall phase`;
+      const allKs = [];
+      let html = `<div class="grid3"><div></div>` + d.cols.map(c => `<div class="axis-top mono">${c}</div>`).join("");
+      for (let r = 0; r < 3; r++) {
+        html += `<div class="axis mono">${d.rows[r]}</div>`;
+        for (let c = 0; c < 3; c++) {
+          const kCur = (d.k[r][c] + shift) % 12;
+          allKs.push(kCur);
+          const p = d.pow[r][c], gj = d.clebsch[r][c];
+          const isAct = activeCell && activeCell.r === r && activeCell.c === c;
+          const barW = Math.max(8, Math.round((1 - p / 7) * 100));
+          html += `
+            <button class="cell ${isAct ? 'active' : ''}" data-r="${r}" data-c="${c}">
+              <div class="cell-top">${miniDial(kCur, isAct)}<span class="mono" style="font-weight:700">k=${kCur}</span></div>
+              <div class="cell-mid mono"><span>${gj>1 ? `<span class="gj">${gj}·</span>` : ''}λ<sup>${p}</sup></span><span>${NOTE_MAP[kCur]}</span></div>
+              <div class="meter"><div style="width:${barW}%;opacity:${0.35 + 0.65*(1 - p/7)}"></div></div>
+            </button>`;
+        }
+      }
+      html += `</div>`;
+      matrixHost.innerHTML = html;
+
+      const focusK = activeCell ? (d.k[activeCell.r][activeCell.c] + shift) % 12 : null;
+      drawClock(allKs, focusK);
+      if (activeCell) updateDetail(activeCell.r, activeCell.c);
+      else detailBar.innerHTML = `<span>Click any cell · rotating <strong>Δk</strong> spins every tick with <strong>zero change</strong> to masses/CKM</span>`;
+
+      matrixHost.querySelectorAll(".cell").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCell = { r: Number(btn.dataset.r), c: Number(btn.dataset.c) };
+          render();
+        });
+        btn.addEventListener("mouseenter", () => {
+          const r = Number(btn.dataset.r), c = Number(btn.dataset.c);
+          updateDetail(r, c);
+          drawClock(allKs, (d.k[r][c] + shift) % 12);
+        });
+      });
+    }
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.mode;
+        activeCell = null;
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    shiftSlider.addEventListener("input", () => {
+      shift = Number(shiftSlider.value);
+      shiftVal.textContent = shift;
+      render();
+    });
+
+    playBtn.addEventListener("click", () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+        playBtn.textContent = "▶ Rotate Z₁₂";
+      } else {
+        playBtn.textContent = "❚❚ Pause";
+        timer = setInterval(() => {
+          shift = (shift + 1) % 12;
+          shiftSlider.value = shift;
+          shiftVal.textContent = shift;
+          render();
+        }, 550);
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

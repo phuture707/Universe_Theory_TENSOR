@@ -10,7 +10,7 @@
 
 ## Current Best Algorithm (`v3.3-complete` — `SU(6)`-Descended `14C`, Steps 1–71)
 
-> **Quick links:** [`PAPER_DRAFT.pdf`](./PAPER_DRAFT.pdf) (**6-page print-ready PDF preprint**) · [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) · [`14C_SUMMARY.md`](./14C_SUMMARY.md) · [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) · [`RESULTS.md`](./RESULTS.md)
+> **Quick links:** [`PAPER_DRAFT.pdf`](./PAPER_DRAFT.pdf) (**7-page print-ready PDF preprint**) · [`PAPER_DRAFT.tex`](./PAPER_DRAFT.tex) (**arXiv LaTeX**) · [`visualizer.html`](./visualizer.html) (**interactive `Z₁₂` matrix clock**) · [`PAPER_DRAFT.md`](./PAPER_DRAFT.md) · [`14C_SUMMARY.md`](./14C_SUMMARY.md) · [`PREDICTIONS_2026.md`](./PREDICTIONS_2026.md) · [`RESULTS.md`](./RESULTS.md)
 
 Run [`verify_all.py`](./verify_all.py) (zero local imports, **`7/7 PASS` in ~0.42 s**) to reproduce the core `14C`/`v3.0`/`v3.1` checks, and [`step63_su6_reconcile_ur.py`](./step63_su6_reconcile_ur.py) for the **`v3.3` `SU(6)` upgrade**:
 
